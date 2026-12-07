@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Marilyn Monroe — Tabu Postaci</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top center, #161d3a 0%, #090c18 65%, #05070e 100%);
+            color: #f8fafc;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            touch-action: pan-y;
+        }
+
+        /* Teleturniejowe obramowania i poświaty */
+        .tv-glow-gold {
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.25), inset 0 0 12px rgba(245, 158, 11, 0.15);
+        }
+
+        .tv-glow-emerald {
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.45), inset 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .tv-glow-crimson {
+            box-shadow: 0 0 35px rgba(244, 63, 94, 0.45), inset 0 0 20px rgba(244, 63, 94, 0.2);
+        }
+
+        .card-surface {
+            background: linear-gradient(160deg, #172042 0%, #0e142b 55%, #0a0e20 100%);
+            border: 2px solid rgba(245, 158, 11, 0.35);
+            box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.85), 0 0 25px rgba(59, 130, 246, 0.15);
+            touch-action: none;
+            will-change: transform, opacity;
+        }
+
+        .taboo-pill {
+            background: linear-gradient(90deg, rgba(244, 63, 94, 0.14) 0%, rgba(225, 29, 72, 0.22) 100%);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+        }
+
+        @keyframes pulseUrgent {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .timer-urgent {
+            animation: pulseUrgent 0.6s infinite ease-in-out;
+            color: #fb7185 !important;
+            text-shadow: 0 0 16px rgba(244, 63, 94, 0.8);
+        }
+
+        @keyframes cardEnter {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-card-enter {
+            animation: cardEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between min-h-[100dvh]">
+
+    <!-- GÓRNY PASEK TELEWIZYJNY -->
+    <header class="w-full max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between z-20 gap-2">
+        <button id="btn-home" onclick="confirmExitToMenu()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:text-white active:scale-95 transition text-sm font-semibold shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span id="home-btn-label">Menu</span>
+        </button>
+
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="flex items-center gap-1.5 truncate">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                <span class="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-amber-400 truncate">Marilyn Monroe</span>
+            </div>
+            <!-- Dyskretny badge z kodem pokoju dla Sędziego -->
+            <button id="room-code-badge" onclick="openRoomCodeModal()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-300 hover:bg-amber-500/25 active:scale-95 transition text-xs font-black tracking-wider shrink-0" title="Kod pokoju dla Sędziego">
+                <span class="text-[10px] text-amber-400/80 font-bold uppercase">KOD:</span>
+                <span id="header-room-code">----</span>
+            </button>
+        </div>
+
+        <button id="btn-sound" onclick="toggleSound()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-700/70 text-slate-200 hover:border-amber-400/50 active:scale-95 transition text-sm font-semibold shrink-0" aria-label="Przełącz dźwięk">
+            <span id="sound-icon">🔊</span>
+            <span id="sound-text" class="hidden sm:inline">Dźwięk</span>
+        </button>
+    </header>
+
+    <!-- GŁÓWNY KONTENER WIDOKÓW -->
+    <main class="w-full max-w-xl mx-auto px-4 flex-1 flex flex-col justify-center pb-5">
+
+        <!-- 1. EKRAN STARTOWY / MENU GŁÓWNE -->
+        <section id="view-menu" class="space-y-4 my-auto">
+            <div class="text-center space-y-2 pt-1">
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wider uppercase">
+                    Imprezowe Tabu Postaci
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                    MARILYN <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500">MONROE</span>
+                </h1>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto leading-relaxed">
+                    Opisz postać bez użycia <span class="text-rose-400 font-semibold">3 zakazanych słów</span>. Przesuń kartę w <span class="text-emerald-400 font-semibold">prawo (+1 pkt)</span> gdy zgadną lub w <span class="text-rose-400 font-semibold">lewo (-1 pkt)</span> przy skusze lub pasie.
+                </p>
+            </div>
+
+            <!-- WYBÓR TRYBU GRY -->
+            <div class="grid grid-cols-1 gap-3">
+                <!-- Tryb Drużynowy -->
+                <button onclick="openTeamSetup()" class="group relative overflow-hidden rounded-2xl p-4 sm:p-5 text-left bg-gradient-to-br from-[#182246] to-[#0f152e] border-2 border-amber-400/40 hover:border-amber-400 tv-glow-gold active:scale-[0.99] transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🏆</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-amber-300 transition">Tryb Drużynowy</h2>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                                2–6 par • Każda drużyna gra 4 tury po 60s (na zmianę A↔B)
+                            </p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-black text-lg shrink-0">
+                            →
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Tryb Luźny -->
+                <button onclick="startCasualGame()" class="group relative overflow-hidden rounded-2xl p-4 sm:p-5 text-left bg-gradient-to-br from-[#13293d] to-[#0c1829] border-2 border-cyan-400/35 hover:border-cyan-400 active:scale-[0.99] transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🎉</span>
+                                <h2 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-cyan-300 transition">Tryb Luźny (Bez czasu)</h2>
+                            </div>
+                            <p class="text-slate-300 text-xs sm:text-sm mt-1">
+                                Szybka rozgrywka bez zegara • Kolejne karty + licznik punktów
+                            </p>
+                        </div>
+                        <div class="w-10 h-10 rounded-xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-black text-lg shrink-0">
+                            →
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- TRYB SĘDZIEGO / MISTRZA GRY (2. TELEFON) -->
+            <div class="rounded-2xl p-4 bg-gradient-to-br from-[#2a1223] to-[#140a15] border-2 border-rose-500/40 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">⚖️</span>
+                            <h2 class="text-base sm:text-lg font-extrabold text-white">Gra na 2 telefony (Sędzia)</h2>
+                        </div>
+                        <p class="text-slate-300 text-xs mt-0.5">
+                            Kod pokoju do podania Sędziemu z drużyny przeciwnej:
+                        </p>
+                    </div>
+                    <button type="button" onclick="openRoomCodeModal()" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 hover:bg-amber-500/25 active:scale-95 transition text-xs font-black tracking-widest shrink-0">
+                        <span class="block text-[9px] text-amber-400/80 uppercase font-bold">TWÓJ KOD</span>
+                        <span id="menu-room-code" class="text-sm">ŁĄCZ...</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="openRefereeJoinModal()" class="w-full py-2.5 px-3.5 rounded-xl bg-rose-600/25 hover:bg-rose-600/35 border border-rose-400/50 text-rose-100 font-extrabold text-xs sm:text-sm active:scale-[0.99] transition flex items-center justify-between">
+                    <span>Dołącz jako Sędzia (wpisz kod innego pokoju)</span>
+                    <span class="font-black text-base">→</span>
+                </button>
+            </div>
+
+            <!-- STATUS TALII 400 KART (LOCALSTORAGE) -->
+            <div class="rounded-2xl p-4 bg-slate-900/75 border border-slate-800 space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block">Pamięć przeglądarki</span>
+                        <span id="deck-counter-text" class="text-sm sm:text-base font-bold text-white">Pozostało kart w talii: 400 / 400</span>
+                    </div>
+                    <button onclick="askResetDeck()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-500/50 text-xs font-bold text-slate-200 hover:text-rose-200 active:scale-95 transition">
+                        Resetuj pulę
+                    </button>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div id="deck-progress-bar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 100%"></div>
+                </div>
+                <p class="text-[11px] text-slate-400">
+                    Użyte hasła są zapamiętywane. Grając na 1 telefonie, jedna osoba z drużyny przeciwnej może patrzeć przez ramię podpowiadającego.
+                </p>
+            </div>
+
+            <!-- KRÓTKA INSTRUKCJA -->
+            <button onclick="toggleRulesModal(true)" class="w-full py-2 text-center text-xs font-semibold text-slate-400 hover:text-amber-300 transition">
+                Jak grać? Zobacz szczegółowe zasady →
+            </button>
+        </section>
+
+        <!-- 2. KONFIGURACJA TRYBU DRUŻYNOWEGO -->
+        <section id="view-team-setup" class="hidden space-y-5 my-auto">
+            <div class="text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Konfiguracja rozgrywki</span>
+                <h2 class="text-2xl font-black text-white mt-1">Wybierz liczbę drużyn</h2>
+                <p class="text-xs text-slate-400 mt-1">Każda drużyna to 2 osoby • Łącznie 4 tury po 60s na drużynę</p>
+            </div>
+
+            <!-- Wybór ilości drużyn 2-6 -->
+            <div class="grid grid-cols-5 gap-2" id="team-count-selector">
+                <button type="button" onclick="setTeamCount(2)" data-count="2" class="team-count-btn py-3 rounded-xl font-black text-lg border transition">2</button>
+                <button type="button" onclick="setTeamCount(3)" data-count="3" class="team-count-btn py-3 rounded-xl font-black text-lg border transition">3</button>
+                <button type="button" onclick="setTeamCount(4)" data-count="4" class="team-count-btn py-3 rounded-xl font-black text-lg border transition">4</button>
+                <button type="button" onclick="setTeamCount(5)" data-count="5" class="team-count-btn py-3 rounded-xl font-black text-lg border transition">5</button>
+                <button type="button" onclick="setTeamCount(6)" data-count="6" class="team-count-btn py-3 rounded-xl font-black text-lg border transition">6</button>
+            </div>
+
+            <!-- Nazwy drużyn -->
+            <div id="team-names-container" class="space-y-2.5 max-h-[42dvh] overflow-y-auto pr-1">
+                <!-- Wypełniane dynamicznie przez JS -->
+            </div>
+
+            <div class="pt-2 flex gap-3">
+                <button onclick="showView('view-menu')" class="px-5 py-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 text-slate-300 font-bold text-sm active:scale-95 transition">
+                    Wróć
+                </button>
+                <button onclick="startTeamTournament()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 font-black text-base shadow-lg shadow-amber-500/25 active:scale-95 transition">
+                    ROZPOCZNIJ GRĘ
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. EKRAN PRZEJŚCIOWY (PRZEKAŻ TELEFON / GOTOWOŚĆ) -->
+        <section id="view-ready" class="hidden space-y-6 my-auto text-center">
+            <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-[#172042] to-[#0c1124] border-2 border-amber-400/40 tv-glow-gold space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                    <span id="ready-round-badge">TURA 1 / 4</span>
+                </div>
+
+                <div class="space-y-1">
+                    <p class="text-xs uppercase tracking-widest text-slate-400 font-bold">Teraz gra</p>
+                    <h2 id="ready-team-name" class="text-3xl sm:text-4xl font-black text-white">Drużyna 1</h2>
+                </div>
+
+                <!-- Informacja kto komu podpowiada -->
+                <div class="rounded-2xl p-4 bg-slate-950/70 border border-slate-800 space-y-1">
+                    <div id="ready-role-text" class="text-base sm:text-lg font-extrabold text-amber-300">
+                        Osoba A podpowiada → Osobie B
+                    </div>
+                    <p class="text-xs text-slate-400">
+                        Przekaż telefon osobie opisującej. Hasło pojawi się dopiero po starcie!
+                    </p>
+                </div>
+
+                <!-- Mini tabela aktualnych wyników -->
+                <div id="ready-scoreboard-mini" class="flex flex-wrap justify-center gap-2 pt-1">
+                    <!-- Dynamiczne pigułki wyników -->
+                </div>
+
+                <!-- Informacja o kodzie pokoju dla Sędziego -->
+                <div id="ready-room-hint" class="hidden rounded-2xl px-4 py-2.5 bg-amber-500/10 border border-amber-400/30 flex items-center justify-between text-xs">
+                    <span class="text-slate-300 font-semibold">Kod pokoju dla Sędziego:</span>
+                    <button type="button" onclick="openRoomCodeModal()" class="font-black text-amber-300 tracking-widest text-sm underline decoration-dotted">
+                        <span id="ready-room-code-text">----</span>
+                    </button>
+                </div>
+
+                <button type="button" onclick="beginTimedTurn()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-lg tracking-wide shadow-lg shadow-emerald-500/30 active:scale-95 transition">
+                    START RUNDY (60s)
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. EKRAN AKTYWNEJ GRY (KARTA + SWIPE + ZEGAR) -->
+        <section id="view-game" class="hidden flex-1 flex flex-col justify-between py-1 space-y-3">
+            <!-- Górny HUD rundy: punkty, stan tury i zegar -->
+            <div class="rounded-2xl px-4 py-2.5 bg-slate-900/90 border border-slate-700/80 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div id="game-mode-subtitle" class="text-xs font-extrabold text-amber-300 truncate">
+                        Tura 1/4
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-extrabold mt-0.5">
+                        <span class="text-emerald-400">+<span id="hud-correct">0</span></span>
+                        <span class="text-rose-400">-<span id="hud-wrong">0</span></span>
+                        <span class="text-slate-300">Bilans: <span id="hud-total" class="text-white">0</span></span>
+                    </div>
+                </div>
+
+                <div id="hud-timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 shrink-0">
+                    <span class="text-xs text-slate-400 font-bold">CZAS</span>
+                    <span id="hud-timer" class="text-2xl font-black tabular-nums text-amber-300">60</span>
+                </div>
+
+                <button id="hud-casual-finish" type="button" onclick="finishCasualSession()" class="hidden px-3.5 py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/35 border border-rose-400/50 text-rose-200 font-extrabold text-xs shrink-0 active:scale-95 transition">
+                    Zakończ
+                </button>
+            </div>
+
+            <!-- Podpowiedź kierunków przesuwania -->
+            <div class="flex items-center justify-between text-[11px] font-bold px-1">
+                <span class="text-rose-400 flex items-center gap-1">← Skucha / Pas (-1 pkt)</span>
+                <span class="text-slate-400">Przesuń kartę palcem</span>
+                <span class="text-emerald-400 flex items-center gap-1">Zgadnięte (+1 pkt) →</span>
+            </div>
+
+            <!-- Obszar przeciągania karty -->
+            <div class="relative flex-1 flex items-center justify-center my-auto min-h-[340px]">
+                <!-- Nakładka PRAWO (+1) -->
+                <div id="overlay-right" style="opacity: 0;" class="pointer-events-none absolute inset-x-2 top-6 z-20 flex justify-center transition-opacity duration-75">
+                    <div class="px-5 py-2 rounded-2xl bg-emerald-500 text-slate-950 font-black text-lg sm:text-xl tracking-wider shadow-xl border-2 border-emerald-200 rotate-6">
+                        ✓ ZGADNIĘTE (+1)
+                    </div>
+                </div>
+
+                <!-- Nakładka LEWO (-1) -->
+                <div id="overlay-left" style="opacity: 0;" class="pointer-events-none absolute inset-x-2 top-6 z-20 flex justify-center transition-opacity duration-75">
+                    <div class="px-5 py-2 rounded-2xl bg-rose-600 text-white font-black text-lg sm:text-xl tracking-wider shadow-xl border-2 border-rose-200 -rotate-6">
+                        ✕ SKUCHA / PAS (-1)
+                    </div>
+                </div>
+
+                <!-- Karta z postacią i 3 zakazanymi słowami -->
+                <div id="swipe-card" class="card-surface relative w-full rounded-3xl p-5 sm:p-6 flex flex-col justify-between min-h-[330px] cursor-grab active:cursor-grabbing">
+                    <div class="text-center space-y-2">
+                        <span id="card-category" class="inline-block px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/35 text-blue-300 text-xs font-bold uppercase tracking-widest">
+                            Kategoria
+                        </span>
+                        <h2 id="card-character" class="text-2xl sm:text-4xl font-black text-white leading-tight break-words pt-1">
+                            Nazwa Postaci
+                        </h2>
+                    </div>
+
+                    <div class="my-4 flex items-center gap-3">
+                        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-rose-500/50 to-transparent"></div>
+                        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-rose-400">3 Zakazane Słowa</span>
+                        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-rose-500/50 to-transparent"></div>
+                    </div>
+
+                    <div id="card-taboo-list" class="space-y-2.5">
+                        <!-- 3 zakazane słowa -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Szybkie przyciski pomocnicze na dole (wygodne też do testów / kliknięcia) -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button type="button" onclick="handleCardDecision(false)" class="py-3 rounded-2xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/45 text-rose-200 font-black text-sm active:scale-95 transition">
+                    ← Skucha / Pas (-1)
+                </button>
+                <button type="button" onclick="handleCardDecision(true)" class="py-3 rounded-2xl bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/45 text-emerald-200 font-black text-sm active:scale-95 transition">
+                    Zgadnięte (+1) →
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. PODSUMOWANIE TURY I WERYFIKACJA HASEŁ -->
+        <section id="view-turn-summary" class="hidden space-y-4 my-auto">
+            <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-[#172042] to-[#0c1124] border-2 border-amber-400/45 space-y-4">
+                <div class="text-center space-y-1">
+                    <span id="summary-badge-top" class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                        Podsumowanie tury
+                    </span>
+                    <h2 id="summary-team-title" class="text-2xl sm:text-3xl font-black text-white pt-1">Drużyna</h2>
+                    <p id="summary-round-info" class="text-xs text-slate-400">Tura 1 z 4</p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="rounded-2xl p-3 bg-emerald-950/40 border border-emerald-500/30">
+                        <div class="text-[11px] text-emerald-300 font-bold">Poprawne</div>
+                        <div id="summary-correct" class="text-xl font-black text-emerald-400 mt-0.5">+0</div>
+                    </div>
+                    <div class="rounded-2xl p-3 bg-rose-950/40 border border-rose-500/30">
+                        <div class="text-[11px] text-rose-300 font-bold">Skuchy / Pas</div>
+                        <div id="summary-wrong" class="text-xl font-black text-rose-400 mt-0.5">-0</div>
+                    </div>
+                    <div class="rounded-2xl p-3 bg-amber-950/40 border border-amber-400/40">
+                        <div class="text-[11px] text-amber-300 font-bold">Bilans tury</div>
+                        <div id="summary-net" class="text-xl font-black text-amber-300 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                </div>
+
+                <button id="btn-next-turn" onclick="proceedAfterTurnSummary()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-amber-500/25 active:scale-95 transition">
+                    ZATWIERDŹ PUNKTY I PRZEJDŹ DALEJ →
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. KOŃCOWE PODIUM / WYNIKI GRY -->
+        <section id="view-gameover" class="hidden space-y-5 my-auto text-center">
+            <div class="rounded-3xl p-6 bg-gradient-to-b from-[#1a244d] to-[#0b1022] border-2 border-amber-400/50 tv-glow-gold space-y-5">
+                <div class="space-y-1">
+                    <div class="text-3xl">🏆</div>
+                    <h2 id="gameover-title" class="text-2xl sm:text-3xl font-black text-white">Wyniki Końcowe</h2>
+                    <p id="gameover-subtitle" class="text-xs text-slate-400">Wszystkie drużyny rozegrały po 4 tury</p>
+                </div>
+
+                <div id="final-leaderboard" class="space-y-2.5 text-left">
+                    <!-- Dynamiczne podium -->
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                    <button onclick="exitToMenuDirect()" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-base active:scale-95 transition">
+                        WRÓĆ DO MENU
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. WIDOK SĘDZIEGO / MISTRZA GRY (2. TELEFON — SYNCHRONIZACJA NA ŻYWO) -->
+        <section id="view-referee" class="hidden flex-1 flex flex-col justify-between py-1 space-y-3">
+            <!-- Górny pasek stanu Sędziego -->
+            <div class="rounded-2xl px-4 py-2.5 bg-slate-900/90 border border-rose-500/40 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-500/40 text-rose-300 text-[10px] font-black uppercase tracking-wider">SĘDZIA</span>
+                        <span id="ref-mode-subtitle" class="text-xs font-bold text-amber-300 truncate">Oczekiwanie na grę...</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-extrabold mt-0.5">
+                        <span class="text-emerald-400">✓ <span id="ref-correct">0</span></span>
+                        <span class="text-rose-400">✕ <span id="ref-wrong">0</span></span>
+                        <span class="text-slate-300">Suma tury: <span id="ref-total" class="text-white">0</span></span>
+                    </div>
+                </div>
+
+                <div id="ref-timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 shrink-0">
+                    <span class="text-xs text-slate-400 font-bold">CZAS</span>
+                    <span id="ref-timer" class="text-2xl font-black tabular-nums text-amber-300">60</span>
+                </div>
+            </div>
+
+            <!-- Ekran oczekiwania Sędziego (gdy Host jest w menu / ekranie gotowości) -->
+            <div id="ref-waiting-box" class="my-auto rounded-3xl p-6 bg-gradient-to-b from-[#172042] to-[#0c1124] border-2 border-amber-400/35 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl">
+                    ⚖️
+                </div>
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Połączono z pokojem <span id="ref-room-label">----</span></span>
+                    <h2 id="ref-waiting-title" class="text-xl sm:text-2xl font-black text-white">Oczekiwanie na start rundy</h2>
+                    <p id="ref-waiting-desc" class="text-xs sm:text-sm text-slate-400">
+                        Gdy Podpowiadający rozpocznie rundę, na Twoim ekranie natychmiast pojawi się karta i zakazane słowa.
+                    </p>
+                </div>
+                <div id="ref-waiting-scoreboard" class="flex flex-wrap justify-center gap-2 pt-1"></div>
+            </div>
+
+            <!-- Aktywny podgląd karty u Sędziego -->
+            <div id="ref-active-card-area" class="hidden flex-1 flex flex-col justify-between space-y-3">
+                <div class="card-surface relative w-full rounded-3xl p-5 sm:p-6 flex flex-col justify-between my-auto">
+                    <div class="text-center space-y-1.5">
+                        <span id="ref-card-category" class="inline-block px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-[11px] font-bold uppercase tracking-widest">
+                            Kategoria
+                        </span>
+                        <h2 id="ref-card-character" class="text-2xl sm:text-3xl font-black text-white leading-tight break-words">
+                            Nazwa Postaci
+                        </h2>
+                    </div>
+
+                    <div class="my-3 flex items-center gap-3">
+                        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-rose-500/50 to-transparent"></div>
+                        <span class="text-[11px] font-black uppercase tracking-[0.2em] text-rose-400">Pilnuj tych 3 słów</span>
+                        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-rose-500/50 to-transparent"></div>
+                    </div>
+
+                    <div id="ref-card-taboo-list" class="space-y-2">
+                        <!-- 3 zakazane słowa -->
+                    </div>
+                </div>
+
+                <!-- PASEK KOREKTY OSTATNIEGO RUCHU U SĘDZIEGO -->
+                <div id="ref-last-move-bar" class="hidden rounded-2xl px-3.5 py-2.5 bg-slate-900/95 border border-slate-700/90 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ostatnio rozstrzygnięte:</div>
+                        <div id="ref-last-move-text" class="text-xs sm:text-sm font-extrabold text-white truncate">
+                            Postać — Zaliczone (+1)
+                        </div>
+                    </div>
+                    <button id="ref-btn-toggle-last" onclick="refereeToggleLastMove()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-black text-xs shrink-0 active:scale-95 transition">
+                        Zmień na Skuchę (-2 pkt)
+                    </button>
+                </div>
+
+                <!-- WIELKI PRZYCISK SKUCHA DLA SĘDZIEGO -->
+                <button id="ref-btn-skucha" onclick="refereeTriggerSkucha()" class="w-full py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-red-500 border-2 border-rose-300/60 text-white font-black text-lg sm:text-xl tracking-wide shadow-xl shadow-rose-600/35 active:scale-95 transition flex items-center justify-center gap-2.5">
+                    <span class="text-2xl">🚨</span>
+                    <span>SKUCHA! (-1 pkt)</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL Z ZASADAMI GRY -->
+    <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl p-6 bg-[#111730] border border-amber-400/40 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-black text-amber-400">Zasady Gry</h3>
+                <button onclick="toggleRulesModal(false)" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold">✕</button>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed">
+                <li>🎯 <strong>Cel:</strong> Opisz swojej parze postać widoczną na górze karty w ciągu <strong>60 sekund</strong>.</li>
+                <li>🚫 <strong>Zakazane słowa:</strong> Nie możesz wypowiedzieć żadnego z 3 słów na dole karty ani ich bezpośrednich odmian.</li>
+                <li>👉 <strong>Przesuń w PRAWO (+1 pkt):</strong> Gdy partner odgadnie postać.</li>
+                <li>👈 <strong>Przesuń w LEWO (-1 pkt):</strong> Gdy powiesz zakazane słowo lub decydujesz się spasować.</li>
+                <li>⚖️ <strong>Sędzia (2. telefon):</strong> Druga osoba może dołączyć wpisując 4-znakowy kod pokoju, pilnować słów na żywo, nacisnąć <em>SKUCHA!</em> lub skorygować ostatni ruch.</li>
+            </ul>
+            <button onclick="toggleRulesModal(false)" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">
+                Rozumiem, gramy!
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DOŁĄCZANIA JAKO SĘDZIA / MISTRZ GRY -->
+    <div id="modal-referee-join" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 bg-[#111730] border-2 border-rose-500/40 space-y-4 text-center shadow-2xl">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/15 border border-rose-400/40 flex items-center justify-center text-2xl">
+                ⚖️
+            </div>
+            <div>
+                <h3 class="text-xl font-black text-white">Dołącz jako Sędzia</h3>
+                <p class="text-xs text-slate-400 mt-1">Wpisz 4-znakowy kod widoczny na górnym pasku telefonu Podpowiadającego</p>
+            </div>
+
+            <input id="input-room-code" type="text" maxlength="4" placeholder="np. A7K9" autocomplete="off" class="w-full py-3.5 px-4 rounded-2xl bg-slate-950 border-2 border-slate-700 focus:border-amber-400 text-center text-2xl font-black tracking-[0.35em] uppercase text-amber-300 focus:outline-none">
+
+            <p id="referee-join-error" class="hidden text-xs font-bold text-rose-400">
+                Nie znaleziono pokoju o podanym kodzie.
+            </p>
+
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="closeRefereeJoinModal()" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Anuluj</button>
+                <button id="btn-referee-connect" onclick="connectAsReferee()" class="py-3 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-black text-sm shadow-lg shadow-rose-600/25">Połącz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POWIĘKSZENIA KODU POKOJU (DLA HOSTA) -->
+    <div id="modal-room-code" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 bg-[#111730] border-2 border-amber-400/50 space-y-4 text-center shadow-2xl">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-400">Pokój dla Sędziego (2. telefon)</span>
+            <div id="modal-big-room-code" class="py-4 px-6 rounded-2xl bg-slate-950 border border-amber-400/30 text-4xl font-black tracking-[0.3em] text-amber-300">
+                ----
+            </div>
+            <div id="modal-room-sync-status" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-300">
+                Status chmury: sprawdzanie...
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Otwórz grę na drugim telefonie, kliknij <strong>„Dołącz jako Sędzia”</strong> i wpisz powyższy kod.
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="copyRoomCode()" id="btn-copy-code" class="py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold text-sm">
+                    Kopiuj kod
+                </button>
+                <button onclick="closeRoomCodeModal()" class="py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm">
+                    Gotowe
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POTWIERDZENIA (ZAMIAST ALERT/CONFIRM) -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 bg-[#111730] border border-slate-700 space-y-4 text-center shadow-2xl">
+            <h3 id="confirm-title" class="text-lg font-black text-white">Czy na pewno?</h3>
+            <p id="confirm-message" class="text-sm text-slate-300">Treść komunikatu</p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="closeConfirmModal()" class="py-3 rounded-xl bg-slate-800 text-slate-300 font-bold text-sm">Anuluj</button>
+                <button id="confirm-ok-btn" class="py-3 rounded-xl bg-rose-600 text-white font-bold text-sm">Potwierdź</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // 0. INICJALIZACJA FIREBASE FIRESTORE (SYNCHRONIZACJA NA 2 TELEFONY)
+        // =========================================================================
+        // Jeśli wrzucasz aplikację na GitHub Pages, wklej poniżej swój obiekt konfiguracji
+        // z konsoli Firebase (Ustawienia projektu -> Twoje aplikacje -> Web):
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCmdlt-z4yNRPzY0RH2fYSM0mq0XnyVopY",
+            authDomain: "marilyn-monroe-tabu.firebaseapp.com",
+            projectId: "marilyn-monroe-tabu",
+            storageBucket: "marilyn-monroe-tabu.firebasestorage.app",
+            messagingSenderId: "192801002848",
+            appId: "1:192801002848:web:a1d515fb9894756d627a05",
+            measurementId: "G-ZKKE1E8QRM"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'marilyn-monroe-tabu';
+        let db = null;
+        let auth = null;
+        let firebaseUser = null;
+        let firebaseReadyPromise = null;
+        let lastCloudError = null;
+
+        function setCloudStatus(text, isOk = false) {
+            const el = document.getElementById('modal-room-sync-status');
+            if (!el) return;
+            el.textContent = text;
+            el.className = isOk
+                ? "text-xs font-bold px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300"
+                : "text-xs font-bold px-3 py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-300";
+        }
+
+        async function initFirebase() {
+            if (db) return db;
+            if (firebaseReadyPromise) return firebaseReadyPromise;
+            firebaseReadyPromise = (async () => {
+                try {
+                    const firebaseConfig = MANUAL_FIREBASE_CONFIG
+                        ? MANUAL_FIREBASE_CONFIG
+                        : (typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null);
+                    if (!firebaseConfig) {
+                        lastCloudError = "Brak konfiguracji Firebase.";
+                        setCloudStatus(lastCloudError, false);
+                        firebaseReadyPromise = null;
+                        return null;
+                    }
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    // Logowanie anonimowe jest opcjonalne (jeśli reguły Firestore mają allow read, write: if true)
+                    try {
+                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                            firebaseUser = cred.user;
+                        } else {
+                            const cred = await signInAnonymously(auth);
+                            firebaseUser = cred.user;
+                        }
+                    } catch (authErr) {
+                        console.warn("Logowanie anonimowe pominięte (próba bezpośredniego zapisu):", authErr?.code || authErr);
+                    }
+
+                    lastCloudError = null;
+                    return db;
+                } catch (err) {
+                    lastCloudError = "Błąd inicjalizacji Firebase: " + (err?.message || err);
+                    setCloudStatus(lastCloudError, false);
+                    firebaseReadyPromise = null;
+                    return null;
+                }
+            })();
+            return firebaseReadyPromise;
+        }
+
+        // Stan synchronizacji pokoju
+        const syncState = {
+            role: 'host', // 'host' | 'referee'
+            roomCode: null,
+            unsubscribeRoom: null,
+            lastProcessedCommandId: null,
+            lastRefTurnKey: null,
+            lastRefHistoryLen: 0,
+            lastRefCardId: null
+        };
+
+        function generateRoomCode() {
+            // Bez łatwych do pomylenia znaków (0/O, 1/I)
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        function getRoomDocRef(code) {
+            return doc(db, 'artifacts', appId, 'public', 'data', 'tabu_rooms', code.toUpperCase());
+        }
+
+        async function ensureHostRoom() {
+            if (!syncState.roomCode) {
+                syncState.roomCode = generateRoomCode();
+            }
+            syncState.role = 'host';
+            updateHeaderRoomCodeUI();
+
+            const firestoreDb = await initFirebase();
+            if (!firestoreDb) return;
+
+            // Nasłuchiwanie na akcje Sędziego (np. przycisk SKUCHA! lub korekta ostatniego ruchu)
+            if (syncState.unsubscribeRoom) {
+                syncState.unsubscribeRoom();
+            }
+
+            const roomRef = getRoomDocRef(syncState.roomCode);
+            await pushHostStateToRoom();
+
+            syncState.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+                if (!snap.exists() || syncState.role !== 'host') return;
+                const data = snap.data();
+                if (!data || !data.refereeCommand) return;
+
+                const cmd = data.refereeCommand;
+                if (cmd.id && cmd.id !== syncState.lastProcessedCommandId) {
+                    syncState.lastProcessedCommandId = cmd.id;
+                    executeRefereeCommandOnHost(cmd);
+                }
+            }, (err) => {
+                lastCloudError = "Błąd odczytu pokoju: " + (err?.code || err?.message || err);
+                setCloudStatus(lastCloudError, false);
+            });
+        }
+
+        async function pushHostStateToRoom() {
+            if (syncState.role !== 'host' || !syncState.roomCode || !db) return;
+
+            const currentView = getActiveViewId();
+            const team = gameState.teams[gameState.currentTeamIndex] || null;
+
+            const payload = {
+                roomCode: syncState.roomCode,
+                updatedAt: Date.now(),
+                view: currentView,
+                mode: gameState.mode,
+                isTurnActive: gameState.isTurnActive,
+                timerSeconds: gameState.timerSeconds,
+                currentRound: gameState.currentRound,
+                totalRoundsPerTeam: gameState.totalRoundsPerTeam,
+                currentTeamName: team ? team.name : (gameState.mode === 'casual' ? 'Tryb Luźny' : ''),
+                teams: gameState.teams.map(t => ({
+                    name: t.name,
+                    score: t.score,
+                    correct: t.correct,
+                    wrong: t.wrong
+                })),
+                currentCard: gameState.currentCard ? {
+                    id: gameState.currentCard.id,
+                    name: gameState.currentCard.name,
+                    category: gameState.currentCard.category,
+                    taboo: gameState.currentCard.taboo
+                } : null,
+                turnStats: {
+                    correct: gameState.turnStats.correct,
+                    wrong: gameState.turnStats.wrong,
+                    history: gameState.turnStats.history
+                }
+            };
+
+            try {
+                await setDoc(getRoomDocRef(syncState.roomCode), payload, { merge: true });
+                lastCloudError = null;
+                setCloudStatus("Połączono z bazą Firebase ✓ Pokój aktywny", true);
+            } catch (e) {
+                lastCloudError = "Błąd zapisu Firestore (" + (e?.code || "nieznany") + "): sprawdź zakładkę Zasady w Firebase!";
+                setCloudStatus(lastCloudError, false);
+                console.warn("Nie udało się zsynchronizować stanu:", e);
+            }
+        }
+
+        function executeRefereeCommandOnHost(cmd) {
+            if (cmd.type === 'SKUCHA') {
+                // Sędzia wcisnął SKUCHA! na bieżącej karcie
+                if (gameState.isTurnActive && !isCardAnimating) {
+                    handleCardDecision(false, true);
+                }
+            } else if (cmd.type === 'TOGGLE_HISTORY_ITEM') {
+                const idx = cmd.index;
+                if (typeof idx === 'number' && gameState.turnStats.history[idx]) {
+                    const item = gameState.turnStats.history[idx];
+                    item.guessed = !item.guessed;
+                    recalculateTurnStatsFromHistory();
+                    if (item.guessed) {
+                        SoundEngine.correct();
+                    } else {
+                        SoundEngine.wrong();
+                    }
+                    updateTurnHUD();
+                    if (getActiveViewId() === 'view-turn-summary') {
+                        renderTurnSummaryUI();
+                    }
+                    pushHostStateToRoom();
+                }
+            }
+        }
+
+        function recalculateTurnStatsFromHistory() {
+            let c = 0;
+            let w = 0;
+            for (const h of gameState.turnStats.history) {
+                if (h.guessed) c++;
+                else w++;
+            }
+            gameState.turnStats.correct = c;
+            gameState.turnStats.wrong = w;
+        }
+
+        function updateHeaderRoomCodeUI() {
+            const badge = document.getElementById('room-code-badge');
+            const headerCode = document.getElementById('header-room-code');
+            const menuCode = document.getElementById('menu-room-code');
+            const readyHint = document.getElementById('ready-room-hint');
+            const readyCodeText = document.getElementById('ready-room-code-text');
+
+            if (syncState.roomCode) {
+                if (badge) {
+                    badge.classList.remove('hidden');
+                    badge.classList.add('flex');
+                }
+                if (headerCode) headerCode.textContent = syncState.roomCode;
+                if (menuCode) menuCode.textContent = syncState.roomCode;
+                if (readyHint && readyCodeText) {
+                    readyHint.classList.remove('hidden');
+                    readyCodeText.textContent = syncState.roomCode;
+                }
+            } else {
+                if (badge) {
+                    badge.classList.add('hidden');
+                    badge.classList.remove('flex');
+                }
+                if (menuCode) menuCode.textContent = 'BRAK';
+                if (readyHint) readyHint.classList.add('hidden');
+            }
+        }
+
+        function openRoomCodeModal() {
+            if (!syncState.roomCode) return;
+            document.getElementById('modal-big-room-code').textContent = syncState.roomCode;
+            document.getElementById('btn-copy-code').textContent = 'Kopiuj kod';
+            document.getElementById('modal-room-code').classList.remove('hidden');
+            if (syncState.role === 'host') {
+                pushHostStateToRoom();
+            }
+        }
+
+        function closeRoomCodeModal() {
+            document.getElementById('modal-room-code').classList.add('hidden');
+        }
+
+        function copyRoomCode() {
+            if (!syncState.roomCode) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = syncState.roomCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                document.getElementById('btn-copy-code').textContent = 'Skopiowano! ✓';
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+        }
+
+        // =========================================================================
+        // LOGIKA SĘDZIEGO / MISTRZA GRY (2. TELEFON)
+        // =========================================================================
+        function openRefereeJoinModal() {
+            SoundEngine.init();
+            document.getElementById('input-room-code').value = '';
+            document.getElementById('referee-join-error').classList.add('hidden');
+            document.getElementById('modal-referee-join').classList.remove('hidden');
+            setTimeout(() => document.getElementById('input-room-code').focus(), 100);
+        }
+
+        function closeRefereeJoinModal() {
+            document.getElementById('modal-referee-join').classList.add('hidden');
+        }
+
+        async function connectAsReferee() {
+            const rawCode = document.getElementById('input-room-code').value.trim().toUpperCase();
+            const errEl = document.getElementById('referee-join-error');
+            const btn = document.getElementById('btn-referee-connect');
+
+            if (rawCode.length !== 4) {
+                errEl.textContent = "Wpisz dokładnie 4 znaki kodu pokoju.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Łączenie...";
+            errEl.classList.add('hidden');
+
+            try {
+                const firestoreDb = await initFirebase();
+                if (!firestoreDb || !db) {
+                    throw new Error(lastCloudError || "Brak połączenia z bazą danych.");
+                }
+
+                const roomRef = getRoomDocRef(rawCode);
+                const initialSnap = await getDoc(roomRef);
+
+                if (!initialSnap.exists()) {
+                    errEl.textContent = "Nie znaleziono pokoju " + rawCode + ". Upewnij się, że na 1. telefonie pokój jest utworzony.";
+                    errEl.classList.remove('hidden');
+                    btn.disabled = false;
+                    btn.textContent = "Połącz";
+                    return;
+                }
+
+                syncState.role = 'referee';
+                syncState.roomCode = rawCode;
+                updateHeaderRoomCodeUI();
+
+                if (syncState.unsubscribeRoom) {
+                    syncState.unsubscribeRoom();
+                }
+
+                syncState.unsubscribeRoom = onSnapshot(roomRef, (snap) => {
+                    if (!snap.exists()) return;
+                    renderRefereeView(snap.data());
+                }, (err) => {
+                    console.warn("Błąd synchronizacji Sędziego:", err);
+                });
+
+                closeRefereeJoinModal();
+                showView('view-referee');
+            } catch (e) {
+                errEl.textContent = "Błąd (" + (e?.code || "połączenia") + "): " + (e?.message || "Sprawdź zasady Firestore i internet.");
+                errEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Połącz";
+            }
+        }
+
+        function renderRefereeView(data) {
+            if (syncState.role !== 'referee') return;
+
+            // Jeśli Host jest na ekranie podsumowania tury — pokaż Sędziemu ten sam ekran weryfikacji!
+            if (data.view === 'view-turn-summary') {
+                gameState.mode = data.mode;
+                gameState.currentRound = data.currentRound || 1;
+                gameState.totalRoundsPerTeam = data.totalRoundsPerTeam || 4;
+                gameState.turnStats = data.turnStats || { correct: 0, wrong: 0, history: [] };
+
+                document.getElementById('summary-badge-top').textContent = "Podsumowanie tury — Weryfikacja (Sędzia)";
+                document.getElementById('summary-team-title').textContent = data.currentTeamName || "Drużyna";
+                document.getElementById('summary-round-info').textContent = `Tura ${gameState.currentRound} z ${gameState.totalRoundsPerTeam} • Możesz kliknąć hasło, aby skorygować wynik`;
+                document.getElementById('btn-next-turn').textContent = "OCZEKIWANIE NA HOSTA...";
+                document.getElementById('btn-next-turn').disabled = true;
+                document.getElementById('btn-next-turn').classList.add('opacity-60');
+
+                renderTurnSummaryUI();
+                showView('view-turn-summary');
+                return;
+            }
+
+            // Jeśli Host wyświetla wyniki końcowe
+            if (data.view === 'view-gameover' && Array.isArray(data.teams) && data.teams.length > 0) {
+                gameState.teams = data.teams;
+                gameState.totalRoundsPerTeam = data.totalRoundsPerTeam || 4;
+                showFinalLeaderboard();
+                return;
+            }
+
+            // W przeciwnym razie Sędzia pozostaje w widoku 'view-referee'
+            if (getActiveViewId() !== 'view-referee') {
+                showView('view-referee');
+            }
+
+            const stats = data.turnStats || { correct: 0, wrong: 0, history: [] };
+            const net = stats.correct - stats.wrong;
+
+            document.getElementById('ref-correct').textContent = String(stats.correct);
+            document.getElementById('ref-wrong').textContent = String(stats.wrong);
+            document.getElementById('ref-total').textContent = net > 0 ? `+${net}` : String(net);
+
+            const timerBox = document.getElementById('ref-timer-box');
+            const timerEl = document.getElementById('ref-timer');
+
+            if (data.mode === 'casual') {
+                timerBox.classList.add('hidden');
+                document.getElementById('ref-mode-subtitle').textContent = "Tryb Luźny • Na żywo";
+            } else {
+                timerBox.classList.remove('hidden');
+                const secs = typeof data.timerSeconds === 'number' ? data.timerSeconds : 60;
+                timerEl.textContent = String(secs);
+                if (secs <= 10 && secs > 0 && data.isTurnActive) {
+                    timerEl.classList.add('timer-urgent');
+                } else {
+                    timerEl.classList.remove('timer-urgent');
+                }
+                const teamLabel = data.currentTeamName || "Drużyna";
+                document.getElementById('ref-mode-subtitle').textContent = `${teamLabel} • Tura ${data.currentRound || 1}/${data.totalRoundsPerTeam || 4}`;
+            }
+
+            const waitingBox = document.getElementById('ref-waiting-box');
+            const activeArea = document.getElementById('ref-active-card-area');
+
+            if (data.isTurnActive && data.currentCard) {
+                waitingBox.classList.add('hidden');
+                activeArea.classList.remove('hidden');
+
+                // Dźwięk przy zmianie karty u Sędziego
+                if (syncState.lastRefCardId && syncState.lastRefCardId !== data.currentCard.id) {
+                    const prevItem = stats.history[stats.history.length - 1];
+                    if (prevItem) {
+                        prevItem.guessed ? SoundEngine.correct() : SoundEngine.wrong();
+                    }
+                }
+                syncState.lastRefCardId = data.currentCard.id;
+
+                document.getElementById('ref-card-category').textContent = data.currentCard.category;
+                document.getElementById('ref-card-character').textContent = data.currentCard.name;
+                document.getElementById('ref-card-taboo-list').innerHTML = data.currentCard.taboo.map(w => `
+                    <div class="taboo-pill rounded-2xl py-2.5 px-4 text-center text-base sm:text-lg font-extrabold text-rose-100 tracking-wide">
+                        ${escapeHtml(w)}
+                    </div>
+                `).join('');
+
+                // Pasek korekty ostatniego ruchu
+                const lastBar = document.getElementById('ref-last-move-bar');
+                if (stats.history && stats.history.length > 0) {
+                    const lastIdx = stats.history.length - 1;
+                    const lastItem = stats.history[lastIdx];
+                    lastBar.classList.remove('hidden');
+
+                    const statusLabel = lastItem.guessed
+                        ? `<span class="text-emerald-400">Zaliczone (+1)</span>`
+                        : `<span class="text-rose-400">Odrzucone (-1)</span>`;
+
+                    document.getElementById('ref-last-move-text').innerHTML = `${escapeHtml(lastItem.name)} — ${statusLabel}`;
+
+                    const toggleBtn = document.getElementById('ref-btn-toggle-last');
+                    if (lastItem.guessed) {
+                        toggleBtn.textContent = "Zmień na Skuchę (-2 pkt)";
+                        toggleBtn.className = "px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/50 text-rose-200 font-black text-xs shrink-0 active:scale-95 transition";
+                    } else {
+                        toggleBtn.textContent = "Przywróć (+2 pkt)";
+                        toggleBtn.className = "px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 font-black text-xs shrink-0 active:scale-95 transition";
+                    }
+                } else {
+                    lastBar.classList.add('hidden');
+                }
+            } else {
+                syncState.lastRefCardId = null;
+                waitingBox.classList.remove('hidden');
+                activeArea.classList.add('hidden');
+                document.getElementById('ref-room-label').textContent = syncState.roomCode || '----';
+
+                if (data.view === 'view-ready') {
+                    document.getElementById('ref-waiting-title').textContent = `Następna: ${data.currentTeamName || 'Drużyna'}`;
+                    document.getElementById('ref-waiting-desc').textContent = `Tura ${data.currentRound || 1} z ${data.totalRoundsPerTeam || 4}. Czekamy aż Podpowiadający kliknie START RUNDY.`;
+                } else {
+                    document.getElementById('ref-waiting-title').textContent = "Oczekiwanie na start gry";
+                    document.getElementById('ref-waiting-desc').textContent = "Host konfiguruje rozgrywkę. Karta pojawi się automatycznie po rozpoczęciu.";
+                }
+
+                const miniBoard = document.getElementById('ref-waiting-scoreboard');
+                if (Array.isArray(data.teams) && data.teams.length > 0) {
+                    miniBoard.innerHTML = data.teams.map(t => `
+                        <div class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-900/90 border border-slate-800 text-slate-300">
+                            ${escapeHtml(t.name)}: <span class="text-white font-black">${t.score} pkt</span>
+                        </div>
+                    `).join('');
+                } else {
+                    miniBoard.innerHTML = '';
+                }
+            }
+        }
+
+        async function sendRefereeCommand(commandObj) {
+            if (syncState.role !== 'referee' || !syncState.roomCode || !db) return;
+            try {
+                await updateDoc(getRoomDocRef(syncState.roomCode), {
+                    refereeCommand: {
+                        ...commandObj,
+                        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                        timestamp: Date.now()
+                    }
+                });
+            } catch (e) {
+                console.warn("Nie udało się wysłać komendy Sędziego:", e);
+            }
+        }
+
+        function refereeTriggerSkucha() {
+            SoundEngine.init();
+            SoundEngine.wrong();
+            const btn = document.getElementById('ref-btn-skucha');
+            btn.classList.add('scale-95');
+            setTimeout(() => btn.classList.remove('scale-95'), 150);
+
+            sendRefereeCommand({ type: 'SKUCHA' });
+        }
+
+        function refereeToggleLastMove() {
+            SoundEngine.init();
+            const barText = document.getElementById('ref-last-move-text').textContent;
+            // Odczytujemy bieżący indeks ostatniego elementu z ostatniego snapshotu
+            getDoc(getRoomDocRef(syncState.roomCode)).then(snap => {
+                if (!snap.exists()) return;
+                const hist = snap.data()?.turnStats?.history || [];
+                if (hist.length === 0) return;
+                const lastIndex = hist.length - 1;
+                sendRefereeCommand({ type: 'TOGGLE_HISTORY_ITEM', index: lastIndex });
+            });
+        }
+
+        // =========================================================================
+        // 1. BAZA 400 PRZEMYŚLANYCH KART (BEZ HISTORYCZNYCH FILOZOFÓW)
+        // =========================================================================
+        const CARDS_DATABASE = [
+            // --- POLSKIE GWIAZDY KINA, SERIALI I KABARETU ---
+            { id: 1, name: "Cezary Żak", category: "Seriale / Kino", taboo: ["ksiądz", "wójt", "Ranczo"] },
+            { id: 2, name: "Artur Barciś", category: "Seriale / Kino", taboo: ["Czerepach", "Norek", "Miodowe lata"] },
+            { id: 3, name: "Tadeusz Sznuk", category: "Telewizja", taboo: ["Jeden z dziesięciu", "teleturniej", "prowadzący"] },
+            { id: 4, name: "Karol Strasburger", category: "Telewizja", taboo: ["Familiada", "suchary", "żarty"] },
+            { id: 5, name: "Hubert Urbański", category: "Telewizja", taboo: ["Milionerzy", "telefon do przyjaciela", "pytanie"] },
+            { id: 6, name: "Magda Gessler", category: "Telewizja", taboo: ["Kuchenne rewolucje", "talerze", "loki"] },
+            { id: 7, name: "Kuba Wojewódzki", category: "Telewizja", taboo: ["TVN", "kanapa", "król"] },
+            { id: 8, name: "Robert Makłowicz", category: "Telewizja / Kulinaria", taboo: ["gotowanie", "podróże", "koperek"] },
+            { id: 9, name: "Andrzej Grabowski", category: "Seriale / Kino", taboo: ["Ferdek", "Kiepscy", "piwo"] },
+            { id: 10, name: "Tomasz Karolak", category: "Kino / Seriale", taboo: ["Rodzinka.pl", "przerwa między zębami", "Listy do M."] },
+            { id: 11, name: "Bogusław Linda", category: "Kino", taboo: ["Psy", "Franz Maurer", "nie chce mi się z tobą gadać"] },
+            { id: 12, name: "Cezary Pazura", category: "Kino / Kabaret", taboo: ["Kiler", "13 posterunek", "Jurek"] },
+            { id: 13, name: "Jerzy Stuhr", category: "Kino", taboo: ["Seksmisja", "Osioł", "Shrek"] },
+            { id: 14, name: "Maciej Stuhr", category: "Kino", taboo: ["Chłopaki nie płaczą", "Belfer", "ojciec"] },
+            { id: 15, name: "Borys Szyc", category: "Kino", taboo: ["Wojna polsko-ruska", "Silny", "Zimna wojna"] },
+            { id: 16, name: "Piotr Adamczyk", category: "Kino", taboo: ["papież", "Jan Paweł II", "Karol"] },
+            { id: 17, name: "Marcin Dorociński", category: "Kino", taboo: ["Gambit królowej", "Pitbull", "Hollywood"] },
+            { id: 18, name: "Dawid Ogrodnik", category: "Kino", taboo: ["Jesteś Bogiem", "Rahim", "Ostatnia rodzina"] },
+            { id: 19, name: "Małgorzata Kożuchowska", category: "Seriale", taboo: ["Hanka Mostowiak", "kartony", "Rodzinka.pl"] },
+            { id: 20, name: "Krystyna Janda", category: "Kino / Teatr", taboo: ["Człowiek z marmuru", "Och-Teatr", "Przesłuchanie"] },
+            { id: 21, name: "Anna Przybylska", category: "Kino / Seriale", taboo: ["Złotopolscy", "Marylka", "Bieniuk"] },
+            { id: 22, name: "Katarzyna Cichopek", category: "Seriale / TV", taboo: ["M jak miłość", "Kinga", "Kurzopki"] },
+            { id: 23, name: "Krzysztof Ibisz", category: "Telewizja", taboo: ["Polsat", "młodość", "Awantura o kasę"] },
+            { id: 24, name: "Marcin Prokop", category: "Telewizja", taboo: ["Dzień Dobry TVN", "wzrost", "Hołownia"] },
+            { id: 25, name: "Dorota Wellman", category: "Telewizja", taboo: ["Dzień Dobry TVN", "Prokop", "poranek"] },
+            { id: 26, name: "Wojciech Mann", category: "Radio / TV", taboo: ["Szansa na sukces", "Trójka", "tusza"] },
+            { id: 27, name: "Tadeusz Drozda", category: "Telewizja", taboo: ["Śmiechu warte", "Herbatka u Tadka", "wąsy"] },
+            { id: 28, name: "Zygmunt Chajzer", category: "Telewizja", taboo: ["Idź na całość", "Zonk", "proszek Vizir"] },
+            { id: 29, name: "Filip Chajzer", category: "Telewizja", taboo: ["kebab", "Zygmunt", "DDTVN"] },
+            { id: 30, name: "Janusz Rewiński", category: "Kino / Kabaret", taboo: ["Siara", "Kiler", "Tygrysy Europy"] },
+            { id: 31, name: "Krzysztof Kowalewski", category: "Kino", taboo: ["Zagłoba", "Miś", "Brunet wieczorową porą"] },
+            { id: 32, name: "Stanisław Tym", category: "Kino / Kabaret", taboo: ["Miś", "Ochódzki", "Rejs"] },
+            { id: 33, name: "Marek Kondrat", category: "Kino", taboo: ["Dzień świra", "Adaś Miauczyński", "wino"] },
+            { id: 34, name: "Olaf Lubaszenko", category: "Kino", taboo: ["Chłopaki nie płaczą", "Poranek kojota", "reżyser"] },
+            { id: 35, name: "Michał Milowicz", category: "Kino / Muzyka", taboo: ["Bolec", "Elvis", "Chłopaki nie płaczą"] },
+            { id: 36, name: "Piotr Fronczewski", category: "Kino / Dubbing", taboo: ["Pan Kleks", "Franek Kimono", "Rodzina zastępcza"] },
+            { id: 37, name: "Gabriela Kownacka", category: "Seriale", taboo: ["Rodzina zastępcza", "Anka", "Fronczewski"] },
+            { id: 38, name: "Bartłomiej Topa", category: "Kino / Seriale", taboo: ["1670", "Jan Paweł", "Wesele"] },
+            { id: 39, name: "Michał Sikorski", category: "Seriale", taboo: ["ksiądz Jakub", "1670", "Adamczycha"] },
+            { id: 40, name: "Jakub Gierszał", category: "Kino", taboo: ["Sala samobójców", "Najlepszy", "Chyłka"] },
+            { id: 41, name: "Magdalena Cielecka", category: "Kino / Seriale", taboo: ["Chyłka", "prawniczka", "Katyń"] },
+            { id: 42, name: "Agata Kulesza", category: "Kino", taboo: ["Ida", "Róża", "Oscar"] },
+            { id: 43, name: "Joanna Kulig", category: "Kino", taboo: ["Zimna wojna", "Kler", "śpiew"] },
+            { id: 44, name: "Arkadiusz Jakubik", category: "Kino / Muzyka", taboo: ["Kler", "Dom zły", "Dr Misio"] },
+            { id: 45, name: "Robert Więckiewicz", category: "Kino", taboo: ["Wałęsa", "W ciemności", "Pod Mocnym Aniołem"] },
+            { id: 46, name: "Janusz Gajos", category: "Kino", taboo: ["Czterej pancerni", "Janek", "Kler"] },
+            { id: 47, name: "Franciszek Pieczka", category: "Kino / Seriale", taboo: ["Gustlik", "Stach Japycz", "Ranczo"] },
+            { id: 48, name: "Daniel Olbrychski", category: "Kino", taboo: ["Kmicic", "Potop", "szabla"] },
+            { id: 49, name: "Zbigniew Zamachowski", category: "Kino", taboo: ["Wołodyjowski", "Shrek", "Trzy kolory"] },
+            { id: 50, name: "Wojciech Smarzowski", category: "Kino", taboo: ["Wesele", "Kler", "Wołyń"] },
+            { id: 51, name: "Patryk Vega", category: "Kino", taboo: ["Pitbull", "Botoks", "przekleństwa"] },
+            { id: 52, name: "Katarzyna Nosowska", category: "Muzyka", taboo: ["Hey", "A ja żem jej powiedziała", "Szczecin"] },
+            { id: 53, name: "Dawid Podsiadło", category: "Muzyka", taboo: ["Małomiasteczkowy", "Stadion Narodowy", "wąsy"] },
+            { id: 54, name: "Sanah", category: "Muzyka", taboo: ["Szampan", "Zuzanna", "poezja"] },
+            { id: 55, name: "Taco Hemingway", category: "Muzyka", taboo: ["Tamagotchi", "Fifi", "Iga Lis"] },
+            { id: 56, name: "Quebonafide", category: "Muzyka", taboo: ["tatuaże", "Ciechanów", "Natalia Szroeder"] },
+            { id: 57, name: "Mata", category: "Muzyka", taboo: ["Patointeligencja", "Matczak", "McDonald's"] },
+            { id: 58, name: "Bedoes", category: "Muzyka", taboo: ["Bydgoszcz", "2115", "Chłopaki nie płaczą"] },
+            { id: 59, name: "Zenek Martyniuk", category: "Muzyka", taboo: ["Akcent", "Przez twe oczy zielone", "disco polo"] },
+            { id: 60, name: "Marcin Miller", category: "Muzyka", taboo: ["Boys", "Jesteś szalona", "disco polo"] },
+            { id: 61, name: "Sławomir", category: "Muzyka", taboo: ["Miłość w Zakopanem", "Kajra", "rock polo"] },
+            { id: 62, name: "Maryla Rodowicz", category: "Muzyka", taboo: ["Małgośka", "Sylwester", "odmrażanie"] },
+            { id: 63, name: "Krzysztof Krawczyk", category: "Muzyka", taboo: ["Parostatek", "Trubadurzy", "Bo jesteś ty"] },
+            { id: 64, name: "Zbigniew Wodecki", category: "Muzyka", taboo: ["Pszczółka Maja", "Chałupy", "skrzypce"] },
+            { id: 65, name: "Czesław Niemen", category: "Muzyka", taboo: ["Dziwny jest ten świat", "Sen o Warszawie", "kapelusz"] },
+            { id: 66, name: "Kora", category: "Muzyka", taboo: ["Maanam", "Cykady na Cykladach", "Boskie Buenos"] },
+            { id: 67, name: "Beata Kozidrak", category: "Muzyka", taboo: ["Bajm", "Biała armia", "Lublin"] },
+            { id: 68, name: "Doda", category: "Muzyka", taboo: ["Virgin", "Rabczewska", "Majdan"] },
+            { id: 69, name: "Edyta Górniak", category: "Muzyka", taboo: ["To nie ja", "Eurowizja", "hymn"] },
+            { id: 70, name: "Justyna Steczkowska", category: "Muzyka", taboo: ["Dziewczyna Szamana", "Gaja", "skrzypce"] },
+            { id: 71, name: "Kamil Bednarek", category: "Muzyka", taboo: ["reggae", "Mam Talent", "dredy"] },
+            { id: 72, name: "Grzegorz Markowski", category: "Muzyka", taboo: ["Perfect", "Autobiografia", "Chcemy być sobą"] },
+            { id: 73, name: "Muniek Staszczyk", category: "Muzyka", taboo: ["T.Love", "Warszawa", "King"] },
+            { id: 74, name: "Kazik Staszewski", category: "Muzyka", taboo: ["Kult", "Baranek", "Twój ból jest lepszy niż mój"] },
+            { id: 75, name: "Piotr Rogucki", category: "Muzyka / Kino", taboo: ["Coma", "Leszek Żukowski", "Karaś"] },
+            { id: 76, name: "Krzysztof Zalewski", category: "Muzyka", taboo: ["Idol", "Miłość miłość", "Zabawa"] },
+            { id: 77, name: "Brodka", category: "Muzyka", taboo: ["Granda", "Idol", "Miał być ślub"] },
+            { id: 78, name: "Vito Bambino", category: "Muzyka", taboo: ["Bitamina", "Dom", "Niemcy"] },
+            { id: 79, name: "Young Leosia", category: "Muzyka", taboo: ["Szklanki", "różowe włosy", "Żabson"] },
+            { id: 80, name: "Malik Montana", category: "Muzyka", taboo: ["GM2L", "High League", "niemiecki"] },
+
+            // --- POLSKI I ŚWIATOWY SPORT ---
+            { id: 81, name: "Robert Lewandowski", category: "Sport", taboo: ["FC Barcelona", "Bayern", "piłka"] },
+            { id: 82, name: "Iga Świątek", category: "Sport", taboo: ["tenis", "rakieta", "Roland Garros"] },
+            { id: 83, name: "Adam Małysz", category: "Sport", taboo: ["skoki", "orzeł", "Wisła"] },
+            { id: 84, name: "Kamil Stoch", category: "Sport", taboo: ["skoki", "Ząb", "złote medale"] },
+            { id: 85, name: "Piotr Żyła", category: "Sport", taboo: ["skoki", "śmieszny", "wywiady"] },
+            { id: 86, name: "Dawid Kubacki", category: "Sport", taboo: ["skoki", "Nowy Targ", "Turniej Czterech Skoczni"] },
+            { id: 87, name: "Justyna Kowalczyk", category: "Sport", taboo: ["biegi narciarskie", "Bjoergen", "Kasina Wielka"] },
+            { id: 88, name: "Mariusz Pudzianowski", category: "Sport", taboo: ["siłacz", "KSW", "mięśnie"] },
+            { id: 89, name: "Mamed Khalidov", category: "Sport", taboo: ["KSW", "Czeczenia", "Olsztyn"] },
+            { id: 90, name: "Jan Błachowicz", category: "Sport", taboo: ["UFC", "legendarna polska siła", "Cieszyn"] },
+            { id: 91, name: "Joanna Jędrzejczyk", category: "Sport", taboo: ["UFC", "Olsztyn", "pas"] },
+            { id: 92, name: "Marcin Najman", category: "Sport / Media", taboo: ["Cesarz", "Fame MMA", "niebieska kurtka"] },
+            { id: 93, name: "Wojciech Szczęsny", category: "Sport", taboo: ["bramkarz", "Juventus", "Marina"] },
+            { id: 94, name: "Łukasz Fabiański", category: "Sport", taboo: ["bramkarz", "West Ham", "Premier League"] },
+            { id: 95, name: "Jakub Błaszczykowski", category: "Sport", taboo: ["Borussia Dortmund", "karny", "Kuba"] },
+            { id: 96, name: "Łukasz Piszczek", category: "Sport", taboo: ["Borussia Dortmund", "Goczałkowice", "obrońca"] },
+            { id: 97, name: "Grzegorz Krychowiak", category: "Sport", taboo: ["futro", "Sevilla", "Celia"] },
+            { id: 98, name: "Kamil Grosicki", category: "Sport", taboo: ["Turbo", "Pogoń Szczecin", "skrzydłowy"] },
+            { id: 99, name: "Zbigniew Boniek", category: "Sport", taboo: ["PZPN", "rudy", "Juventus"] },
+            { id: 100, name: "Kazimierz Górski", category: "Sport", taboo: ["trener tysiąclecia", "Wembley", "piłka jest okrągła"] },
+            { id: 101, name: "Robert Kubica", category: "Sport", taboo: ["Formuła 1", "bolid", "ręka"] },
+            { id: 102, name: "Bartosz Zmarzlik", category: "Sport", taboo: ["żużel", "Stal Gorzów", "mistrz świata"] },
+            { id: 103, name: "Tomasz Gollob", category: "Sport", taboo: ["żużel", "Bydgoszcz", "motor"] },
+            { id: 104, name: "Marcin Gortat", category: "Sport", taboo: ["NBA", "koszykówka", "młot"] },
+            { id: 105, name: "Jeremy Sochan", category: "Sport", taboo: ["NBA", "San Antonio Spurs", "kolorowe włosy"] },
+            { id: 106, name: "Bartosz Kurek", category: "Sport", taboo: ["siatkówka", "atakujący", "kapitan"] },
+            { id: 107, name: "Wilfredo Leon", category: "Sport", taboo: ["siatkówka", "Kuba", "zagrywka"] },
+            { id: 108, name: "Anita Włodarczyk", category: "Sport", taboo: ["rzut młotem", "rekord świata", "złoto"] },
+            { id: 109, name: "Otylia Jędrzejczak", category: "Sport", taboo: ["pływanie", "motylek", "Ateny"] },
+            { id: 110, name: "Andrzej Gołota", category: "Sport", taboo: ["boks", "Bowe", "ciosy poniżej pasa"] },
+            { id: 111, name: "Tomasz Adamek", category: "Sport", taboo: ["Góral", "boks", "Gilowice"] },
+            { id: 112, name: "Cristiano Ronaldo", category: "Sport", taboo: ["Portugalia", "Real Madryt", "SIUUU"] },
+            { id: 113, name: "Lionel Messi", category: "Sport", taboo: ["Argentyna", "Barcelona", "Złota Piłka"] },
+            { id: 114, name: "Neymar", category: "Sport", taboo: ["Brazylia", "PSG", "symulowanie"] },
+            { id: 115, name: "Kylian Mbappé", category: "Sport", taboo: ["Francja", "Real Madryt", "żółw"] },
+            { id: 116, name: "Erling Haaland", category: "Sport", taboo: ["Norwegia", "Manchester City", "cyborg"] },
+            { id: 117, name: "Zlatan Ibrahimović", category: "Sport", taboo: ["Szwecja", "nos", "lew"] },
+            { id: 118, name: "David Beckham", category: "Sport", taboo: ["Anglia", "Victoria", "rzuty wolne"] },
+            { id: 119, name: "Diego Maradona", category: "Sport", taboo: ["ręka Boga", "Argentyna", "Napoli"] },
+            { id: 120, name: "Pelé", category: "Sport", taboo: ["Brazylia", "król futbolu", "trzy mundiale"] },
+            { id: 121, name: "Michael Jordan", category: "Sport", taboo: ["Chicago Bulls", "koszykówka", "Air"] },
+            { id: 122, name: "LeBron James", category: "Sport", taboo: ["Lakers", "King", "koszykówka"] },
+            { id: 123, name: "Kobe Bryant", category: "Sport", taboo: ["Black Mamba", "Lakers", "helikopter"] },
+            { id: 124, name: "Usain Bolt", category: "Sport", taboo: ["Jamajka", "sprint", "100 metrów"] },
+            { id: 125, name: "Michael Phelps", category: "Sport", taboo: ["pływanie", "23 złote medale", "basen"] },
+            { id: 126, name: "Roger Federer", category: "Sport", taboo: ["Szwajcaria", "tenis", "Wimbledon"] },
+            { id: 127, name: "Rafael Nadal", category: "Sport", taboo: ["Hiszpania", "tenis", "mączka"] },
+            { id: 128, name: "Novak Djokovic", category: "Sport", taboo: ["Serbia", "tenis", "szczepionka"] },
+            { id: 129, name: "Lewis Hamilton", category: "Sport", taboo: ["Formuła 1", "Mercedes", "Ferrari"] },
+            { id: 130, name: "Max Verstappen", category: "Sport", taboo: ["Formuła 1", "Red Bull", "Holandia"] },
+            { id: 131, name: "Michael Schumacher", category: "Sport", taboo: ["Formuła 1", "Ferrari", "narty"] },
+            { id: 132, name: "Mike Tyson", category: "Sport", taboo: ["boks", "ucho", "tatuaż na twarzy"] },
+            { id: 133, name: "Muhammad Ali", category: "Sport", taboo: ["boks", "motyl", "pszczoła"] },
+            { id: 134, name: "Conor McGregor", category: "Sport", taboo: ["UFC", "Irlandia", "whisky"] },
+            { id: 135, name: "Tiger Woods", category: "Sport", taboo: ["golf", "kij", "dołek"] },
+
+            // --- INTERNET, YOUTUBE, STREAMING, POPKULTURA SIECI ---
+            { id: 136, name: "Friz", category: "Internet / YouTube", taboo: ["Ekipa", "lody", "Wiśniewski"] },
+            { id: 137, name: "Wersow", category: "Internet / YouTube", taboo: ["Friz", "sowa", "Maja"] },
+            { id: 138, name: "Tromba", category: "Internet / YouTube", taboo: ["Ekipa", "Marcysia", "Mateusz"] },
+            { id: 139, name: "Mini Majk", category: "Internet / YouTube", taboo: ["wzrost", "Ekipa", "karzeł"] },
+            { id: 140, name: "Blowek", category: "Internet / YouTube", taboo: ["Minecraft", "Karol", "subskrypcje"] },
+            { id: 141, name: "ReZi", category: "Internet / YouTube", taboo: ["Remigiusz", "Wierzgoń", "Minecraft"] },
+            { id: 142, name: "Stuu", category: "Internet / YouTube", taboo: ["Team X", "Pandora Gate", "Polski Pingwin"] },
+            { id: 143, name: "Boxdel", category: "Internet / YouTube", taboo: ["Fame MMA", "włodarz", "Aferki"] },
+            { id: 144, name: "Wardęga", category: "Internet / YouTube", taboo: ["pies pająk", "Wataha", "Pandora"] },
+            { id: 145, name: "Gimper", category: "Internet / YouTube", taboo: ["Hajsownicy", "Taniec z Gwiazdami", "Tomasz"] },
+            { id: 146, name: "Krzysztof Gonciarz", category: "Internet / YouTube", taboo: ["Japonia", "Zapytaj Beczkę", "Tokio"] },
+            { id: 147, name: "Abstrachuje", category: "Internet / YouTube", taboo: ["Czego nie mówią", "Czarek", "Masny"] },
+            { id: 148, name: "Gargamel", category: "Internet / YouTube", taboo: ["Smerfy", "Kuba", "Jacex"] },
+            { id: 149, name: "Izak", category: "Internet / Gaming", taboo: ["Counter-Strike", "komentator", "Piotr"] },
+            { id: 150, name: "PashaBiceps", category: "Gaming / Sport", taboo: ["Virtus.pro", "Counter-Strike", "my friend"] },
+            { id: 151, name: "Ewron", category: "Streaming", taboo: ["Fortnite", "Twitch", "krzyk"] },
+            { id: 152, name: "Xayoo", category: "Streaming", taboo: ["Twitch", "League of Legends", "Industries"] },
+            { id: 153, name: "Multi", category: "Internet / Muzyka", taboo: ["Young", "Twitch", "trap"] },
+            { id: 154, name: "Budda", category: "Internet / YouTube", taboo: ["loteria", "samochody", "Kamil"] },
+            { id: 155, name: "Książulo", category: "Internet / YouTube", taboo: ["kebab", "Muala", "jedzenie"] },
+            { id: 156, name: "MrBeast", category: "Internet / YouTube", taboo: ["pieniądze", "wyzwania", "Jimmy"] },
+            { id: 157, name: "PewDiePie", category: "Internet / YouTube", taboo: ["Szwecja", "Minecraft", "Felix"] },
+            { id: 158, name: "IShowSpeed", category: "Streaming", taboo: ["Ronaldo", "szczekanie", "salto"] },
+            { id: 159, name: "Khaby Lame", category: "Internet / TikTok", taboo: ["dłonie", "cisza", "life hacki"] },
+            { id: 160, name: "Ninja", category: "Gaming / Streaming", taboo: ["Fortnite", "niebieskie włosy", "Twitch"] },
+            { id: 161, name: "Testoviron", category: "Internet / Memy", taboo: ["pomarańcze", "Polacy", "zegarek"] },
+            { id: 162, name: "Krzysztof Kononowicz", category: "Internet / Memy", taboo: ["Białystok", "nie będzie niczego", "Szkolna 17"] },
+            { id: 163, name: "Major Suchodolski", category: "Internet / Memy", taboo: ["Kononowicz", "nitro", "Szkolna 17"] },
+            { id: 164, name: "Tiger Bonzo", category: "Internet / Memy", taboo: ["Kobra", "haker", "płyta główna"] },
+            { id: 165, name: "Gracjan Roztocki", category: "Internet / Memy", taboo: ["kupa", "krótkie spodenki", "śpiew"] },
+
+            // --- ZAGRANICZNE GWIAZDY KINA I MUZYKI ---
+            { id: 166, name: "Marilyn Monroe", category: "Ikona Kina", taboo: ["blondynka", "sukienka", "Kennedy"] },
+            { id: 167, name: "Leonardo DiCaprio", category: "Kino", taboo: ["Titanic", "Oscar", "25 lat"] },
+            { id: 168, name: "Johnny Depp", category: "Kino", taboo: ["Jack Sparrow", "Piraci z Karaibów", "Amber Heard"] },
+            { id: 169, name: "Brad Pitt", category: "Kino", taboo: ["Angelina Jolie", "Podziemny krąg", "Troja"] },
+            { id: 170, name: "Angelina Jolie", category: "Kino", taboo: ["Lara Croft", "Brad Pitt", "usta"] },
+            { id: 171, name: "Tom Cruise", category: "Kino", taboo: ["Mission Impossible", "Top Gun", "scjentologia"] },
+            { id: 172, name: "Keanu Reeves", category: "Kino", taboo: ["Matrix", "John Wick", "Neo"] },
+            { id: 173, name: "Will Smith", category: "Kino", taboo: ["Facet w czerni", "policzek", "Oscar"] },
+            { id: 174, name: "Dwayne Johnson", category: "Kino / Wrestling", taboo: ["The Rock", "mięśnie", "łysy"] },
+            { id: 175, name: "Arnold Schwarzenegger", category: "Kino / Sport", taboo: ["Terminator", "kulturystyka", "gubernator"] },
+            { id: 176, name: "Sylvester Stallone", category: "Kino", taboo: ["Rocky", "Rambo", "boks"] },
+            { id: 177, name: "Jackie Chan", category: "Kino", taboo: ["kung-fu", "kaskader", "Chiny"] },
+            { id: 178, name: "Bruce Lee", category: "Kino / Sztuki walki", taboo: ["smok", "nunczako", "kung-fu"] },
+            { id: 179, name: "Chuck Norris", category: "Kino / Memy", taboo: ["Strażnik Teksasu", "półobrót", "żarty"] },
+            { id: 180, name: "Jim Carrey", category: "Kino", taboo: ["Maska", "Ace Ventura", "miny"] },
+            { id: 181, name: "Rowan Atkinson", category: "Kino / Komedia", taboo: ["Jaś Fasola", "miś", "Mini"] },
+            { id: 182, name: "Eddie Murphy", category: "Kino", taboo: ["Gliniarz z Beverly Hills", "Osioł", "Gruby i chudszy"] },
+            { id: 183, name: "Adam Sandler", category: "Kino", taboo: ["komedie", "koszulki", "Netflix"] },
+            { id: 184, name: "Ryan Reynolds", category: "Kino", taboo: ["Deadpool", "Blake Lively", "Wrexham"] },
+            { id: 185, name: "Ryan Gosling", category: "Kino", taboo: ["Ken", "Barbie", "Drive"] },
+            { id: 186, name: "Margot Robbie", category: "Kino", taboo: ["Barbie", "Harley Quinn", "Wilk z Wall Street"] },
+            { id: 187, name: "Scarlett Johansson", category: "Kino", taboo: ["Czarna Wdowa", "Avengers", "Marvel"] },
+            { id: 188, name: "Robert Downey Jr.", category: "Kino", taboo: ["Iron Man", "Tony Stark", "Marvel"] },
+            { id: 189, name: "Chris Hemsworth", category: "Kino", taboo: ["Thor", "młot", "Australia"] },
+            { id: 190, name: "Tom Holland", category: "Kino", taboo: ["Spider-Man", "Zendaya", "spoilery"] },
+            { id: 191, name: "Zendaya", category: "Kino", taboo: ["Euforia", "Diuna", "Tom Holland"] },
+            { id: 192, name: "Timothée Chalamet", category: "Kino", taboo: ["Diuna", "Wonka", "loki"] },
+            { id: 193, name: "Jenna Ortega", category: "Seriale / Kino", taboo: ["Wednesday", "taniec", "Addams"] },
+            { id: 194, name: "Pedro Pascal", category: "Seriale", taboo: ["The Last of Us", "Mandalorian", "Narcos"] },
+            { id: 195, name: "Bryan Cranston", category: "Seriale", taboo: ["Breaking Bad", "Walter White", "Heisenberg"] },
+            { id: 196, name: "Cillian Murphy", category: "Kino / Seriale", taboo: ["Oppenheimer", "Peaky Blinders", "Tommy Shelby"] },
+            { id: 197, name: "Joaquin Phoenix", category: "Kino", taboo: ["Joker", "Gladiator", "Kommodus"] },
+            { id: 198, name: "Heath Ledger", category: "Kino", taboo: ["Joker", "Mroczny Rycerz", "Tajemnica Brokeback Mountain"] },
+            { id: 199, name: "Christian Bale", category: "Kino", taboo: ["Batman", "American Psycho", "schudnięcie"] },
+            { id: 200, name: "Morgan Freeman", category: "Kino", taboo: ["Bóg", "głos", "Skazani na Shawshank"] },
+            { id: 201, name: "Samuel L. Jackson", category: "Kino", taboo: ["Pulp Fiction", "Nick Fury", "motherfucker"] },
+            { id: 202, name: "Quentin Tarantino", category: "Kino", taboo: ["Pulp Fiction", "stopy", "krew"] },
+            { id: 203, name: "Steven Spielberg", category: "Kino", taboo: ["Park Jurajski", "Szczęki", "reżyser"] },
+            { id: 204, name: "Christopher Nolan", category: "Kino", taboo: ["Incepcja", "Interstellar", "Oppenheimer"] },
+            { id: 205, name: "Al Pacino", category: "Kino", taboo: ["Ojciec chrzestny", "Człowiek z blizną", "Tony Montana"] },
+            { id: 206, name: "Robert De Niro", category: "Kino", taboo: ["Taksówkarz", "Chłopcy z ferajny", "Ojciec chrzestny"] },
+            { id: 207, name: "Clint Eastwood", category: "Kino", taboo: ["western", "kowboj", "Brudny Harry"] },
+            { id: 208, name: "Harrison Ford", category: "Kino", taboo: ["Indiana Jones", "Han Solo", "biczyk"] },
+            { id: 209, name: "Daniel Radcliffe", category: "Kino", taboo: ["Harry Potter", "blizna", "czarodziej"] },
+            { id: 210, name: "Emma Watson", category: "Kino", taboo: ["Hermiona", "Harry Potter", "Piękna i Bestia"] },
+            { id: 211, name: "Michael Jackson", category: "Muzyka", taboo: ["król popu", "moonwalk", "Thriller"] },
+            { id: 212, name: "Freddie Mercury", category: "Muzyka", taboo: ["Queen", "wąsy", "Bohemian Rhapsody"] },
+            { id: 213, name: "Elvis Presley", category: "Muzyka", taboo: ["król rock and rolla", "Graceland", "biodra"] },
+            { id: 214, name: "Madonna", category: "Muzyka", taboo: ["Like a Virgin", "królowa popu", "Material Girl"] },
+            { id: 215, name: "Beyoncé", category: "Muzyka", taboo: ["Jay-Z", "Single Ladies", "Destiny's Child"] },
+            { id: 216, name: "Rihanna", category: "Muzyka", taboo: ["Umbrella", "Barbados", "Fenty"] },
+            { id: 217, name: "Taylor Swift", category: "Muzyka", taboo: ["Eras Tour", "byli chłopacy", "country"] },
+            { id: 218, name: "Lady Gaga", category: "Muzyka / Kino", taboo: ["Poker Face", "mięso", "Narodziny gwiazdy"] },
+            { id: 219, name: "Justin Bieber", category: "Muzyka", taboo: ["Baby", "Kanada", "Hailey"] },
+            { id: 220, name: "Eminem", category: "Muzyka", taboo: ["Slim Shady", "8 Mila", "Detroit"] },
+            { id: 221, name: "Snoop Dogg", category: "Muzyka", taboo: ["marihuana", "zioło", "Kalifornia"] },
+            { id: 222, name: "Tupac Shakur", category: "Muzyka", taboo: ["2Pac", "California Love", "bandana"] },
+            { id: 223, name: "50 Cent", category: "Muzyka", taboo: ["In Da Club", "kulki", "Curtis"] },
+            { id: 224, name: "Kanye West", category: "Muzyka", taboo: ["Ye", "Kim Kardashian", "Yeezy"] },
+            { id: 225, name: "Travis Scott", category: "Muzyka", taboo: ["Astroworld", "Kylie Jenner", "Fortnite"] },
+            { id: 226, name: "The Weeknd", category: "Muzyka", taboo: ["Blinding Lights", "Starboy", "Abel"] },
+            { id: 227, name: "Billie Eilish", category: "Muzyka", taboo: ["Bad Guy", "zielone włosy", "Finneas"] },
+            { id: 228, name: "Ariana Grande", category: "Muzyka", taboo: ["kucyk", "7 rings", "wysoki głos"] },
+            { id: 229, name: "Shakira", category: "Muzyka", taboo: ["Waka Waka", "Piqué", "biodra"] },
+            { id: 230, name: "Adele", category: "Muzyka", taboo: ["Hello", "Someone Like You", "Londyn"] },
+            { id: 231, name: "Ed Sheeran", category: "Muzyka", taboo: ["rudy", "Shape of You", "gitara"] },
+            { id: 232, name: "Bruno Mars", category: "Muzyka", taboo: ["Uptown Funk", "Hawaje", "kapelusz"] },
+            { id: 233, name: "Kurt Cobain", category: "Muzyka", taboo: ["Nirvana", "grunge", "Smells Like Teen Spirit"] },
+            { id: 234, name: "Bob Marley", category: "Muzyka", taboo: ["reggae", "Jamajka", "dredy"] },
+            { id: 235, name: "John Lennon", category: "Muzyka", taboo: ["The Beatles", "Imagine", "Yoko Ono"] },
+            { id: 236, name: "Elton John", category: "Muzyka", taboo: ["okulary", "fortepian", "Rocket Man"] },
+            { id: 237, name: "Ozzy Osbourne", category: "Muzyka", taboo: ["Black Sabbath", "nietoperz", "książę ciemności"] },
+            { id: 238, name: "Till Lindemann", category: "Muzyka", taboo: ["Rammstein", "ogień", "Niemcy"] },
+            { id: 239, name: "David Guetta", category: "Muzyka", taboo: ["DJ", "Francja", "Titanium"] },
+            { id: 240, name: "Avicii", category: "Muzyka", taboo: ["Wake Me Up", "DJ", "Szwecja"] },
+
+            // --- POSTACI FIKCYJNE: FILMY I SERIALE ---
+            { id: 241, name: "Harry Potter", category: "Film / Książka", taboo: ["magia", "blizna", "Hogwart"] },
+            { id: 242, name: "Lord Voldemort", category: "Film / Książka", taboo: ["nos", "Ten Którego Imienia", "Harry Potter"] },
+            { id: 243, name: "Albus Dumbledore", category: "Film / Książka", taboo: ["dyrektor", "Hogwart", "broda"] },
+            { id: 244, name: "Severus Snape", category: "Film / Książka", taboo: ["eliksiry", "Always", "Slytherin"] },
+            { id: 245, name: "Darth Vader", category: "Film", taboo: ["Gwiezdne wojny", "Moc", "czarny"] },
+            { id: 246, name: "Mistrz Yoda", category: "Film", taboo: ["zielony", "Gwiezdne wojny", "Jedi"] },
+            { id: 247, name: "Luke Skywalker", category: "Film", taboo: ["miecz świetlny", "Vader", "Jedi"] },
+            { id: 248, name: "Chewbacca", category: "Film", taboo: ["futro", "Han Solo", "Wookiee"] },
+            { id: 249, name: "Gandalf", category: "Film / Książka", taboo: ["Władca Pierścieni", "czarodziej", "nie przejdziesz"] },
+            { id: 250, name: "Frodo Baggins", category: "Film / Książka", taboo: ["pierścień", "hobbit", "Mordor"] },
+            { id: 251, name: "Gollum", category: "Film / Książka", taboo: ["skarb", "Smeagol", "pierścień"] },
+            { id: 252, name: "Aragorn", category: "Film / Książka", taboo: ["Obieżyświat", "król", "Władca Pierścieni"] },
+            { id: 253, name: "Legolas", category: "Film / Książka", taboo: ["elf", "łuk", "Orlando Bloom"] },
+            { id: 254, name: "Geralt z Rivii", category: "Książka / Gra", taboo: ["Wiedźmin", "potwory", "miecz"] },
+            { id: 255, name: "Jaskier", category: "Książka / Serial", taboo: ["lutnia", "bard", "Wiedźmin"] },
+            { id: 256, name: "Yennefer", category: "Książka / Serial", taboo: ["czarodziejka", "bez", "agrest"] },
+            { id: 257, name: "James Bond", category: "Film", taboo: ["007", "agent", "wstrząśnięte"] },
+            { id: 258, name: "Sherlock Holmes", category: "Książka / Film", taboo: ["detektyw", "Watson", "lupa"] },
+            { id: 259, name: "Hannibal Lecter", category: "Film", taboo: ["kanibal", "Milczenie owiec", "maska"] },
+            { id: 260, name: "Forrest Gump", category: "Film", taboo: ["czekoladki", "bieganie", "ławka"] },
+            { id: 261, name: "Indiana Jones", category: "Film", taboo: ["archeolog", "kapelusz", "bicz"] },
+            { id: 262, name: "Jack Sparrow", category: "Film", taboo: ["pirat", "Czarna Perła", "rum"] },
+            { id: 263, name: "Kevin McCallister", category: "Film", taboo: ["sam w domu", "święta", "złodzieje"] },
+            { id: 264, name: "Jon Snow", category: "Serial", taboo: ["Gra o Tron", "nic nie wiesz", "Mur"] },
+            { id: 265, name: "Daenerys Targaryen", category: "Serial", taboo: ["smoki", "Gra o Tron", "Khaleesi"] },
+            { id: 266, name: "Tyrion Lannister", category: "Serial", taboo: ["karzeł", "Gra o Tron", "wino"] },
+            { id: 267, name: "Walter White", category: "Serial", taboo: ["Breaking Bad", "metamfetamina", "chemia"] },
+            { id: 268, name: "Jesse Pinkman", category: "Serial", taboo: ["Breaking Bad", "bitch", "Walter"] },
+            { id: 269, name: "Saul Goodman", category: "Serial", taboo: ["prawnik", "Breaking Bad", "adwokat"] },
+            { id: 270, name: "Profesor (Dom z papieru)", category: "Serial", taboo: ["napad", "mennica", "Bella Ciao"] },
+            { id: 271, name: "Sheldon Cooper", category: "Serial", taboo: ["Teoria wielkiego podrywu", "Bazinga", "fizyk"] },
+            { id: 272, name: "Joey Tribbiani", category: "Serial", taboo: ["Przyjaciele", "How you doin", "jedzenie"] },
+            { id: 273, name: "Michael Scott", category: "Serial", taboo: ["The Office", "szef", "Dunder Mifflin"] },
+            { id: 274, name: "Dr House", category: "Serial", taboo: ["laska", "szpital", "lekoman"] },
+            { id: 275, name: "Dexter Morgan", category: "Serial", taboo: ["seryjny morderca", "krew", "Miami"] },
+            { id: 276, name: "Wednesday Addams", category: "Serial / Film", taboo: ["warkocze", "Rączka", "czarny"] },
+            { id: 277, name: "Eleven (Jedenastka)", category: "Serial", taboo: ["Stranger Things", "gofry", "telekineza"] },
+            { id: 278, name: "Tommy Shelby", category: "Serial", taboo: ["Peaky Blinders", "kaszkiet", "Birmingham"] },
+            { id: 279, name: "Ragnar Lothbrok", category: "Serial", taboo: ["Wikingowie", "Katagat", "topór"] },
+            { id: 280, name: "Tadeusz Norek", category: "Serial", taboo: ["kanalizacja", "Miodowe lata", "Karol"] },
+            { id: 281, name: "Karol Krawczyk", category: "Serial", taboo: ["tramwaj", "Miodowe lata", "Alina"] },
+            { id: 282, name: "Ferdynand Kiepski", category: "Serial", taboo: ["Mocny Full", "bezrobotny", "Halinka"] },
+            { id: 283, name: "Marian Paździoch", category: "Serial", taboo: ["menda", "bazar", "Kiepski"] },
+            { id: 284, name: "Arnold Boczek", category: "Serial", taboo: ["rzeźnik", "w mordę jeża", "Kiepscy"] },
+            { id: 285, name: "Kuba Wojewódzki (serialowy)", category: "Serial", taboo: ["13 posterunek", "Cezary", "policjant"] },
+            { id: 286, name: "Jurek Kiler", category: "Film", taboo: ["taksówkarz", "płatny zabójca", "Siara"] },
+            { id: 287, name: "Maks Paradys", category: "Film", taboo: ["Seksmisja", "kobiety", "Albert"] },
+            { id: 288, name: "Ryszard Ochódzki", category: "Film", taboo: ["Miś", "prezes", "Tęcza"] },
+            { id: 289, name: "Hans Kloss", category: "Serial", taboo: ["Stawka większa niż życie", "J-23", "szpieg"] },
+            { id: 290, name: "Janosik", category: "Serial / Legenda", taboo: ["zbójnik", "ciupaga", "Tatry"] },
+
+            // --- BAJKI, KRESKÓWKI I ANIMACJE ---
+            { id: 291, name: "Shrek", category: "Animacja", taboo: ["bagno", "osioł", "zielony"] },
+            { id: 292, name: "Księżniczka Fiona", category: "Animacja", taboo: ["Shrek", "ogr", "wieża"] },
+            { id: 293, name: "Kot w Butach", category: "Animacja", taboo: ["Shrek", "oczy", "szpada"] },
+            { id: 294, name: "Myszka Miki", category: "Kreskówka", taboo: ["Disney", "uszy", "Minnie"] },
+            { id: 295, name: "Kaczor Donald", category: "Kreskówka", taboo: ["marynarz", "złość", "Disney"] },
+            { id: 296, name: "Kubuś Puchatek", category: "Bajka", taboo: ["miód", "Stumilowy Las", "Prosiaczek"] },
+            { id: 297, name: "Tygrysek", category: "Bajka", taboo: ["sprężyna", "Kubuś Puchatek", "brykanie"] },
+            { id: 298, name: "Kłapouchy", category: "Bajka", taboo: ["osiołek", "ogon", "smutny"] },
+            { id: 299, name: "Spongebob Kanciastoporty", category: "Kreskówka", taboo: ["gąbka", "ananas", "Patryk"] },
+            { id: 300, name: "Patryk Rozgwiazda", category: "Kreskówka", taboo: ["Spongebob", "kamień", "różowy"] },
+            { id: 301, name: "Homer Simpson", category: "Kreskówka", taboo: ["żółty", "pączki", "Duff"] },
+            { id: 302, name: "Bart Simpson", category: "Kreskówka", taboo: ["deskorolka", "Homer", "proca"] },
+            { id: 303, name: "Peter Griffin", category: "Kreskówka", taboo: ["Family Guy", "kurczak", "okulary"] },
+            { id: 304, name: "Rick Sanchez", category: "Kreskówka", taboo: ["Morty", "portal", "naukowiec"] },
+            { id: 305, name: "Scooby-Doo", category: "Kreskówka", taboo: ["pies", "Kudłaty", "duchy"] },
+            { id: 306, name: "Kudłaty", category: "Kreskówka", taboo: ["Scooby-Doo", "kanapki", "strach"] },
+            { id: 307, name: "Fred Flintstone", category: "Kreskówka", taboo: ["jaskiniowiec", "Yabba Dabba Doo", "Barney"] },
+            { id: 308, name: "Królik Bugs", category: "Kreskówka", taboo: ["marchewka", "co jest doktorku", "Looney Tunes"] },
+            { id: 309, name: "Tom i Jerry", category: "Kreskówka", taboo: ["kot", "mysz", "pościg"] },
+            { id: 310, name: "Różowa Pantera", category: "Kreskówka", taboo: ["diament", "muzyka", "inspektor"] },
+            { id: 311, name: "Papa Smerf", category: "Kreskówka", taboo: ["czerwona czapka", "broda", "niebieski"] },
+            { id: 312, name: "Gargamel (Smerfy)", category: "Kreskówka", taboo: ["Klakier", "Smerfy", "złoto"] },
+            { id: 313, name: "Muminek", category: "Bajka", taboo: ["dolina", "Buka", "hipopotam"] },
+            { id: 314, name: "Włóczykij", category: "Bajka", taboo: ["harmonijka", "Muminki", "kapelusz"] },
+            { id: 315, name: "Buka", category: "Bajka", taboo: ["Muminki", "zimno", "straszna"] },
+            { id: 316, name: "Reksio", category: "Kreskówka", taboo: ["pies", "buda", "Bielsko-Biała"] },
+            { id: 317, name: "Bolek i Lolek", category: "Kreskówka", taboo: ["bracia", "Tola", "podróże"] },
+            { id: 318, name: "Koziołek Matołek", category: "Bajka", taboo: ["Pacanów", "podkówki", "Kornel Makuszyński"] },
+            { id: 319, name: "Pszczółka Maja", category: "Kreskówka", taboo: ["Gucio", "miód", "Filip"] },
+            { id: 320, name: "Elsa (Kraina Lodu)", category: "Animacja", taboo: ["Mam tę moc", "lód", "Anna"] },
+            { id: 321, name: "Olaf (Kraina Lodu)", category: "Animacja", taboo: ["bałwan", "marchewka", "lato"] },
+            { id: 322, name: "Simba", category: "Animacja", taboo: ["Król Lew", "Mufasa", "Skaza"] },
+            { id: 323, name: "Timon i Pumba", category: "Animacja", taboo: ["Hakuna Matata", "guziec", "surykatka"] },
+            { id: 324, name: "Zygzak McQueen", category: "Animacja", taboo: ["Auta", "wyścigówka", "Złomek"] },
+            { id: 325, name: "Buzz Astral", category: "Animacja", taboo: ["Toy Story", "kosmos", "Chudy"] },
+            { id: 326, name: "Minionek", category: "Animacja", taboo: ["żółty", "banan", "Gru"] },
+            { id: 327, name: "Kung Fu Panda (Po)", category: "Animacja", taboo: ["pierogi", "smoczy wojownik", "miś"] },
+            { id: 328, name: "Król Julian", category: "Animacja", taboo: ["Madagaskar", "lemur", "wyginam śmiało ciało"] },
+            { id: 329, name: "Skipper (Pingwiny)", category: "Animacja", taboo: ["Madagaskar", "Kowalski", "szeregowy"] },
+            { id: 330, name: "Pikachu", category: "Anime / Gra", taboo: ["Pokemon", "piorun", "Ash"] },
+            { id: 331, name: "Son Goku", category: "Anime", taboo: ["Dragon Ball", "Kamehameha", "Saiyan"] },
+            { id: 332, name: "Naruto Uzumaki", category: "Anime", taboo: ["ninja", "lis", "ramen"] },
+            { id: 333, name: "Kapitan Bomba", category: "Kreskówka", taboo: ["kosmici", "Walaszek", "Tytus"] },
+            { id: 334, name: "Bogdan Boner", category: "Kreskówka", taboo: ["egzorcysta", "Walaszek", "demony"] },
+            { id: 335, name: "Czesio (Włatcy Móch)", category: "Kreskówka", taboo: ["zombie", "dzień dobry", "szkoła"] },
+
+            // --- SUPERBOHATEROWIE, GRY WIDEO I KOMIKSY ---
+            { id: 336, name: "Batman", category: "Komiks / Film", taboo: ["nietoperz", "Gotham", "Bruce Wayne"] },
+            { id: 337, name: "Joker", category: "Komiks / Film", taboo: ["Batman", "klaun", "uśmiech"] },
+            { id: 338, name: "Superman", category: "Komiks / Film", taboo: ["peleryna", "kryptonit", "Clark Kent"] },
+            { id: 339, name: "Spider-Man", category: "Komiks / Film", taboo: ["pająk", "sieć", "Peter Parker"] },
+            { id: 340, name: "Iron Man", category: "Komiks / Film", taboo: ["zbroja", "Tony Stark", "Avengers"] },
+            { id: 341, name: "Kapitan Ameryka", category: "Komiks / Film", taboo: ["tarcza", "Steve Rogers", "żołnierz"] },
+            { id: 342, name: "Hulk", category: "Komiks / Film", taboo: ["zielony", "złość", "Bruce Banner"] },
+            { id: 343, name: "Thor", category: "Komiks / Mitologia", taboo: ["młot", "piorun", "Asgard"] },
+            { id: 344, name: "Thanos", category: "Komiks / Film", taboo: ["rękawica", "kamienie", "pstryknięcie"] },
+            { id: 345, name: "Deadpool", category: "Komiks / Film", taboo: ["czerwony", "regeneracja", "katany"] },
+            { id: 346, name: "Wolverine", category: "Komiks / Film", taboo: ["pazury", "X-Men", "Logan"] },
+            { id: 347, name: "Asterix", category: "Komiks / Film", taboo: ["Gal", "eliksir", "Obelix"] },
+            { id: 348, name: "Obelix", category: "Komiks / Film", taboo: ["menhir", "dziki", "kociołek"] },
+            { id: 349, name: "Kajko i Kokosz", category: "Komiks", taboo: ["Mirmił", "Zbójcerze", "Christa"] },
+            { id: 350, name: "Tytus de Zoo", category: "Komiks", taboo: ["szympans", "Romek", "A'Tomek"] },
+            { id: 351, name: "Super Mario", category: "Gra wideo", taboo: ["hydraulik", "wąsy", "grzybek"] },
+            { id: 352, name: "Sonic", category: "Gra wideo", taboo: ["jeż", "niebieski", "szybkość"] },
+            { id: 353, name: "Lara Croft", category: "Gra wideo", taboo: ["Tomb Raider", "archeolog", "pistolety"] },
+            { id: 354, name: "Kratos", category: "Gra wideo", taboo: ["God of War", "Sparta", "boy"] },
+            { id: 355, name: "Steve (Minecraft)", category: "Gra wideo", taboo: ["klocki", "kilof", "Creeper"] },
+            { id: 356, name: "Creeper", category: "Gra wideo", taboo: ["Minecraft", "wybuch", "zielony"] },
+            { id: 357, name: "CJ (Carl Johnson)", category: "Gra wideo", taboo: ["GTA San Andreas", "Grove Street", "rower"] },
+            { id: 358, name: "Trevor Philips", category: "Gra wideo", taboo: ["GTA V", "szaleniec", "Kanada"] },
+            { id: 359, name: "Johnny Silverhand", category: "Gra wideo", taboo: ["Cyberpunk 2077", "Keanu Reeves", "ręka"] },
+            { id: 360, name: "Pac-Man", category: "Gra wideo", taboo: ["kulka", "duchy", "labirynt"] },
+
+            // --- POLITYCY, BIZNES, NAUKA I POSTACI MEDIALNE ---
+            { id: 361, name: "Lech Wałęsa", category: "Polityka / Historia", taboo: ["Solidarność", "stocznia", "wąsy"] },
+            { id: 362, name: "Aleksander Kwaśniewski", category: "Polityka", taboo: ["prezydent", "goleń", "memy"] },
+            { id: 363, name: "Andrzej Duda", category: "Polityka", taboo: ["prezydent", "długopis", "narty"] },
+            { id: 364, name: "Donald Tusk", category: "Polityka", taboo: ["premier", "Platforma", "Bruksela"] },
+            { id: 365, name: "Jarosław Kaczyński", category: "Polityka", taboo: ["PiS", "kot", "Żoliborz"] },
+            { id: 366, name: "Janusz Korwin-Mikke", category: "Polityka", taboo: ["mucha", "parówki", "procent"] },
+            { id: 367, name: "Sławomir Mentzen", category: "Polityka", taboo: ["Konfederacja", "piwo", "podatki"] },
+            { id: 368, name: "Szymon Hołownia", category: "Polityka / TV", taboo: ["Sejm", "Mam Talent", "marszałek"] },
+            { id: 369, name: "Andrzej Lepper", category: "Polityka", taboo: ["Samoobrona", "krawat", "blokady"] },
+            { id: 370, name: "Tadeusz Rydzyk", category: "Media / Religia", taboo: ["Radio Maryja", "Toruń", "Maybach"] },
+            { id: 371, name: "Jerzy Owsiak", category: "Działacz społeczny", taboo: ["WOŚP", "serduszko", "siema"] },
+            { id: 372, name: "Donald Trump", category: "Polityka / Biznes", taboo: ["USA", "mur", "pomarańczowy"] },
+            { id: 373, name: "Joe Biden", category: "Polityka", taboo: ["prezydent", "USA", "schody"] },
+            { id: 374, name: "Barack Obama", category: "Polityka", taboo: ["prezydent", "USA", "Yes We Can"] },
+            { id: 375, name: "Angela Merkel", category: "Polityka", taboo: ["Niemcy", "kanclerz", "dłonie"] },
+            { id: 376, name: "Królowa Elżbieta II", category: "Rodzina królewska", taboo: ["Wielka Brytania", "korona", "corgi"] },
+            { id: 377, name: "Książę Harry", category: "Rodzina królewska", taboo: ["Meghan Markle", "rudy", "William"] },
+            { id: 378, name: "Elon Musk", category: "Biznes / Tech", taboo: ["Tesla", "SpaceX", "Twitter"] },
+            { id: 379, name: "Bill Gates", category: "Biznes / Tech", taboo: ["Microsoft", "Windows", "szczepionki"] },
+            { id: 380, name: "Steve Jobs", category: "Biznes / Tech", taboo: ["Apple", "iPhone", "golf"] },
+            { id: 381, name: "Mark Zuckerberg", category: "Biznes / Tech", taboo: ["Facebook", "Meta", "jaszczur"] },
+            { id: 382, name: "Jeff Bezos", category: "Biznes / Tech", taboo: ["Amazon", "paczki", "łysy"] },
+            { id: 383, name: "Albert Einstein", category: "Nauka", taboo: ["względność", "język", "fizyka"] },
+            { id: 384, name: "Maria Skłodowska-Curie", category: "Nauka", taboo: ["rad", "polon", "Nobel"] },
+            { id: 385, name: "Mikołaj Kopernik", category: "Nauka", taboo: ["Słońce", "Ziemia", "Toruń"] },
+            { id: 386, name: "Nikola Tesla", category: "Nauka", taboo: ["prąd", "cewka", "wynalazca"] },
+            { id: 387, name: "Stephen Hawking", category: "Nauka", taboo: ["wózek", "czarne dziury", "syntezator"] },
+            { id: 388, name: "Pablo Escobar", category: "Historia / Kryminał", taboo: ["kartel", "Kolumbia", "kokaina"] },
+            { id: 389, name: "Al Capone", category: "Historia / Kryminał", taboo: ["mafia", "Chicago", "prohibicja"] },
+            { id: 390, name: "Napoleon Bonaparte", category: "Historia", taboo: ["Francja", "wzrost", "Waterloo"] },
+            { id: 391, name: "Juliusz Cezar", category: "Historia", taboo: ["Rzym", "Brutus", "sałatka"] },
+            { id: 392, name: "Kleopatra", category: "Historia", taboo: ["Egipt", "królowa", "wąż"] },
+            { id: 393, name: "Krzysztof Kolumb", category: "Historia", taboo: ["Ameryka", "odkrywca", "statki"] },
+            { id: 394, name: "Adam Mickiewicz", category: "Literatura", taboo: ["Pan Tadeusz", "Dziady", "wieszcz"] },
+            { id: 395, name: "Henryk Sienkiewicz", category: "Literatura", taboo: ["Quo Vadis", "Trylogia", "Nobel"] },
+            { id: 396, name: "Olga Tokarczuk", category: "Literatura", taboo: ["Nobel", "Księgi Jakubowe", "dredy"] },
+            { id: 397, name: "Andrzej Sapkowski", category: "Literatura", taboo: ["Wiedźmin", "Łódź", "fantasy"] },
+            { id: 398, name: "Zeus", category: "Mitologia", taboo: ["Olimp", "piorun", "Grecja"] },
+            { id: 399, name: "Herkules", category: "Mitologia", taboo: ["siła", "dwanaście prac", "Zeus"] },
+            { id: 400, name: "Mikołaj (Święty)", category: "Tradycja", taboo: ["prezenty", "renifery", "Laponia"] }
+        ];
+
+        // =========================================================================
+        // 2. SYSTEM DŹWIĘKOWY (WEB AUDIO API — BEZ ZEWNĘTRZNYCH PLIKÓW)
+        // =========================================================================
+        const SoundEngine = {
+            ctx: null,
+            enabled: true,
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            },
+
+            playTone(freq, type, duration, vol = 0.2, delay = 0) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime + delay;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(vol, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration);
+            },
+
+            tick(urgent = false) {
+                if (urgent) {
+                    this.playTone(980, 'triangle', 0.08, 0.22, 0);
+                } else {
+                    this.playTone(620, 'sine', 0.05, 0.1, 0);
+                }
+            },
+
+            correct() {
+                this.playTone(587.33, 'sine', 0.14, 0.25, 0);      // D5
+                this.playTone(880.00, 'sine', 0.24, 0.28, 0.09);   // A5
+            },
+
+            wrong() {
+                this.playTone(210, 'sawtooth', 0.18, 0.22, 0);
+                this.playTone(155, 'sawtooth', 0.28, 0.24, 0.11);
+            },
+
+            timeUp() {
+                this.playTone(440, 'triangle', 0.25, 0.3, 0);
+                this.playTone(349.23, 'triangle', 0.25, 0.3, 0.2);
+                this.playTone(261.63, 'triangle', 0.55, 0.35, 0.4);
+            }
+        };
+
+        // =========================================================================
+        // 3. PAMIĘĆ TALII W LOCALSTORAGE (400 KART BEZ POWTÓREK)
+        // =========================================================================
+        const STORAGE_USED_KEY = 'marilyn_monroe_used_cards_v1';
+        const STORAGE_SOUND_KEY = 'marilyn_monroe_sound_v1';
+
+        let usedCardIds = new Set();
+
+        function loadStorage() {
+            try {
+                const rawUsed = localStorage.getItem(STORAGE_USED_KEY);
+                if (rawUsed) {
+                    const parsed = JSON.parse(rawUsed);
+                    if (Array.isArray(parsed)) {
+                        usedCardIds = new Set(parsed);
+                    }
+                }
+                const savedSound = localStorage.getItem(STORAGE_SOUND_KEY);
+                if (savedSound !== null) {
+                    SoundEngine.enabled = savedSound === 'true';
+                }
+            } catch (e) {
+                console.warn('Brak dostępu do localStorage:', e);
+            }
+            updateSoundUI();
+            updateDeckCounterUI();
+        }
+
+        function saveUsedCards() {
+            try {
+                localStorage.setItem(STORAGE_USED_KEY, JSON.stringify([...usedCardIds]));
+            } catch (e) {
+                console.warn('Nie udało się zapisać stanu talii:', e);
+            }
+            updateDeckCounterUI();
+        }
+
+        function updateDeckCounterUI() {
+            const total = CARDS_DATABASE.length;
+            const remaining = Math.max(0, total - usedCardIds.size);
+            const pct = Math.round((remaining / total) * 100);
+
+            const counterEl = document.getElementById('deck-counter-text');
+            const barEl = document.getElementById('deck-progress-bar');
+
+            if (counterEl) {
+                counterEl.textContent = `Pozostało kart w talii: ${remaining} / ${total}`;
+            }
+            if (barEl) {
+                barEl.style.width = `${pct}%`;
+            }
+        }
+
+        function drawNextCard() {
+            let available = CARDS_DATABASE.filter(c => !usedCardIds.has(c.id));
+
+            // Jeśli wszystkie 400 kart zostało wykorzystanych, automatycznie przetasuj talię
+            if (available.length === 0) {
+                usedCardIds.clear();
+                saveUsedCards();
+                available = [...CARDS_DATABASE];
+            }
+
+            const randomIndex = Math.floor(Math.random() * available.length);
+            const chosen = available[randomIndex];
+
+            usedCardIds.add(chosen.id);
+            saveUsedCards();
+            return chosen;
+        }
+
+        function askResetDeck() {
+            openConfirmModal(
+                "Zresetować pulę 400 kart?",
+                "Wszystkie dotychczas użyte hasła wrócą do talii i będą mogły pojawić się ponownie.",
+                () => {
+                    usedCardIds.clear();
+                    saveUsedCards();
+                    closeConfirmModal();
+                }
+            );
+        }
+
+        // =========================================================================
+        // 4. STAN GRY (TRYB DRUŻYNOWY 4x60s ORAZ TRYB LUŹNY)
+        // =========================================================================
+        const gameState = {
+            mode: 'menu', // 'menu' | 'team' | 'casual'
+            teamCount: 2,
+            teams: [], // { name: string, score: number, correct: number, wrong: number }
+            totalRoundsPerTeam: 4,
+            currentRound: 1,      // 1..4
+            currentTeamIndex: 0,  // 0..teamCount-1
+            timerSeconds: 60,
+            timerInterval: null,
+            isTurnActive: false,
+            currentCard: null,
+            turnStats: {
+                correct: 0,
+                wrong: 0,
+                history: [] // { name: string, guessed: boolean }
+            }
+        };
+
+        // =========================================================================
+        // 5. NAWIGACJA I INTERFEJS UŻYTKOWNIKA
+        // =========================================================================
+        function getActiveViewId() {
+            const views = [
+                'view-menu',
+                'view-team-setup',
+                'view-ready',
+                'view-game',
+                'view-turn-summary',
+                'view-gameover',
+                'view-referee'
+            ];
+            return views.find(id => !document.getElementById(id)?.classList.contains('hidden')) || 'view-menu';
+        }
+
+        function showView(viewId) {
+            const views = [
+                'view-menu',
+                'view-team-setup',
+                'view-ready',
+                'view-game',
+                'view-turn-summary',
+                'view-gameover',
+                'view-referee'
+            ];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle('hidden', id !== viewId);
+            });
+
+            const homeBtn = document.getElementById('btn-home');
+            if (homeBtn) {
+                homeBtn.style.visibility = viewId === 'view-menu' ? 'hidden' : 'visible';
+            }
+            updateDeckCounterUI();
+
+            if (syncState.role === 'host' && syncState.roomCode) {
+                pushHostStateToRoom();
+            }
+        }
+
+        function toggleSound() {
+            SoundEngine.enabled = !SoundEngine.enabled;
+            if (SoundEngine.enabled) {
+                SoundEngine.init();
+                SoundEngine.correct();
+            }
+            try {
+                localStorage.setItem(STORAGE_SOUND_KEY, String(SoundEngine.enabled));
+            } catch (e) {}
+            updateSoundUI();
+        }
+
+        function updateSoundUI() {
+            const icon = document.getElementById('sound-icon');
+            const text = document.getElementById('sound-text');
+            if (SoundEngine.enabled) {
+                icon.textContent = '🔊';
+                if (text) text.textContent = 'Dźwięk WŁ.';
+            } else {
+                icon.textContent = '🔇';
+                if (text) text.textContent = 'Wyciszony';
+            }
+        }
+
+        function toggleRulesModal(show) {
+            document.getElementById('modal-rules').classList.toggle('hidden', !show);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = onConfirm;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function exitToMenuDirect() {
+            stopTimer();
+            if (syncState.unsubscribeRoom) {
+                syncState.unsubscribeRoom();
+                syncState.unsubscribeRoom = null;
+            }
+            syncState.role = 'host';
+            syncState.roomCode = null;
+            updateHeaderRoomCodeUI();
+
+            gameState.mode = 'menu';
+            gameState.isTurnActive = false;
+            showView('view-menu');
+        }
+
+        function confirmExitToMenu() {
+            if (gameState.mode === 'menu' && syncState.role !== 'referee') {
+                showView('view-menu');
+                return;
+            }
+            const msg = syncState.role === 'referee'
+                ? "Rozłączysz się z pokojem Sędziego i wrócisz do menu głównego."
+                : "Postęp bieżącej rozgrywki zostanie utracony, ale wykorzystane karty pozostaną zapamiętane.";
+
+            openConfirmModal(
+                "Wrócić do menu?",
+                msg,
+                () => {
+                    closeConfirmModal();
+                    exitToMenuDirect();
+                }
+            );
+        }
+
+        // =========================================================================
+        // 6. KONFIGURACJA TRYBU DRUŻYNOWEGO (2-6 PAR)
+        // =========================================================================
+        function openTeamSetup() {
+            SoundEngine.init();
+            syncState.role = 'host';
+            ensureHostRoom();
+            setTeamCount(gameState.teamCount || 2);
+            showView('view-team-setup');
+        }
+
+        function setTeamCount(count) {
+            gameState.teamCount = count;
+            document.querySelectorAll('.team-count-btn').forEach(btn => {
+                const btnCount = Number(btn.dataset.count);
+                if (btnCount === count) {
+                    btn.className = "team-count-btn py-3 rounded-xl font-black text-lg border bg-amber-400 text-slate-950 border-amber-300 shadow-lg shadow-amber-500/20 transition";
+                } else {
+                    btn.className = "team-count-btn py-3 rounded-xl font-black text-lg border bg-slate-900/80 text-slate-300 border-slate-700 hover:border-amber-400/50 transition";
+                }
+            });
+
+            const container = document.getElementById('team-names-container');
+            const existingInputs = Array.from(container.querySelectorAll('input')).map(i => i.value);
+            container.innerHTML = '';
+
+            for (let i = 0; i < count; i++) {
+                const defaultName = existingInputs[i] || `Drużyna ${i + 1}`;
+                const row = document.createElement('div');
+                row.className = "flex items-center gap-3 bg-slate-900/80 border border-slate-800 rounded-2xl px-3.5 py-2.5";
+                row.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+                    <input type="text" maxlength="24" value="${escapeHtml(defaultName)}" placeholder="Nazwa drużyny ${i + 1}" class="bg-transparent text-white font-bold text-sm w-full focus:outline-none placeholder-slate-500">
+                    <span class="text-[11px] text-slate-500 font-semibold shrink-0">2 os.</span>
+                `;
+                container.appendChild(row);
+            }
+        }
+
+        function startTeamTournament() {
+            SoundEngine.init();
+            syncState.role = 'host';
+            ensureHostRoom();
+
+            const inputs = document.querySelectorAll('#team-names-container input');
+            gameState.teams = Array.from(inputs).map((inp, idx) => ({
+                name: inp.value.trim() || `Drużyna ${idx + 1}`,
+                score: 0,
+                correct: 0,
+                wrong: 0
+            }));
+
+            gameState.mode = 'team';
+            gameState.currentRound = 1;
+            gameState.currentTeamIndex = 0;
+
+            prepareReadyScreen();
+        }
+
+        function prepareReadyScreen() {
+            stopTimer();
+            gameState.isTurnActive = false;
+            gameState.currentCard = null;
+
+            const team = gameState.teams[gameState.currentTeamIndex];
+            const round = gameState.currentRound;
+
+            document.getElementById('ready-round-badge').textContent = `TURA ${round} / ${gameState.totalRoundsPerTeam}`;
+            document.getElementById('ready-team-name').textContent = team.name;
+
+            // Tury 1 i 3: Osoba A -> Osoba B; Tury 2 i 4: Osoba B -> Osoba A
+            const roleText = (round % 2 === 1)
+                ? "Osoba A podpowiada → Osobie B"
+                : "Osoba B podpowiada → Osobie A";
+            document.getElementById('ready-role-text').textContent = roleText;
+
+            // Mini podgląd punktów drużyn
+            const miniBoard = document.getElementById('ready-scoreboard-mini');
+            miniBoard.innerHTML = gameState.teams.map((t, idx) => `
+                <div class="px-3 py-1 rounded-xl text-xs font-bold border ${idx === gameState.currentTeamIndex ? 'bg-amber-400/20 border-amber-400 text-amber-200' : 'bg-slate-900/90 border-slate-800 text-slate-400'}">
+                    ${escapeHtml(t.name)}: <span class="text-white font-black">${t.score} pkt</span>
+                </div>
+            `).join('');
+
+            updateHeaderRoomCodeUI();
+            showView('view-ready');
+        }
+
+        function beginTimedTurn() {
+            SoundEngine.init();
+            gameState.timerSeconds = 60;
+            gameState.isTurnActive = true;
+            gameState.turnStats = { correct: 0, wrong: 0, history: [] };
+
+            const team = gameState.teams[gameState.currentTeamIndex];
+            document.getElementById('game-mode-subtitle').textContent = `${team.name} • Tura ${gameState.currentRound}/${gameState.totalRoundsPerTeam}`;
+            document.getElementById('hud-timer-box').classList.remove('hidden');
+            document.getElementById('hud-casual-finish').classList.add('hidden');
+
+            const timerEl = document.getElementById('hud-timer');
+            timerEl.textContent = '60';
+            timerEl.classList.remove('timer-urgent');
+
+            updateTurnHUD();
+            loadNextCardToUI();
+            showView('view-game');
+
+            gameState.timerInterval = setInterval(() => {
+                gameState.timerSeconds--;
+                timerEl.textContent = String(gameState.timerSeconds);
+
+                if (gameState.timerSeconds <= 10 && gameState.timerSeconds > 0) {
+                    timerEl.classList.add('timer-urgent');
+                    SoundEngine.tick(true);
+                } else if (gameState.timerSeconds > 10) {
+                    SoundEngine.tick(false);
+                }
+
+                pushHostStateToRoom();
+
+                if (gameState.timerSeconds <= 0) {
+                    endTimedTurn();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (gameState.timerInterval) {
+                clearInterval(gameState.timerInterval);
+                gameState.timerInterval = null;
+            }
+        }
+
+        function renderTurnSummaryUI() {
+            recalculateTurnStatsFromHistory();
+            const net = gameState.turnStats.correct - gameState.turnStats.wrong;
+
+            document.getElementById('summary-correct').textContent = `+${gameState.turnStats.correct}`;
+            document.getElementById('summary-wrong').textContent = `-${gameState.turnStats.wrong}`;
+            document.getElementById('summary-net').textContent = net > 0 ? `+${net}` : `${net}`;
+
+            const listEl = document.getElementById('summary-cards-list');
+            if (gameState.turnStats.history.length === 0) {
+                listEl.innerHTML = `<div class="text-slate-500 italic py-3 text-center">Brak ocenionych kart w tej turze.</div>`;
+            } else {
+                listEl.innerHTML = gameState.turnStats.history.map((item, idx) => `
+                    <button type="button" onclick="toggleSummaryItemStatus(${idx})" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border transition active:scale-[0.99] ${item.guessed ? 'bg-emerald-950/35 border-emerald-500/40 hover:border-emerald-400' : 'bg-rose-950/35 border-rose-500/40 hover:border-rose-400'}">
+                        <span class="font-bold text-slate-100 truncate pr-2 text-left">${escapeHtml(item.name)}</span>
+                        <span class="font-black shrink-0 px-2 py-0.5 rounded-lg text-[11px] ${item.guessed ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">
+                            ${item.guessed ? '+1 pkt ✓' : '-1 pkt ✕'}
+                        </span>
+                    </button>
+                `).join('');
+            }
+        }
+
+        function toggleSummaryItemStatus(index) {
+            if (syncState.role === 'referee') {
+                SoundEngine.init();
+                sendRefereeCommand({ type: 'TOGGLE_HISTORY_ITEM', index });
+                return;
+            }
+
+            const item = gameState.turnStats.history[index];
+            if (!item) return;
+            item.guessed = !item.guessed;
+            item.guessed ? SoundEngine.correct() : SoundEngine.wrong();
+            renderTurnSummaryUI();
+            pushHostStateToRoom();
+        }
+
+        function endTimedTurn() {
+            stopTimer();
+            gameState.isTurnActive = false;
+            gameState.currentCard = null;
+            SoundEngine.timeUp();
+
+            const team = gameState.teams[gameState.currentTeamIndex];
+
+            document.getElementById('summary-badge-top').textContent = "Podsumowanie tury — Weryfikacja";
+            document.getElementById('summary-team-title').textContent = team.name;
+            document.getElementById('summary-round-info').textContent = `Tura ${gameState.currentRound} z ${gameState.totalRoundsPerTeam} • Stuknij dowolne hasło, by skorygować wynik`;
+
+            const nextBtn = document.getElementById('btn-next-turn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-60');
+
+            const isLastTurnOverall =
+                gameState.currentRound === gameState.totalRoundsPerTeam &&
+                gameState.currentTeamIndex === gameState.teams.length - 1;
+
+            nextBtn.textContent = isLastTurnOverall
+                ? "ZATWIERDŹ I ZOBACZ WYNIKI 🏆"
+                : "ZATWIERDŹ PUNKTY I DALEJ →";
+
+            renderTurnSummaryUI();
+            showView('view-turn-summary');
+        }
+
+        function proceedAfterTurnSummary() {
+            if (syncState.role === 'referee') return;
+
+            // Dopiero teraz ostatecznie dopisujemy zweryfikowane punkty do tabeli drużyny
+            recalculateTurnStatsFromHistory();
+            const team = gameState.teams[gameState.currentTeamIndex];
+            const net = gameState.turnStats.correct - gameState.turnStats.wrong;
+
+            team.score += net;
+            team.correct += gameState.turnStats.correct;
+            team.wrong += gameState.turnStats.wrong;
+
+            if (gameState.currentTeamIndex < gameState.teams.length - 1) {
+                gameState.currentTeamIndex++;
+                prepareReadyScreen();
+            } else if (gameState.currentRound < gameState.totalRoundsPerTeam) {
+                gameState.currentTeamIndex = 0;
+                gameState.currentRound++;
+                prepareReadyScreen();
+            } else {
+                showFinalLeaderboard();
+            }
+        }
+
+        function showFinalLeaderboard() {
+            const sorted = [...gameState.teams].sort((a, b) => b.score - a.score);
+            const board = document.getElementById('final-leaderboard');
+
+            document.getElementById('gameover-title').textContent = "Wyniki Końcowe";
+            document.getElementById('gameover-subtitle').textContent = `Rozegrano po ${gameState.totalRoundsPerTeam} tury na drużynę`;
+
+            board.innerHTML = sorted.map((t, index) => {
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index + 1}.`;
+                const highlight = index === 0
+                    ? 'bg-gradient-to-r from-amber-500/25 to-yellow-500/10 border-amber-400'
+                    : 'bg-slate-900/90 border-slate-800';
+
+                return `
+                    <div class="flex items-center justify-between p-4 rounded-2xl border ${highlight}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl font-black w-8 text-center shrink-0">${medal}</span>
+                            <div class="min-w-0">
+                                <div class="font-black text-white text-base truncate">${escapeHtml(t.name)}</div>
+                                <div class="text-xs text-slate-400">✓ ${t.correct} zgadniętych • ✕ ${t.wrong} skuch/pasów</div>
+                            </div>
+                        </div>
+                        <div class="text-right shrink-0 pl-2">
+                            <div class="text-2xl font-black ${index === 0 ? 'text-amber-300' : 'text-white'}">${t.score}</div>
+                            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">punktów</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            showView('view-gameover');
+        }
+
+        // =========================================================================
+        // 7. TRYB LUŹNY (BEZ LIMITU CZASU)
+        // =========================================================================
+        function startCasualGame() {
+            SoundEngine.init();
+            stopTimer();
+            syncState.role = 'host';
+            ensureHostRoom();
+
+            gameState.mode = 'casual';
+            gameState.isTurnActive = true;
+            gameState.turnStats = { correct: 0, wrong: 0, history: [] };
+
+            document.getElementById('game-mode-subtitle').textContent = "Tryb Luźny • Bez limitu czasu";
+            document.getElementById('hud-timer-box').classList.add('hidden');
+            document.getElementById('hud-casual-finish').classList.remove('hidden');
+
+            updateTurnHUD();
+            loadNextCardToUI();
+            showView('view-game');
+        }
+
+        function finishCasualSession() {
+            gameState.isTurnActive = false;
+            gameState.currentCard = null;
+            const net = gameState.turnStats.correct - gameState.turnStats.wrong;
+
+            document.getElementById('gameover-title').textContent = "Podsumowanie Sesji";
+            document.getElementById('gameover-subtitle').textContent = `Oceniono łącznie ${gameState.turnStats.history.length} kart`;
+
+            const board = document.getElementById('final-leaderboard');
+            board.innerHTML = `
+                <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="rounded-2xl p-4 bg-emerald-950/40 border border-emerald-500/30">
+                        <div class="text-xs text-emerald-300 font-bold">Zgadnięte</div>
+                        <div class="text-2xl font-black text-emerald-400 mt-1">+${gameState.turnStats.correct}</div>
+                    </div>
+                    <div class="rounded-2xl p-4 bg-rose-950/40 border border-rose-500/30">
+                        <div class="text-xs text-rose-300 font-bold">Skuchy / Pas</div>
+                        <div class="text-2xl font-black text-rose-400 mt-1">-${gameState.turnStats.wrong}</div>
+                    </div>
+                    <div class="rounded-2xl p-4 bg-amber-950/40 border border-amber-400/40">
+                        <div class="text-xs text-amber-300 font-bold">Wynik</div>
+                        <div class="text-2xl font-black text-amber-300 mt-1">${net > 0 ? '+' + net : net}</div>
+                    </div>
+                </div>
+            `;
+            showView('view-gameover');
+        }
+
+        // =========================================================================
+        // 8. OBSŁUGA KARTY, PRZESUWANIA PALCEM (SWIPE) I KLAWIATURY
+        // =========================================================================
+        function updateTurnHUD() {
+            const c = gameState.turnStats.correct;
+            const w = gameState.turnStats.wrong;
+            const net = c - w;
+            document.getElementById('hud-correct').textContent = String(c);
+            document.getElementById('hud-wrong').textContent = String(w);
+            document.getElementById('hud-total').textContent = net > 0 ? `+${net}` : String(net);
+        }
+
+        function loadNextCardToUI() {
+            const card = drawNextCard();
+            gameState.currentCard = card;
+
+            document.getElementById('card-category').textContent = card.category;
+            document.getElementById('card-character').textContent = card.name;
+
+            const tabooContainer = document.getElementById('card-taboo-list');
+            tabooContainer.innerHTML = card.taboo.map(word => `
+                <div class="taboo-pill rounded-2xl py-3 px-4 text-center text-lg sm:text-xl font-extrabold text-rose-100 tracking-wide">
+                    ${escapeHtml(word)}
+                </div>
+            `).join('');
+
+            const cardEl = document.getElementById('swipe-card');
+            cardEl.style.transition = 'none';
+            cardEl.style.transform = 'translateX(0px) rotate(0deg)';
+            cardEl.style.opacity = '1';
+            cardEl.classList.remove('tv-glow-emerald', 'tv-glow-crimson', 'animate-card-enter');
+            void cardEl.offsetWidth; // wymuszenie reflow dla animacji wejścia
+            cardEl.classList.add('animate-card-enter');
+
+            document.getElementById('overlay-right').style.opacity = '0';
+            document.getElementById('overlay-left').style.opacity = '0';
+
+            pushHostStateToRoom();
+        }
+
+        let isCardAnimating = false;
+
+        function handleCardDecision(isGuessed, fromReferee = false) {
+            if (!gameState.isTurnActive || isCardAnimating || !gameState.currentCard) return;
+            isCardAnimating = true;
+
+            if (isGuessed) {
+                gameState.turnStats.correct++;
+                SoundEngine.correct();
+            } else {
+                gameState.turnStats.wrong++;
+                SoundEngine.wrong();
+            }
+
+            gameState.turnStats.history.push({
+                name: gameState.currentCard.name,
+                guessed: isGuessed
+            });
+
+            updateTurnHUD();
+            pushHostStateToRoom();
+
+            // Animacja odlotu karty w prawo lub w lewo
+            const cardEl = document.getElementById('swipe-card');
+            const overlayRight = document.getElementById('overlay-right');
+            const overlayLeft = document.getElementById('overlay-left');
+
+            overlayRight.style.opacity = isGuessed ? '1' : '0';
+            overlayLeft.style.opacity = isGuessed ? '0' : '1';
+
+            cardEl.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease';
+            const flyX = isGuessed ? window.innerWidth * 0.85 : -window.innerWidth * 0.85;
+            const flyRot = isGuessed ? 18 : -18;
+            cardEl.style.transform = `translateX(${flyX}px) rotate(${flyRot}deg)`;
+            cardEl.style.opacity = '0';
+
+            setTimeout(() => {
+                isCardAnimating = false;
+                if (gameState.isTurnActive) {
+                    loadNextCardToUI();
+                }
+            }, 220);
+        }
+
+        // Gesty dotykowe i myszy (Swipe w prawo / w lewo)
+        function initSwipeGestures() {
+            const cardEl = document.getElementById('swipe-card');
+            const overlayRight = document.getElementById('overlay-right');
+            const overlayLeft = document.getElementById('overlay-left');
+
+            if (!cardEl || !overlayRight || !overlayLeft) {
+                console.warn('Brak elementów karty do inicjalizacji gestów swipe.');
+                return;
+            }
+
+            let startX = 0;
+            let currentX = 0;
+            let dragging = false;
+
+            const onStart = (clientX) => {
+                if (!gameState.isTurnActive || isCardAnimating) return;
+                dragging = true;
+                startX = clientX;
+                currentX = 0;
+                cardEl.style.transition = 'none';
+                cardEl.classList.remove('animate-card-enter');
+            };
+
+            const onMove = (clientX) => {
+                if (!dragging) return;
+                currentX = clientX - startX;
+                const rotate = currentX * 0.05;
+                cardEl.style.transform = `translateX(${currentX}px) rotate(${rotate}deg)`;
+
+                const threshold = 95;
+                const ratio = Math.min(1, Math.abs(currentX) / threshold);
+
+                if (currentX > 15) {
+                    overlayRight.style.opacity = String(ratio);
+                    overlayLeft.style.opacity = '0';
+                    cardEl.classList.add('tv-glow-emerald');
+                    cardEl.classList.remove('tv-glow-crimson');
+                } else if (currentX < -15) {
+                    overlayLeft.style.opacity = String(ratio);
+                    overlayRight.style.opacity = '0';
+                    cardEl.classList.add('tv-glow-crimson');
+                    cardEl.classList.remove('tv-glow-emerald');
+                } else {
+                    overlayRight.style.opacity = '0';
+                    overlayLeft.style.opacity = '0';
+                    cardEl.classList.remove('tv-glow-emerald', 'tv-glow-crimson');
+                }
+            };
+
+            const onEnd = () => {
+                if (!dragging) return;
+                dragging = false;
+
+                const swipeThreshold = 85;
+                if (currentX >= swipeThreshold) {
+                    handleCardDecision(true);
+                } else if (currentX <= -swipeThreshold) {
+                    handleCardDecision(false);
+                } else {
+                    // Powrót na środek
+                    cardEl.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+                    cardEl.style.transform = 'translateX(0px) rotate(0deg)';
+                    overlayRight.style.opacity = '0';
+                    overlayLeft.style.opacity = '0';
+                    cardEl.classList.remove('tv-glow-emerald', 'tv-glow-crimson');
+                }
+            };
+
+            // Touch events (ekrany dotykowe)
+            cardEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) onStart(e.touches[0].clientX);
+            }, { passive: true });
+
+            cardEl.addEventListener('touchmove', (e) => {
+                if (dragging && e.touches.length === 1) {
+                    onMove(e.touches[0].clientX);
+                }
+            }, { passive: true });
+
+            cardEl.addEventListener('touchend', onEnd);
+            cardEl.addEventListener('touchcancel', onEnd);
+
+            // Mouse events (testowanie na desktopie)
+            cardEl.addEventListener('mousedown', (e) => onStart(e.clientX));
+            window.addEventListener('mousemove', (e) => onMove(e.clientX));
+            window.addEventListener('mouseup', onEnd);
+
+            // Obsługa klawiatury (Strzałka w prawo = +1, Strzałka w lewo = -1)
+            window.addEventListener('keydown', (e) => {
+                if (!gameState.isTurnActive) return;
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    handleCardDecision(true);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    handleCardDecision(false);
+                }
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Udostępnienie funkcji globalnie dla atrybutów onclick w HTML
+        window.confirmExitToMenu = confirmExitToMenu;
+        window.toggleSound = toggleSound;
+        window.openTeamSetup = openTeamSetup;
+        window.startCasualGame = startCasualGame;
+        window.openRefereeJoinModal = openRefereeJoinModal;
+        window.closeRefereeJoinModal = closeRefereeJoinModal;
+        window.connectAsReferee = connectAsReferee;
+        window.askResetDeck = askResetDeck;
+        window.toggleRulesModal = toggleRulesModal;
+        window.setTeamCount = setTeamCount;
+        window.startTeamTournament = startTeamTournament;
+        window.beginTimedTurn = beginTimedTurn;
+        window.handleCardDecision = handleCardDecision;
+        window.finishCasualSession = finishCasualSession;
+        window.proceedAfterTurnSummary = proceedAfterTurnSummary;
+        window.toggleSummaryItemStatus = toggleSummaryItemStatus;
+        window.exitToMenuDirect = exitToMenuDirect;
+        window.closeConfirmModal = closeConfirmModal;
+        window.showView = showView;
+        window.openRoomCodeModal = openRoomCodeModal;
+        window.closeRoomCodeModal = closeRoomCodeModal;
+        window.copyRoomCode = copyRoomCode;
+        window.refereeTriggerSkucha = refereeTriggerSkucha;
+        window.refereeToggleLastMove = refereeToggleLastMove;
+
+        // Inicjalizacja aplikacji
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStorage();
+            if (!syncState.roomCode) {
+                syncState.roomCode = generateRoomCode();
+            }
+            updateHeaderRoomCodeUI();
+
+            ensureHostRoom();
+            initSwipeGestures();
+            showView('view-menu');
+        });
+    </script>
+</body>
+</html>

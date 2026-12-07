@@ -393,6 +393,12 @@
 
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Hasła w tej turze</span>
+                        <span class="text-[11px] text-amber-300 font-semibold">Stuknij, aby zmienić +1 / -1</span>
+                    </div>
+                    <div id="summary-cards-list" class="space-y-2 max-h-[34dvh] overflow-y-auto pr-1 text-sm">
+                        <!-- Dynamiczna lista ocenionych kart z możliwością korekty -->
+                    </div>
                 </div>
 
                 <button id="btn-next-turn" onclick="proceedAfterTurnSummary()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-base tracking-wide shadow-lg shadow-amber-500/25 active:scale-95 transition">

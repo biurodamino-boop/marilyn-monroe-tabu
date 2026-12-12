@@ -1381,6 +1381,46 @@
             <div class="grid grid-cols-2 gap-2.5 pt-1">
                 <button type="button" onclick="drawShowGames()" class="py-3 rounded-xl zp-panel border border-amber-500/40 text-amber-500 font-extrabold text-xs sm:text-sm active:scale-95 transition">
                     🎲 Losuj ponownie
+                </button>
+                <button type="button" onclick="startDrawnShowPreview()" class="py-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-xs sm:text-sm shadow-lg active:scale-95 transition">
+                    Start programu →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL ZASAD GRY (MARILYN / GRA NA P / REWOLWER) -->
+    <div id="modal-rules" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl p-6 zp-panel-accent border border-amber-500/40 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="rules-modal-title" class="text-xl font-black text-amber-500">Zasady gry</h3>
+                <button type="button" onclick="toggleRulesModal(false)" class="w-8 h-8 rounded-full zp-panel border font-bold">✕</button>
+            </div>
+            <ul id="rules-modal-list" class="space-y-2 text-xs sm:text-sm zp-text-muted leading-relaxed">
+                <li>🎯 <strong>Cel:</strong> Opisz hasło w wyznaczonym czasie.</li>
+                <li>👉 <strong>Przesuń w PRAWO (+2 pkt):</strong> Gdy partner odgadnie.</li>
+                <li>👈 <strong>Przesuń w LEWO (-1 pkt):</strong> Gdy padnie skucha lub pas.</li>
+            </ul>
+            <button type="button" onclick="toggleRulesModal(false)" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm">
+                Rozumiem!
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL "WKRÓTCE" -->
+    <div id="modal-coming-soon" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl p-6 zp-panel-accent border border-amber-500/40 space-y-4 text-center shadow-2xl">
+            <div class="text-3xl">🚧</div>
+            <h3 id="coming-soon-title" class="text-xl font-black text-amber-500">Wkrótce</h3>
+            <p id="coming-soon-desc" class="text-xs sm:text-sm zp-text-muted leading-relaxed">
+                Ten tryb jest w przygotowaniu.
+            </p>
+            <button type="button" onclick="closeComingSoonModal()" class="w-full py-3 rounded-xl bg-amber-500 text-slate-950 font-black text-sm">
+                OK
+            </button>
+        </div>
+    </div>
+
     <!-- MODAL KODU POKOJU (LAPTOP HOST - LOBBY WIELOOSOBOWE) -->
     <div id="modal-room-code" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="w-full max-w-md rounded-3xl p-6 zp-panel-accent border-2 border-amber-500/50 space-y-4 text-center shadow-2xl">
@@ -3481,13 +3521,13 @@
             const teamModeDesc = document.getElementById('menu-team-mode-desc');
 
             if (activeGameType === 'revolver') {
-                badge.textContent = 'Gra #4 • 1 słowo podpowiedzi';
-                title.innerHTML = `GRA <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">REWOLWER</span>`;
-                desc.innerHTML = `Podpowiedz swojej parze hasło używając <span class="text-amber-500 font-semibold">dokładnie jednego słowa</span>. Gdy partner nie trafi, kolejka przechodzi na następną drużynę (maks. 4 kółka). Kto zgadnie, zdobywa <span class="text-emerald-500 font-semibold">+2 pkt</span>!`;
+                if (badge) badge.textContent = 'Gra #4 • 1 słowo podpowiedzi';
+                if (title) title.innerHTML = `GRA <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">REWOLWER</span>`;
+                if (desc) desc.innerHTML = `Podpowiedz swojej parze hasło używając <span class="text-amber-500 font-semibold">dokładnie jednego słowa</span>. Gdy partner nie trafi, kolejka przechodzi na następną drużynę (maks. 4 kółka). Kto zgadnie, zdobywa <span class="text-emerald-500 font-semibold">+2 pkt</span>!`;
                 if (teamModeDesc) teamModeDesc.textContent = '2–6 par • Bez limitu czasowego • 1 słowo podpowiedzi (liczba rund = drużyny × 2)';
-                casualBtn.classList.add('hidden');
-                rulesTitle.textContent = 'Zasady — Rewolwer';
-                rulesList.innerHTML = `
+                if (casualBtn) casualBtn.classList.add('hidden');
+                if (rulesTitle) rulesTitle.textContent = 'Zasady — Rewolwer';
+                if (rulesList) rulesList.innerHTML = `
                     <li>🎯 <strong>Cel:</strong> Podpowiedz partnerowi hasło używając <strong>tylko jednego słowa</strong>.</li>
                     <li>🔄 <strong>Przechodzenie kolejki:</strong> Jeśli partner nie zgadnie, ruch przechodzi na kolejną drużynę (maksymalnie <strong>4 pełne kółka</strong>).</li>
                     <li>🏆 <strong>Punktacja:</strong> Drużyna, która odgadnie hasło, dostaje <strong>+2 pkt</strong>.</li>
@@ -3495,12 +3535,12 @@
                 `;
             } else if (activeGameType === 'letter_p') {
                 if (teamModeDesc) teamModeDesc.textContent = '2–6 par • Każda drużyna gra 4 tury po 60s (na zmianę A↔B)';
-                casualBtn.classList.remove('hidden');
-                badge.textContent = 'Gra #3 • Słowa wyłącznie na literę P';
-                title.innerHTML = `GRA NA <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">LITERĘ P</span>`;
-                desc.innerHTML = `Opisz swojej parze jednowyrazowe hasło, używając <span class="text-amber-500 font-semibold">wyłącznie słów na literę P</span>. Przesuń w <span class="text-emerald-500 font-semibold">prawo (+2 pkt)</span> gdy zgadną lub w <span class="text-red-500 font-semibold">lewo (-1 pkt)</span> przy skusze lub pasie.`;
-                rulesTitle.textContent = 'Zasady — Gra na P';
-                rulesList.innerHTML = `
+                if (casualBtn) casualBtn.classList.remove('hidden');
+                if (badge) badge.textContent = 'Gra #3 • Słowa wyłącznie na literę P';
+                if (title) title.innerHTML = `GRA NA <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">LITERĘ P</span>`;
+                if (desc) desc.innerHTML = `Opisz swojej parze jednowyrazowe hasło, używając <span class="text-amber-500 font-semibold">wyłącznie słów na literę P</span>. Przesuń w <span class="text-emerald-500 font-semibold">prawo (+2 pkt)</span> gdy zgadną lub w <span class="text-red-500 font-semibold">lewo (-1 pkt)</span> przy skusze lub pasie.`;
+                if (rulesTitle) rulesTitle.textContent = 'Zasady — Gra na P';
+                if (rulesList) rulesList.innerHTML = `
                     <li>🎯 <strong>Cel:</strong> Opisz partnerowi z drużyny hasło w ciągu <strong>60 sekund</strong>.</li>
                     <li>🅿️ <strong>Żelazna zasada litery P:</strong> Wszystkie słowa wypowiadane przez podpowiadającego muszą zaczynać się na literę <strong>P</strong>!</li>
                     <li>👉 <strong>Przesuń w PRAWO (+2 pkt):</strong> Gdy partner odgadnie hasło.</li>
@@ -3508,12 +3548,12 @@
                 `;
             } else {
                 if (teamModeDesc) teamModeDesc.textContent = '2–6 par • Każda drużyna gra 4 tury po 60s (na zmianę A↔B)';
-                casualBtn.classList.remove('hidden');
-                badge.textContent = 'Gra #1 • Współczesne Tabu Postaci (1960–dziś)';
-                title.innerHTML = `MARILYN <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">MONROE</span>`;
-                desc.innerHTML = `Opisz postać bez użycia <span class="text-red-500 font-semibold">3 zakazanych słów</span>. Przesuń kartę w <span class="text-emerald-500 font-semibold">prawo (+2 pkt)</span> gdy zgadną lub w <span class="text-red-500 font-semibold">lewo (-1 pkt)</span> przy skusze lub pasie.`;
-                rulesTitle.textContent = 'Zasady — Marilyn Monroe';
-                rulesList.innerHTML = `
+                if (casualBtn) casualBtn.classList.remove('hidden');
+                if (badge) badge.textContent = 'Gra #1 • Współczesne Tabu Postaci (1960–dziś)';
+                if (title) title.innerHTML = `MARILYN <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-500 to-red-500">MONROE</span>`;
+                if (desc) desc.innerHTML = `Opisz postać bez użycia <span class="text-red-500 font-semibold">3 zakazanych słów</span>. Przesuń kartę w <span class="text-emerald-500 font-semibold">prawo (+2 pkt)</span> gdy zgadną lub w <span class="text-red-500 font-semibold">lewo (-1 pkt)</span> przy skusze lub pasie.`;
+                if (rulesTitle) rulesTitle.textContent = 'Zasady — Marilyn Monroe';
+                if (rulesList) rulesList.innerHTML = `
                     <li>🎯 <strong>Cel:</strong> Opisz swojej parze postać widoczną na górze karty w ciągu <strong>60 sekund</strong>.</li>
                     <li>🚫 <strong>Zakazane słowa:</strong> Nie możesz wypowiedzieć żadnego z 3 słów na dole karty ani ich bezpośrednich odmian.</li>
                     <li>👉 <strong>Przesuń w PRAWO (+2 pkt):</strong> Gdy partner odgadnie postać.</li>

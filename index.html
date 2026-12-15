@@ -1481,12 +1481,133 @@
       });
     }
 
+    function getPlayerObj(slotVal) {
+      if (!slotVal) return null;
+      if (typeof slotVal === "string") return { name: slotVal, ready: false };
+      if (typeof slotVal === "object" && slotVal.name) {
+        return { name: slotVal.name, ready: Boolean(slotVal.ready) };
+      }
+      return null;
+    }
+
+    function getPlayerName(slotVal) {
+      const obj = getPlayerObj(slotVal);
+      return obj ? obj.name : null;
+    }
+
+    function isPlayerReady(slotVal) {
+      const obj = getPlayerObj(slotVal);
+      return obj ? Boolean(obj.ready) : false;
+    }
+
+    function countJoinedPlayers(teams) {
+      if (!Array.isArray(teams)) return 0;
+      return teams.reduce((acc, t) => {
+        const p = t.players || {};
+        return acc + (getPlayerName(p.A) ? 1 : 0) + (getPlayerName(p.B) ? 1 : 0);
+      }, 0);
+    }
+
+    function countReadyPlayers(teams) {
+      if (!Array.isArray(teams)) return 0;
+      return teams.reduce((acc, t) => {
+        const p = t.players || {};
+        return acc + (isPlayerReady(p.A) ? 1 : 0) + (isPlayerReady(p.B) ? 1 : 0);
+      }, 0);
+    }
+
+    function countActivePairs(teams) {
+      if (!Array.isArray(teams)) return 0;
+      return teams.filter((t) => {
+        const p = t.players || {};
+        return Boolean(getPlayerName(p.A) || getPlayerName(p.B));
+      }).length;
+    }
+
+    function pickRandomDistinct(arr, count) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(count, copy.length));
+    }
+
+    function buildFreshGameStart(gameId, teamCount) {
+      const clampedTeams = Math.max(2, Math.min(6, Number(teamCount) || 2));
+      const deckList = DECK[gameId] || DECK.marilyn;
+      const randomSeed = Math.floor(Math.random() * 10000);
+      const rd = buildInitialRoundData(gameId, randomSeed, clampedTeams);
+
+      if (gameId === "spy") {
+        const totalSlots = clampedTeams * 2;
+        const spyCount = clampedTeams >= 4 ? 2 : 1;
+        const allSlots = Array.from({ length: totalSlots }, (_, i) => i);
+        const spySlots = pickRandomDistinct(allSlots, spyCount);
+        const starterTeam = Math.floor(Math.random() * clampedTeams);
+        return {
+          ...rd,
+          spySlots,
+          questionRound: 1,
+          questionTurnIdx: starterTeam * 2,
+          accusedSlot: null,
+          guessPromptActive: false,
+          votes: {}
+        };
+      }
+
+      if (gameId === "marilyn" || gameId === "gra_na_p") {
+        return {
+          ...rd,
+          activeTeamIdx: Math.floor(Math.random() * clampedTeams),
+          clueSlot: Math.random() < 0.5 ? "A" : "B"
+        };
+      }
+
+      if (gameId === "rewolwer") {
+        return {
+          ...rd,
+          activeTeamIdx: Math.floor(Math.random() * clampedTeams),
+          clueSlot: Math.random() < 0.5 ? "A" : "B",
+          lap: 1
+        };
+      }
+
+      if (gameId === "9_5s") {
+        return {
+          ...rd,
+          cycle: 1,
+          speakerTeamIdx: Math.floor(Math.random() * clampedTeams),
+          speakerSlot: Math.random() < 0.5 ? "A" : "B",
+          secondsLeft: 10,
+          running: false,
+          phase: "ready",
+          claimedCount: 0,
+          votes: {}
+        };
+      }
+
+      if (gameId === "ankietowani") {
+        return {
+          ...rd,
+          buzzerTeamIdx: null,
+          activeTeamIdx: null,
+          roundNum: 1,
+          lastFeedback: ""
+        };
+      }
+
+      return rd;
+    }
+
     async function startHostRoom(gameId, pairCount) {
       const code = generate4DigitCode();
       const roomObj = {
         code,
         gameId,
         mode: "multiplayer",
+        phase: "lobby",
+        minPlayersToStart: Math.max(4, (pairCount || 2) * 2),
         pairCount,
         teams: createInitialTeams(pairCount),
         round: 0,
@@ -1527,7 +1648,7 @@
       const teamIdx = Math.floor(otherSlot / 2);
       const slotLetter = otherSlot % 2 === 0 ? "A" : "B";
       const team = room.teams[teamIdx];
-      const playerName = team && team.players ? team.players[slotLetter] : null;
+      const playerName = team && team.players ? getPlayerName(team.players[slotLetter]) : null;
       return {
         teamName: team ? team.name : `Drużyna ${teamIdx + 1}`,
         slotLetter,
@@ -1541,28 +1662,53 @@
       if (!room || !hostEl) return;
       const game = GAMES.find((g) => g.id === room.gameId) || GAMES[0];
 
+      const joinedCount = countJoinedPlayers(room.teams);
+      const readyCount = countReadyPlayers(room.teams);
+      const activePairs = countActivePairs(room.teams);
+      const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
+      const isLobby = (room.phase || "playing") === "lobby";
+
       const pairsHtml = room.teams.map((t) => {
-        const pA = t.players && t.players.A ? t.players.A : "Oczekuje na telefon (A)";
-        const pB = t.players && t.players.B ? t.players.B : "Oczekuje na telefon (B)";
+        const nameA = t.players && getPlayerName(t.players.A);
+        const readyA = t.players && isPlayerReady(t.players.A);
+        const nameB = t.players && getPlayerName(t.players.B);
+        const readyB = t.players && isPlayerReady(t.players.B);
+
+        const labelA = nameA ? `${nameA} ${readyA ? "✅ GOTOWY" : "⏳"}` : "Wolne (A)";
+        const labelB = nameB ? `${nameB} ${readyB ? "✅ GOTOWY" : "⏳"}` : "Wolne (B)";
+
         return `
           <div class="pair-card">
             <div class="pair-card-head">
               <span>${t.dot} ${t.name}</span>
               <span class="score-pts">${t.score} pkt</span>
             </div>
-            <div class="slot-pill ${t.players && t.players.A ? "connected" : ""}">
+            <div class="slot-pill ${nameA ? "connected" : ""}">
               <span>Osoba A</span>
-              <strong>${pA}</strong>
+              <strong>${labelA}</strong>
             </div>
-            <div class="slot-pill ${t.players && t.players.B ? "connected" : ""}">
+            <div class="slot-pill ${nameB ? "connected" : ""}">
               <span>Osoba B</span>
-              <strong>${pB}</strong>
+              <strong>${labelB}</strong>
             </div>
           </div>
         `;
       }).join("");
 
       let stageHtml = "";
+      if (isLobby) {
+        stageHtml = `
+          <div class="secret-box">
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
+              ⏳ POCZEKALNIA • GRACZE: ${joinedCount}/${targetPlayers} • GOTOWI: ${readyCount}/${joinedCount} • PARY: ${activePairs}/${room.pairCount}
+            </div>
+            <div class="secret-word" style="font-size:22px;">Role i hasła wylosują się dopiero po kliknięciu „Rozpocznij grę”</div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
+              Każdy telefon wybiera wolne miejsce (A/B) i klika <strong>Gotowy</strong>. Dopiero przy starcie gry losujemy szpiegów, hasła i kolejność tur.
+            </p>
+          </div>
+        `;
+      } else {
       if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
         const activeTeam = room.teams[room.roundData.activeTeamIdx % room.teams.length];
         stageHtml = `
@@ -1654,14 +1800,66 @@
           ${stageHtml}
 
           <div class="flex-row" style="margin-top:12px;">
-            <button class="btn-gold" id="hostNextRoundBtn" type="button">⏭ Następne hasło / runda</button>
+            ${isLobby ? `
+              <button class="btn-gold" id="hostStartGameBtn" type="button">
+                ▶ Rozpocznij grę (${joinedCount}/${targetPlayers} graczy)
+              </button>
+              <button class="btn-ghost" id="hostForceStartBtn" type="button">
+                ⚡ Zacznij teraz (min. 2 graczy)
+              </button>
+            ` : `
+              <button class="btn-gold" id="hostNextRoundBtn" type="button">⏭ Następne hasło / runda</button>
+              <button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ Wróć do poczekalni</button>
+            `}
             <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 Otwórz ekran dołączania</button>
             <button class="btn-ghost" id="hostBackHubBtn" type="button">← Zmień grę / tryb</button>
           </div>
         </div>
       `;
 
-      document.getElementById("hostNextRoundBtn").addEventListener("click", async () => {
+      const startGameBtn = document.getElementById("hostStartGameBtn");
+      if (startGameBtn) {
+        startGameBtn.addEventListener("click", async () => {
+          if (joinedCount < 2) {
+            state.testStatus = "Poczekaj aż dołączy co najmniej 2 graczy.";
+            renderMpHostBody();
+            return;
+          }
+          const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
+          await patchRoomState(room.code, {
+            phase: "playing",
+            round: 1,
+            roundData: freshRound
+          });
+        });
+      }
+
+      const forceStartBtn = document.getElementById("hostForceStartBtn");
+      if (forceStartBtn) {
+        forceStartBtn.addEventListener("click", async () => {
+          if (joinedCount < 2) {
+            state.testStatus = "Potrzeba co najmniej 2 połączonych graczy, aby wystartować.";
+            renderMpHostBody();
+            return;
+          }
+          const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
+          await patchRoomState(room.code, {
+            phase: "playing",
+            round: 1,
+            roundData: freshRound
+          });
+        });
+      }
+
+      const backLobbyBtn = document.getElementById("hostBackToLobbyBtn");
+      if (backLobbyBtn) {
+        backLobbyBtn.addEventListener("click", async () => {
+          await patchRoomState(room.code, { phase: "lobby" });
+        });
+      }
+
+      const nextRoundBtn = document.getElementById("hostNextRoundBtn");
+      if (nextRoundBtn) nextRoundBtn.addEventListener("click", async () => {
         const nextRound = room.round + 1;
         await patchRoomState(room.code, {
           round: nextRound,
@@ -1689,6 +1887,20 @@
         <button type="button" class="pill-choice ${idx === 0 ? "selected" : ""}" data-join-team="${idx}">${tc.dot} ${tc.name}</button>
       `).join("");
 
+      const previewRoom = state.mpRoomCode ? (readLocalRoom(state.mpRoomCode) || state.mpRoomData) : null;
+      const previewTeams = previewRoom && Array.isArray(previewRoom.teams) ? previewRoom.teams : [];
+
+      const occupiedSummaryHtml = previewTeams.length ? `
+        <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;">
+          <div style="font-weight:800;color:var(--accent-gold);margin-bottom:4px;">ZAJĘTE MIEJSCA W POKOJU #${previewRoom.code}:</div>
+          ${previewTeams.map((t) => {
+            const pA = t.players && getPlayerName(t.players.A);
+            const pB = t.players && getPlayerName(t.players.B);
+            return `<div>${t.dot} ${t.name}: A = <strong>${pA || "wolne"}</strong> • B = <strong>${pB || "wolne"}</strong></div>`;
+          }).join("")}
+        </div>
+      ` : "";
+
       root.innerHTML = `
         <div class="card-panel" style="max-width:460px;margin:14px auto;">
           <div style="text-align:center;font-size:28px;margin-bottom:6px;">📱</div>
@@ -1699,6 +1911,7 @@
 
           <label class="field-label" for="joinCodeInput">Kod pokoju (4 cyfry)</label>
           <input id="joinCodeInput" class="input-control code-input" maxlength="4" inputmode="numeric" placeholder="0000" value="${state.mpRoomCode || ""}" />
+          ${occupiedSummaryHtml}
 
           <div style="margin-top:14px;">
             <label class="field-label" for="joinNameInput">Twoje imię</label>
@@ -1768,10 +1981,22 @@
           const idx = teams.length;
           teams.push({ id: idx, name: TEAM_COLORS[idx].name, dot: TEAM_COLORS[idx].dot, score: 0, players: { A: null, B: null } });
         }
+
+        const existingSlot = teams[selectedTeamIdx].players ? teams[selectedTeamIdx].players[selectedSlot] : null;
+        const existingName = getPlayerName(existingSlot);
+        if (existingName && existingName.toLowerCase() !== playerName.toLowerCase()) {
+          state.joinError = `Miejsce Osoba ${selectedSlot} w drużynie ${TEAM_COLORS[selectedTeamIdx].name} jest już zajęte przez: ${existingName}. Wybierz inne miejsce lub drużynę.`;
+          state.mpRoomCode = codeRaw;
+          state.mpRoomData = room;
+          render();
+          return;
+        }
+
+        const wasReady = isPlayerReady(existingSlot);
         teams[selectedTeamIdx].players = {
           A: (teams[selectedTeamIdx].players && teams[selectedTeamIdx].players.A) || null,
           B: (teams[selectedTeamIdx].players && teams[selectedTeamIdx].players.B) || null,
-          [selectedSlot]: playerName
+          [selectedSlot]: { name: playerName, ready: wasReady }
         };
 
         await patchRoomState(codeRaw, { teams, pairCount: Math.max(room.pairCount || 2, teams.length) });
@@ -1820,8 +2045,28 @@
       const game = GAMES.find((g) => g.id === room.gameId) || GAMES[0];
       const myTeam = room.teams[sess.teamIdx] || room.teams[0];
       const rd = room.roundData || {};
+      const joinedCount = countJoinedPlayers(room.teams);
+      const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
 
       let rolePanelHtml = "";
+      if ((room.phase || "playing") === "lobby") {
+        const mySlotData = myTeam && myTeam.players ? myTeam.players[sess.slot] : null;
+        const amReady = isPlayerReady(mySlotData);
+        rolePanelHtml = `
+          <div class="secret-box">
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
+              ⏳ POŁĄCZONO Z POKOJEM #${room.code} • OCZEKIWANIE NA START
+            </div>
+            <div class="secret-word" style="font-size:21px;">Gracze w pokoju: ${joinedCount} / ${targetPlayers}</div>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0 12px;">
+              Kliknij „Gotowy”, aby dać znać Hostowi. Hasła i role wylosują się dopiero po starcie gry.
+            </p>
+            <button class="${amReady ? "btn-ghost" : "btn-gold"}" id="ctrlToggleReadyBtn" type="button">
+              ${amReady ? "✅ Gotowy (kliknij, aby cofnąć)" : "✋ Gotowy do gry"}
+            </button>
+          </div>
+        `;
+      } else {
 
       if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
         const isClueTeam = (rd.activeTeamIdx % room.teams.length) === sess.teamIdx;
@@ -1934,6 +2179,8 @@
         `;
       }
 
+      }
+
       el.innerHTML = `
         <div class="card-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
@@ -1959,6 +2206,19 @@
           roundData: buildInitialRoundData(room.gameId, nextRound, room.pairCount)
         });
       };
+
+      const readyBtn = document.getElementById("ctrlToggleReadyBtn");
+      if (readyBtn) {
+        readyBtn.addEventListener("click", async () => {
+          playTone(660, 0.09);
+          const teams = room.teams.map((t) => ({ ...t, players: { ...(t.players || {}) } }));
+          const tObj = teams[sess.teamIdx] || teams[0];
+          const curSlot = tObj.players ? tObj.players[sess.slot] : null;
+          const nextReady = !isPlayerReady(curSlot);
+          tObj.players[sess.slot] = { name: sess.name, ready: nextReady };
+          await patchRoomState(room.code, { teams });
+        });
+      }
 
       const cBtn = document.getElementById("ctrlCorrectBtn");
       if (cBtn) cBtn.addEventListener("click", () => { playTone(740, 0.12); updateTeamScore(2); });

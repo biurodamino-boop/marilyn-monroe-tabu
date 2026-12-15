@@ -6230,6 +6230,7 @@
         const fbAuth = getAuth(fbApp);
         const fbDb = getFirestore(fbApp);
 
+        let firebaseAuthError = null;
         const mp = {
             ready: false,
             uid: null,
@@ -6262,7 +6263,9 @@
                 mp.uid = fbAuth.currentUser?.uid || ('u_' + Math.random().toString(36).slice(2, 10));
                 mp.ready = true;
             } catch (e) {
-                console.warn('Auth fallback:', e);
+                firebaseAuthError = e;
+                console.error('Błąd logowania Firebase:', e);
+                mp.ready = false;
             }
         }
 
@@ -6298,68 +6301,101 @@
         // LOGIKA HOSTA (LAPTOP)
         // =========================================================================
         async function ensureHostRoom() {
-            await authPromise;
-            if (!mp.ready) return;
-
-            if (mp.role === 'host' && mp.roomCode) {
-                syncHostStateToCloud();
-                return;
-            }
-
-            mp.role = 'host';
-            mp.roomCode = generateRoomCode();
-
-            const badgeBtn = document.getElementById('room-code-badge');
-            const headerCode = document.getElementById('header-room-code');
-            const menuCode = document.getElementById('menu-room-code');
-            const bigCode = document.getElementById('modal-big-room-code');
             const statusText = document.getElementById('host-room-status-text');
+            const bigCode = document.getElementById('modal-big-room-code');
+            const setStatus = (message, isError = false) => {
+                if (statusText) {
+                    statusText.textContent = message;
+                    statusText.classList.toggle('text-red-400', isError);
+                    statusText.classList.toggle('text-emerald-400', !isError);
+                }
+            };
 
-            if (badgeBtn) { badgeBtn.classList.remove('hidden'); badgeBtn.classList.add('flex'); }
-            if (headerCode) headerCode.textContent = mp.roomCode;
-            if (menuCode) menuCode.textContent = mp.roomCode;
-            if (bigCode) bigCode.textContent = mp.roomCode;
-            if (statusText) statusText.textContent = 'Pokój aktywny! Gracze mogą dołączać z telefonów.';
+            setStatus('Łączenie z Firebase...');
+            try {
+                await authPromise;
+                if (!mp.ready || !mp.uid) {
+                    const detail = firebaseAuthError?.code || firebaseAuthError?.message || 'Brak aktywnej sesji';
+                    setStatus('Błąd logowania Firebase: ' + detail, true);
+                    console.error('Nie można utworzyć pokoju – brak uwierzytelnienia.', firebaseAuthError);
+                    return;
+                }
 
-            await setDoc(getRoomDocRef(mp.roomCode), {
-                code: mp.roomCode,
-                hostUid: mp.uid,
-                createdAt: Date.now(),
-                updatedAt: Date.now(),
-                stateJson: JSON.stringify(buildHostPayload())
-            });
+                if (mp.role === 'host' && mp.roomCode) {
+                    setStatus('Pokój już istnieje – synchronizacja...');
+                    await syncHostStateToCloud();
+                    setStatus('Pokój aktywny! Gracze mogą dołączać z telefonów.');
+                    return;
+                }
 
-            if (mp.unsubPlayers) mp.unsubPlayers();
-            mp.unsubPlayers = onSnapshot(getPlayersColRef(mp.roomCode), (snap) => {
-                const list = [];
-                snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                list.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-                const teamSlots = {};
-                list.forEach(player => {
-                    const teamKey = String(player.teamIndex);
-                    teamSlots[teamKey] = (teamSlots[teamKey] || 0) + 1;
-                    player.slot = teamSlots[teamKey];
+                const newCode = generateRoomCode();
+                setStatus('Zapisywanie pokoju w bazie...');
+                await setDoc(getRoomDocRef(newCode), {
+                    code: newCode,
+                    hostUid: mp.uid,
+                    createdAt: Date.now(),
+                    updatedAt: Date.now(),
+                    stateJson: JSON.stringify(buildHostPayload())
                 });
-                mp.roomPlayers = list;
-                applyJoinedPlayersToHostForms();
-                renderHostLobbyPlayers();
-                syncHostStateToCloud();
-            }, (err) => console.error(err));
 
-            if (mp.unsubActions) mp.unsubActions();
-            mp.unsubActions = onSnapshot(getActionsColRef(mp.roomCode), (snap) => {
-                snap.docChanges().forEach(change => {
-                    if (change.type === 'added') {
-                        const actId = change.doc.id;
-                        if (mp.processedActionIds.has(actId)) return;
-                        mp.processedActionIds.add(actId);
-                        const action = change.doc.data();
-                        const sender = mp.roomPlayers.find(player => player.id === action.senderId);
-                        if (!sender || sender.uid !== action.senderUid) return;
-                        handleClientActionOnHost(action);
-                    }
+                // Ustaw rolę i kod dopiero po potwierdzonym zapisie w Firestore.
+                mp.role = 'host';
+                mp.roomCode = newCode;
+
+                const badgeBtn = document.getElementById('room-code-badge');
+                const headerCode = document.getElementById('header-room-code');
+                const menuCode = document.getElementById('menu-room-code');
+                if (badgeBtn) { badgeBtn.classList.remove('hidden'); badgeBtn.classList.add('flex'); }
+                if (headerCode) headerCode.textContent = mp.roomCode;
+                if (menuCode) menuCode.textContent = mp.roomCode;
+                if (bigCode) bigCode.textContent = mp.roomCode;
+                setStatus('Pokój aktywny! Gracze mogą dołączać z telefonów.');
+
+                if (mp.unsubPlayers) mp.unsubPlayers();
+                mp.unsubPlayers = onSnapshot(getPlayersColRef(mp.roomCode), (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    list.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+                    const teamSlots = {};
+                    list.forEach(player => {
+                        const teamKey = String(player.teamIndex);
+                        teamSlots[teamKey] = (teamSlots[teamKey] || 0) + 1;
+                        player.slot = teamSlots[teamKey];
+                    });
+                    mp.roomPlayers = list;
+                    applyJoinedPlayersToHostForms();
+                    renderHostLobbyPlayers();
+                    syncHostStateToCloud();
+                }, (err) => {
+                    console.error('Błąd nasłuchiwania graczy:', err);
+                    setStatus('Pokój utworzony, ale błąd listy graczy: ' + (err.code || err.message), true);
                 });
-            }, (err) => console.error(err));
+
+                if (mp.unsubActions) mp.unsubActions();
+                mp.unsubActions = onSnapshot(getActionsColRef(mp.roomCode), (snap) => {
+                    snap.docChanges().forEach(change => {
+                        if (change.type === 'added') {
+                            const actId = change.doc.id;
+                            if (mp.processedActionIds.has(actId)) return;
+                            mp.processedActionIds.add(actId);
+                            const action = change.doc.data();
+                            const sender = mp.roomPlayers.find(player => player.id === action.senderId);
+                            if (!sender || sender.uid !== action.senderUid) return;
+                            handleClientActionOnHost(action);
+                        }
+                    });
+                }, (err) => {
+                    console.error('Błąd nasłuchiwania akcji:', err);
+                    setStatus('Pokój utworzony, ale błąd akcji: ' + (err.code || err.message), true);
+                });
+            } catch (e) {
+                console.error('Błąd tworzenia pokoju:', e);
+                const detail = [e.code, e.message].filter(Boolean).join(' — ') || String(e);
+                setStatus('Nie udało się utworzyć pokoju: ' + detail, true);
+                if (bigCode) bigCode.textContent = '----';
+                mp.role = 'none';
+                mp.roomCode = '';
+            }
         }
 
         function renderHostLobbyPlayers() {

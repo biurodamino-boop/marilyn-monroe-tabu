@@ -3244,6 +3244,7 @@
             scores: {},
             dealIndex: 0,
             totalDeals: 2,
+            roleToken: '',
             spyIndices: [],
             location: '',
             revealPlayerIdx: 0,
@@ -4596,6 +4597,7 @@
             }
             spyState.spyIndices = allPlayerIndices.slice(0, spyCount);
             spyState.location = drawUniqueSpyLocation();
+            spyState.roleToken = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
             spyState.revealPlayerIdx = 0;
             spyState.revealShowingCard = false;
@@ -6207,7 +6209,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const userFirebaseConfig = {
             apiKey: "AIzaSyCmdlt-z4yNRPzY0RH2fYSM0mqOXnyVopY",
@@ -6237,6 +6239,11 @@
             clientName: '',
             clientTeamIndex: 0,
             clientSlot: 1, // 1 = Gracz A, 2 = Gracz B
+            privateRole: null,
+            latestRoomState: null,
+            lastPrivateRoleSnapshots: {},
+            privateRoleDocsActive: false,
+            unsubPrivateRole: null,
             roomPlayers: [],
             unsubRoom: null,
             unsubPlayers: null,
@@ -6282,6 +6289,11 @@
             return collection(fbDb, 'artifacts', appId, 'public', 'data', `zp_actions_${code}`);
         }
 
+        // Prywatne role są dokumentami pod konkretnym pokojem, a nie częścią publicznego stanu gry.
+        function getPrivateRoleDocRef(code, playerId) {
+            return doc(getRoomDocRef(code), 'privateRoles', playerId);
+        }
+
         // =========================================================================
         // LOGIKA HOSTA (LAPTOP)
         // =========================================================================
@@ -6322,6 +6334,12 @@
                 const list = [];
                 snap.forEach(d => list.push({ id: d.id, ...d.data() }));
                 list.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
+                const teamSlots = {};
+                list.forEach(player => {
+                    const teamKey = String(player.teamIndex);
+                    teamSlots[teamKey] = (teamSlots[teamKey] || 0) + 1;
+                    player.slot = teamSlots[teamKey];
+                });
                 mp.roomPlayers = list;
                 applyJoinedPlayersToHostForms();
                 renderHostLobbyPlayers();
@@ -6335,7 +6353,10 @@
                         const actId = change.doc.id;
                         if (mp.processedActionIds.has(actId)) return;
                         mp.processedActionIds.add(actId);
-                        handleClientActionOnHost(change.doc.data());
+                        const action = change.doc.data();
+                        const sender = mp.roomPlayers.find(player => player.id === action.senderId);
+                        if (!sender || sender.uid !== action.senderUid) return;
+                        handleClientActionOnHost(action);
                     }
                 });
             }, (err) => console.error(err));
@@ -6524,9 +6545,8 @@
             } else if (viewId === 'view-spy-reveal' || viewId === 'view-spy-play' || viewId === 'view-spy-round-end') {
                 payload.teams = spyState.teams.map(t => ({ ...t, score: spyState.scores[t.id] || 0 }));
                 payload.data = {
-                    players: spyState.players,
-                    spyIndices: spyState.spyIndices,
-                    location: spyState.location,
+                    players: spyState.players.map(p => ({ id: p.id, name: p.name, teamIndex: p.teamIndex, teamName: p.teamName })),
+                    roleToken: spyState.roleToken,
                     questionRound: spyState.questionRound,
                     questionTurnIdx: spyState.questionTurnIdx,
                     currentQuestion: spyState.currentQuestion,
@@ -6584,9 +6604,64 @@
             return payload;
         }
 
+        async function syncSpyPrivateRolesToCloud(viewId) {
+            if (mp.role !== 'host' || !mp.roomCode) return;
+            const isSpyView = ['view-spy-reveal', 'view-spy-play', 'view-spy-round-end'].includes(viewId);
+            if (!isSpyView) {
+                if (mp.privateRoleDocsActive) {
+                    await Promise.all(mp.roomPlayers.map(async player => {
+                        try { await deleteDoc(getPrivateRoleDocRef(mp.roomCode, player.id)); } catch (e) { console.warn('Private role cleanup:', e); }
+                    }));
+                    mp.lastPrivateRoleSnapshots = {};
+                    mp.privateRoleDocsActive = false;
+                }
+                return;
+            }
+
+            const token = spyState.roleToken;
+            if (!token || !Array.isArray(spyState.players) || !spyState.players.length) return;
+            const writes = [];
+            for (const player of mp.roomPlayers) {
+                const playerIndex = spyState.players.findIndex((candidate, index) =>
+                    candidate.teamIndex === player.teamIndex && (index % 2) === ((player.slot || 1) - 1)
+                );
+                if (playerIndex < 0 || !player.uid) continue;
+                const isSpy = spyState.spyIndices.includes(playerIndex);
+                const fellowSpies = isSpy
+                    ? spyState.spyIndices.filter(index => index !== playerIndex).map(index => ({
+                        name: spyState.players[index]?.name || 'Szpieg',
+                        teamName: spyState.players[index]?.teamName || ''
+                    }))
+                    : [];
+                const privateData = {
+                    uid: player.uid,
+                    role: isSpy ? 'spy' : 'citizen',
+                    ...(isSpy ? { fellowSpies } : { location: spyState.location }),
+                    roleToken: token,
+                    dealIndex: spyState.dealIndex,
+                    updatedAt: Date.now()
+                };
+                const serialized = JSON.stringify({ ...privateData, updatedAt: 0 });
+                if (mp.lastPrivateRoleSnapshots[player.id] === serialized) continue;
+                writes.push(setDoc(getPrivateRoleDocRef(mp.roomCode, player.id), privateData).then(() => {
+                    mp.lastPrivateRoleSnapshots[player.id] = serialized;
+                }));
+            }
+            if (writes.length) {
+                try {
+                    await Promise.all(writes);
+                    mp.privateRoleDocsActive = true;
+                } catch (e) {
+                    console.error('Nie udało się wysłać prywatnych ról. Sprawdź reguły Firestore:', e);
+                    mp.privateRoleDocsActive = false;
+                }
+            }
+        }
+
         async function syncHostStateToCloud() {
             if (mp.role !== 'host' || !mp.roomCode || !mp.ready) return;
             const payload = buildHostPayload();
+            await syncSpyPrivateRolesToCloud(payload.viewId);
             applyHostPrivacyMask(payload.viewId);
             const serialized = JSON.stringify(payload);
             if (serialized === mp.lastRenderedSnapshot) return;
@@ -6691,9 +6766,17 @@
 
                 await setDoc(doc(getPlayersColRef(code), mp.clientId), {
                     name: mp.clientName,
+                    uid: mp.uid,
                     teamIndex: mp.clientTeamIndex,
                     joinedAt: Date.now()
                 });
+
+                if (mp.unsubPrivateRole) mp.unsubPrivateRole();
+                mp.privateRole = null;
+                mp.unsubPrivateRole = onSnapshot(getPrivateRoleDocRef(code, mp.clientId), (roleSnap) => {
+                    mp.privateRole = roleSnap.exists() ? roleSnap.data() : null;
+                    if (mp.latestRoomState) renderPhoneClientView(mp.latestRoomState);
+                }, (e) => console.error('Private role listener:', e));
 
                 closeRefereeJoinModal();
                 document.getElementById('client-room-badge').textContent = code;
@@ -6719,6 +6802,7 @@
                     if (!data || !data.stateJson) return;
                     try {
                         const state = JSON.parse(data.stateJson);
+                        mp.latestRoomState = state;
                         renderPhoneClientView(state);
                     } catch (err) {
                         console.warn(err);
@@ -6742,6 +6826,7 @@
                 await setDoc(doc(getActionsColRef(mp.roomCode), actId), {
                     ...payload,
                     senderId: mp.clientId,
+                    senderUid: mp.uid,
                     senderName: mp.clientName,
                     teamIndex: mp.clientTeamIndex,
                     createdAt: Date.now()
@@ -6752,6 +6837,7 @@
         }
 
         function renderPhoneClientView(state) {
+            mp.latestRoomState = state;
             const body = document.getElementById('client-dynamic-body');
             const titleEl = document.getElementById('client-game-title');
             if (!body || !titleEl) return;
@@ -6869,19 +6955,28 @@
 
             // 3. GRA W SZPIEGA — TAJNA ROLA NA KAŻDYM TELEFONIE
             if (v === 'view-spy-reveal' || v === 'view-spy-play') {
-                const players = d.players || [];
-                const myIdx = players.findIndex(p => p.name === mp.clientName && p.teamIndex === mp.clientTeamIndex);
-                const amISpy = myIdx >= 0 && (d.spyIndices || []).includes(myIdx);
+                const privateRole = mp.privateRole;
+                const roleIsReady = Boolean(privateRole && privateRole.roleToken === d.roleToken);
+                if (!roleIsReady) {
+                    body.innerHTML = `
+                        <div class="rounded-3xl p-6 zp-panel-accent border-2 border-amber-500/50 text-center space-y-2">
+                            <div class="text-4xl">🔐</div>
+                            <h3 class="text-lg font-black">Pobieranie Twojej tajnej roli</h3>
+                            <p class="text-xs zp-text-muted">Poczekaj chwilę. Twoja rola jest przesyłana osobnym, prywatnym kanałem.</p>
+                        </div>`;
+                    return;
+                }
+                const amISpy = privateRole.role === 'spy';
 
                 const roleCard = amISpy
                     ? `<div class="rounded-3xl p-6 card-surface border-2 border-red-500 text-center space-y-2">
                            <span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-xs font-black uppercase">🕵️ JESTEŚ SZPIEGIEM</span>
                            <div class="text-2xl font-black text-red-400 pt-1">NIE ZNASZ LOKALIZACJI</div>
-                           <p class="text-xs zp-text-muted">Udawaj, że znasz miejsce i spróbuj je odgadnąć!</p>
+                           <p class="text-xs zp-text-muted">${privateRole.fellowSpies?.length ? `Twój wspólnik: ${privateRole.fellowSpies.map(p => `${escapeHtml(p.name)} (${escapeHtml(p.teamName)})`).join(', ')}.` : 'Udawaj, że znasz miejsce i spróbuj je odgadnąć!'}</p>
                        </div>`
                     : `<div class="rounded-3xl p-6 card-surface border-2 border-emerald-500/60 text-center space-y-2">
                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-black uppercase">📍 TWOJA LOKALIZACJA</span>
-                           <div class="text-3xl font-black text-amber-400 pt-1">${escapeHtml(d.location || '')}</div>
+                           <div class="text-3xl font-black text-amber-400 pt-1">${escapeHtml(privateRole.location || '')}</div>
                            <p class="text-xs zp-text-muted">Nie zdradź tego miejsca szpiegowi!</p>
                        </div>`;
 

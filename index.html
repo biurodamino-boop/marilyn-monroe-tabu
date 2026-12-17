@@ -142,12 +142,11 @@
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       padding: 20px 16px 56px;
     }
 
-    /* LOGO KOŁOWE ZERO PRESJI SHOW — TYLKO W TRYBIE ORYGINALNYM */
     .brand-hero {
       display: flex;
       flex-direction: column;
@@ -517,6 +516,24 @@
       filter: brightness(1.06);
     }
 
+    .btn-green {
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #06281e;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-green:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
     .btn-ghost {
       padding: 10px 14px;
       border-radius: 12px;
@@ -531,6 +548,22 @@
     }
 
     .btn-ghost:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-xs {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-xs:hover {
       border-color: var(--border-strong);
     }
 
@@ -632,6 +665,7 @@
       font-weight: 800;
       font-size: 13px;
       margin-bottom: 8px;
+      gap: 6px;
     }
 
     .slot-pill {
@@ -759,6 +793,38 @@
       line-height: 1;
     }
 
+    .timer-urgent {
+      color: #ef4444;
+      animation: pulseUrgent 0.6s infinite alternate;
+    }
+
+    @keyframes pulseUrgent {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .turn-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 179, 0, 0.55);
+      background: rgba(255, 179, 0, 0.12);
+      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .prep-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      margin: 12px 0;
+      text-align: center;
+    }
+
     .error-msg {
       color: #f87171;
       font-size: 12.5px;
@@ -848,6 +914,7 @@
   <main class="container" id="appRoot"></main>
 
   <script type="module">
+    import { DECK } from "./database.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
     import { getDatabase, ref, set, get, onValue, update } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
@@ -873,82 +940,21 @@
     }
 
     const GAMES = [
-      { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 2–6 par", icon: "💋", rules: "Opisz postać bez użycia 3 zakazanych słów. +2 pkt za zgadnięcie, -1 pkt za skuchę lub pas." },
-      { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "Lokalizacje i pytania • 2–6 par", icon: "🕵️", rules: "2–3 pary: 1 Szpieg. 4–6 par: 2 Szpiegów. 2 rundy pytań, wskazywanie szpiega i zgadywanie lokalizacji." },
-      { id: "gra_na_p", num: "#3", name: "Gra na P", desc: "Podpowiadaj tylko na P • 2–6 par", icon: "🅿️", rules: "Podpowiadaj wyłącznie słowami zaczynającymi się na literę P. +2 pkt za zgadnięcie, -1 pkt za skuchę/pas." },
-      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "1 słowo podpowiedzi • 2–6 par", icon: "🔫", rules: "Aktywna para podaje dokładnie 1 słowo. Jeśli nie trafi — ruch przejmuje kolejna drużyna (maks. 4 kółka)." },
-      { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "10s na odpowiedzi • 2–6 par", icon: "⏱️", rules: "2 pełne cykle po 10s na każdego gracza. Licznik odpowiedzi (min. 3), po czym głosowanie reszty." },
-      { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 odpowiedzi (4-3-2-1) • 2–6 par", icon: "📊", rules: "Kto pierwszy kliknie zgłoszenie, zaczyna kolejkę. Maks. 2 rundy na pytanie, punkty 4–3–2–1." }
+      { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 4×N tur po 60s", icon: "💋", rules: "4×N tur po 60s (każda osoba 2× podpowiada i 2× zgaduje). +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
+      { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "Lokalizacje i pytania • 2–6 par", icon: "🕵️", rules: "1 lub 2 szpiegów. Podejrzyj rolę w tajemnicy, odpowiedz na 2 pytania, wskaż szpiega (2/4 pkt) lub zgadnij lokalizację." },
+      { id: "gra_na_p", num: "#3", name: "Gra na P", desc: "Podpowiadaj tylko na P • 4×N tur po 60s", icon: "🅿️", rules: "4×N tur po 60s. Podpowiadaj wyłącznie słowami na literę P. +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
+      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "1 słowo podpowiedzi • 2–6 par", icon: "🔫", rules: "Wspólne hasło dla wszystkich drużyn. Podpowiedź = 1 słowo bez limitu czasu. Zamiana A↔B po zgadnięciu. +2 pkt za trafienie." },
+      { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "4×N tur po 10s • min. 2 odp.", icon: "⏱️", rules: "4×N tur po 10s. Podaj min. 2 poprawne odpowiedzi (1 pkt każda), oznacz +/- i zatwierdź głosowaniem." },
+      { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 tury • 6-4-2-1 pkt", icon: "📊", rules: "4 tury przez wszystkie drużyny. Punkty: 6, 4, 2, 1 pkt za trafione odpowiedzi z ankiety." }
     ];
 
-    const DECK = {
-      marilyn: [
-        { word: "Marilyn Monroe", forbidden: ["Blondynka", "Aktorka", "Hollywood"] },
-        { word: "Robert Lewandowski", forbidden: ["Piłka", "Gol", "Barcelona"] },
-        { word: "Iga Świątek", forbidden: ["Tenis", "Rakieta", "Raszyn"] },
-        { word: "Freddie Mercury", forbidden: ["Queen", "Wokalista", "Bohemian"] },
-        { word: "Albert Einstein", forbidden: ["Fizyk", "Względność", "Genialny"] },
-        { word: "Cleopatra", forbidden: ["Egipt", "Królowa", "Nil"] },
-        { word: "Michael Jackson", forbidden: ["Król", "Pop", "Moonwalk"] },
-        { word: "Marie Curie", forbidden: ["Promieniotwórczość", "Polon", "Nobel"] }
-      ],
-      spy: [
-        { location: "Lotnisko", question: "Co najdziwniejszego widziałeś przy kontroli bagażu?" },
-        { location: "Pizzeria", question: "Kto tu zawsze zamawia najostrzejszy sos?" },
-        { location: "Szpital", question: "Jak szybko mija tu czas w poczekalni?" },
-        { location: "Stacja kosmiczna", question: "Czego najbardziej brakuje tu z Ziemi?" },
-        { location: "Kasyno", question: "Kto przed chwilą postawił wszystko na czerwone?" },
-        { location: "Łódź podwodna", question: "Co słychać na zewnątrz przez peryskop?" }
-      ],
-      gra_na_p: [
-        { word: "Pociąg" }, { word: "Parasol" }, { word: "Pies" }, { word: "Pustynia" },
-        { word: "Pralka" }, { word: "Piramida" }, { word: "Pióro" }, { word: "Puchar" }
-      ],
-      rewolwer: [
-        { word: "Tajemnica" }, { word: "Bumerang" }, { word: "Kameleon" }, { word: "Echo" },
-        { word: "Labirynt" }, { word: "Kompas" }, { word: "Mirage" }, { word: "Wulkan" }
-      ],
-      "9_5s": [
-        { prompt: "Wymień rzeczy, które zabierasz na bezludną wyspę" },
-        { prompt: "Wymień powody spóźnienia do pracy lub szkoły" },
-        { prompt: "Wymień rzeczy, które można zgubić w domu" },
-        { prompt: "Wymień słowa kojarzące się z imprezą o północy" }
-      ],
-      ankietowani: [
-        {
-          question: "Co Polacy najczęściej pakują na wyjazd nad morze?",
-          answers: [
-            { label: "Krem z filtrem", pts: 4, aliases: ["krem", "filtr", "opalanie"] },
-            { label: "Ręcznik plażowy", pts: 3, aliases: ["recznik", "ręcznik", "koc"] },
-            { label: "Okulary przeciwsłoneczne", pts: 2, aliases: ["okulary", "sloneczne", "słoneczne"] },
-            { label: "Klapki / japonki", pts: 1, aliases: ["klapki", "japonki", "buty"] }
-          ]
-        },
-        {
-          question: "Co robią ludzie, gdy wyłączą prąd w domu?",
-          answers: [
-            { label: "Szukają latarki lub świec", pts: 4, aliases: ["latarka", "swiece", "świece", "swieczka", "świeczka"] },
-            { label: "Patrzą w telefon", pts: 3, aliases: ["telefon", "latarka w telefonie", "smartfon"] },
-            { label: "Zagladają do lodówki", pts: 2, aliases: ["lodowka", "lodówka", "jedzenie"] },
-            { label: "Wychodzą na balkon lub okno", pts: 1, aliases: ["okno", "balkon", "sasiad", "sąsiad"] }
-          ]
-        }
-      ],
-      bomb: [
-        { phrase: "Śpiewający kaktus w saunie" },
-        { phrase: "Latający naleśnik nad autostradą" },
-        { phrase: "Szpieg w różowym szlafroku" },
-        { phrase: "Pingwin na deskorolce" }
-      ]
-    };
-
     const TEAM_COLORS = [
-      { name: "Drużyna A", dot: "🟡" },
-      { name: "Drużyna B", dot: "🔴" },
-      { name: "Drużyna C", dot: "🔵" },
-      { name: "Drużyna D", dot: "🟢" },
-      { name: "Drużyna E", dot: "🟣" },
-      { name: "Drużyna F", dot: "🟠" }
+      { name: "Drużyna 1", dot: "🟡" },
+      { name: "Drużyna 2", dot: "🔴" },
+      { name: "Drużyna 3", dot: "🔵" },
+      { name: "Drużyna 4", dot: "🟢" },
+      { name: "Drużyna 5", dot: "🟣" },
+      { name: "Drużyna 6", dot: "🟠" }
     ];
 
     const state = {
@@ -961,13 +967,14 @@
       mpRoomCode: "",
       mpRoomData: null,
       mpUnsubscribe: null,
-      controllerSession: null, // { code, playerId, name, teamIdx, slot }
+      controllerSession: null, // { code, name, teamIdx, slot }
       joinError: "",
       joinStatus: "",
       testStatus: "",
       localGame: null,
       tvState: null,
-      timerInterval: null
+      timerInterval: null,
+      spyPeekOpen: false
     };
 
     let audioCtx = null;
@@ -1025,67 +1032,252 @@
       }));
     }
 
+
+    // --- SYSTEM PULI HASEŁ / PYTAŃ (LICZNIK + RESET + BRAK POWTÓRZEŃ) ---
+    function loadUsedIndices(gameId) {
+      try {
+        const raw = localStorage.getItem(`zps_pool_used_${gameId}`);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const len = (DECK[gameId] || []).length;
+        return Array.isArray(parsed) ? parsed.filter((i) => typeof i === "number" && i >= 0 && i < len) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveUsedIndices(gameId, arr) {
+      try {
+        localStorage.setItem(`zps_pool_used_${gameId}`, JSON.stringify([...new Set(arr)]));
+      } catch (_) {}
+    }
+
+    function getPoolStats(gameId) {
+      const total = (DECK[gameId] || []).length;
+      const used = loadUsedIndices(gameId);
+      const remaining = Math.max(0, total - used.length);
+      return { total, usedCount: used.length, remaining };
+    }
+
+    function resetGamePool(gameId) {
+      saveUsedIndices(gameId, []);
+    }
+
+    function resetAllPools() {
+      Object.keys(DECK).forEach((gid) => resetGamePool(gid));
+    }
+
+    function drawFromPool(gameId, autoRefillWhenEmpty = true) {
+      const list = DECK[gameId] || [];
+      if (!list.length) return { item: null, index: -1, autoReset: false };
+      let used = loadUsedIndices(gameId);
+      let autoReset = false;
+
+      if (used.length >= list.length) {
+        if (!autoRefillWhenEmpty) {
+          return { item: null, index: -1, autoReset: false };
+        }
+        used = [];
+        autoReset = true;
+      }
+
+      const available = [];
+      for (let i = 0; i < list.length; i++) {
+        if (!used.includes(i)) available.push(i);
+      }
+      const chosenIdx = available[Math.floor(Math.random() * available.length)];
+      used.push(chosenIdx);
+      saveUsedIndices(gameId, used);
+      return { item: list[chosenIdx], index: chosenIdx, autoReset };
+    }
+
+    function renderPoolBadgeHtml(gameId, compact = false) {
+      const stats = getPoolStats(gameId);
+      if (compact) {
+        return `
+          <span class="flex-row" style="gap:6px;">
+            <span class="turn-pill" style="font-size:10px;padding:4px 10px;">📚 Pula: ${stats.remaining}/${stats.total}</span>
+            <button class="btn-xs" data-reset-pool="${gameId}" type="button" title="Resetuj pulę">↻ Reset</button>
+          </span>
+        `;
+      }
+      return `
+        <div class="flex-row" style="justify-content:center;gap:8px;margin-top:8px;">
+          <span class="turn-pill">📚 Dostępne w puli: <strong>${stats.remaining}</strong> / ${stats.total} (zużyto: ${stats.usedCount})</span>
+          <button class="btn-ghost" data-reset-pool="${gameId}" type="button" style="padding:6px 12px;font-size:11.5px;">↻ Resetuj pulę</button>
+        </div>
+      `;
+    }
+
+    function bindPoolResetButtons(afterResetCallback) {
+      document.querySelectorAll("[data-reset-pool]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const gid = btn.getAttribute("data-reset-pool");
+          playTone(620, 0.08);
+          if (gid === "ALL") {
+            resetAllPools();
+          } else {
+            resetGamePool(gid);
+          }
+          if (typeof afterResetCallback === "function") {
+            afterResetCallback(gid);
+          } else {
+            render();
+          }
+        });
+      });
+    }
+
     function pickItemForRound(gameId, seedIdx = 0) {
+      const drawn = drawFromPool(gameId, true);
+      if (drawn && drawn.item) return drawn.item;
       const list = DECK[gameId] || DECK.marilyn;
       return list[Math.abs(seedIdx) % list.length];
     }
 
+    // Pytania do Szpiega losujemy z osobnej puli 200 pytań,
+    // niezależnie od losowania lokalizacji.
+    function pickSpyQuestion(seedIdx = 0) {
+      const drawn = drawFromPool("spyQuestions", true);
+      if (drawn && drawn.item) return drawn.item;
+      const questions = DECK.spyQuestions || [];
+      return questions.length ? questions[Math.abs(seedIdx) % questions.length] : "Jakie dwie rzeczy kojarzą ci się z tym miejscem?";
+    }
+
+    function pickRandomDistinct(arr, count) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, Math.min(count, copy.length));
+    }
+
+    // Oblicza parametry tury dla gier 4×N (Gry 1, 3, 5):
+    // N drużyn -> łącznie 4 * N tur.
+    // Kółko 0 (tury 0..N-1): A -> B
+    // Kółko 1 (tury N..2N-1): B -> A
+    // Kółko 2 (tury 2N..3N-1): A -> B
+    // Kółko 3 (tury 3N..4N-1): B -> A
+    function getCycleTurnInfo(overallTurnIdx, teamCount) {
+      const n = Math.max(2, teamCount);
+      const totalTurns = 4 * n;
+      const safeTurn = Math.max(0, overallTurnIdx);
+      const teamIdx = safeTurn % n;
+      const cycleIdx = Math.floor(safeTurn / n); // 0, 1, 2, 3
+      const clueSlot = cycleIdx % 2 === 0 ? "A" : "B";
+      const guessSlot = clueSlot === "A" ? "B" : "A";
+      const teamTurnNum = cycleIdx + 1; // 1..4 dla danej drużyny
+      return {
+        overallTurnIdx: safeTurn,
+        overallTurnNum: safeTurn + 1,
+        totalTurns,
+        teamIdx,
+        teamTurnNum,
+        clueSlot,
+        guessSlot,
+        isFinished: safeTurn >= totalTurns
+      };
+    }
+
     function buildInitialRoundData(gameId, roundIdx = 0, teamCount = 2) {
       const item = pickItemForRound(gameId, roundIdx);
+      const n = Math.max(2, teamCount);
+
+      if (gameId === "marilyn" || gameId === "gra_na_p") {
+        const info = getCycleTurnInfo(roundIdx, n);
+        return {
+          word: item.word,
+          forbidden: item.forbidden || [],
+          cardSeed: roundIdx,
+          overallTurnIdx: info.overallTurnIdx,
+          activeTeamIdx: info.teamIdx,
+          clueSlot: info.clueSlot,
+          guessSlot: info.guessSlot,
+          teamTurnNum: info.teamTurnNum,
+          totalTurns: info.totalTurns,
+          secondsLeft: 60,
+          phase: info.isFinished ? "finished" : "prep", // prep | running | voting | finished
+          proposedDelta: 0,
+          proposedLabel: "",
+          votes: {},
+          turnPoints: 0
+        };
+      }
+
       if (gameId === "spy") {
-        const spyCount = teamCount >= 4 ? 2 : 1;
-        const totalSlots = teamCount * 2;
-        const spySlots = [0];
-        if (spyCount === 2) spySlots.push(3);
+        const spyCount = n >= 4 ? 2 : 1;
+        const totalSlots = n * 2;
+        const allSlots = Array.from({ length: totalSlots }, (_, i) => i);
+        const spySlots = pickRandomDistinct(allSlots, spyCount);
         return {
           location: item.location,
-          question: item.question,
+          question: pickSpyQuestion(roundIdx),
+          questionSeed: roundIdx,
           spySlots,
           questionRound: 1,
           questionTurnIdx: 0,
-          accusedSlot: null,
-          guessPromptActive: false,
-          votes: {}
+          phase: "questions", // questions | buzzer | resolved
+          firstClicker: null,
+          resultSummary: ""
         };
       }
+
       if (gameId === "rewolwer") {
+        // Wszystkim drużynom przypisujemy to samo hasło.
+        // Zamiana A->B na B->A dopiero PO zgadnięciu hasła (solvedCount).
+        const solvedCount = 0;
+        const clueSlot = solvedCount % 2 === 0 ? "A" : "B";
         return {
           word: item.word,
-          activeTeamIdx: roundIdx % teamCount,
-          clueSlot: "A",
-          lap: 1
+          cardSeed: roundIdx,
+          solvedCount,
+          activeTeamIdx: 0,
+          clueSlot,
+          guessSlot: clueSlot === "A" ? "B" : "A",
+          lastWinnerIdx: null
         };
       }
+
       if (gameId === "9_5s") {
+        const info = getCycleTurnInfo(roundIdx, n);
         return {
           prompt: item.prompt,
-          cycle: 1,
-          speakerTeamIdx: 0,
-          speakerSlot: "A",
+          cardSeed: roundIdx,
+          overallTurnIdx: info.overallTurnIdx,
+          speakerTeamIdx: info.teamIdx,
+          speakerSlot: info.clueSlot,
+          listenerSlot: info.guessSlot,
+          teamTurnNum: info.teamTurnNum,
+          totalTurns: info.totalTurns,
           secondsLeft: 10,
-          running: false,
-          phase: "ready", // ready | running | counting | voting
+          phase: info.isFinished ? "finished" : "prep", // prep | running | voting | finished
           claimedCount: 0,
           votes: {}
         };
       }
+
       if (gameId === "ankietowani") {
+        // 4 tury przez wszystkie drużyny (4 * N kroków)
         return {
           question: item.question,
+          questionSeed: roundIdx,
           answers: item.answers.map((a, idx) => ({ ...a, id: idx, revealed: false, byTeam: null })),
-          buzzerTeamIdx: null,
-          activeTeamIdx: null,
+          stepIdx: 0, // 0 .. (4*N - 1)
+          totalSteps: 4 * n,
+          activeTeamIdx: 0,
           roundNum: 1,
+          phase: "playing", // playing | summary
           lastFeedback: ""
         };
       }
+
       return {
         word: item.word,
         forbidden: item.forbidden || [],
-        activeTeamIdx: roundIdx % teamCount,
+        activeTeamIdx: roundIdx % n,
         clueSlot: "A",
-        secondsLeft: 60,
-        running: false
+        secondsLeft: 60
       };
     }
 
@@ -1234,6 +1426,7 @@
       } else if (state.screen === "tv_show") {
         renderTvShow(root);
       }
+      bindPoolResetButtons();
     }
 
     function renderHome(root) {
@@ -1268,10 +1461,8 @@
                   </feMerge>
                 </filter>
               </defs>
-              <!-- Zewnętrzny czerwony łuk (lewa-góra-dół) -->
               <path d="M 162 18 A 108 108 0 1 0 198 205" fill="none" stroke="#e51c23" stroke-width="5.5" stroke-linecap="round" />
               <path d="M 184 34 A 108 108 0 0 1 226 112" fill="none" stroke="#e51c23" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
-              <!-- Wewnętrzny złoty łuk (prawa-góra-dół) -->
               <path d="M 76 42 A 94 94 0 1 1 54 198" fill="none" stroke="#ffb300" stroke-width="5.5" stroke-linecap="round" filter="url(#goldGlow)" />
               <path d="M 28 148 A 94 94 0 0 1 42 74" fill="none" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
             </svg>
@@ -1298,14 +1489,17 @@
           <div>
             <div class="tv-kicker">📺 TRYB PROGRAMU TV</div>
             <h2 class="tv-title">3 Losowe Gry + Finał: BOMBA 💣</h2>
-            <p class="tv-sub">Rozegraj 3 konkurencje dla 2–6 par z Jokerem ×2 i wybuchowym finałem Bomba!</p>
+            <p class="tv-sub">Rozegraj 3 konkurencje z ogólną tabelą punktów, a 2 najlepsze drużyny walczą w finale Bomba (2:30–3:50)!</p>
           </div>
           <div class="tv-orb">💣</div>
         </div>
 
         <div class="section-row">
           <span>WYBIERZ GRĘ INDYWIDUALNĄ (6)</span>
-          <span>2–6 PAR • 6/6 GOTOWYCH</span>
+          <span class="flex-row" style="gap:8px;">
+            <span>2–6 PAR • 6/6 GOTOWYCH</span>
+            <button class="btn-xs" data-reset-pool="ALL" type="button">↻ Resetuj wszystkie pule</button>
+          </span>
         </div>
 
         <div class="games-grid">${tilesHtml}</div>
@@ -1374,27 +1568,30 @@
 
           <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA PAR W ROZGRYWCE:</div>
           <div class="flex-row" style="justify-content:center;">${pairBtns}</div>
+          ${renderPoolBadgeHtml(game.id, false)}
         </div>
 
         <div class="mode-card featured" id="startLocalTeamCard">
           <div class="mode-card-header">
             <div>
               <h2 class="mode-title">🏆 Gra na 1 telefonie (Drużynowo)</h2>
-              <p class="mode-sub">${state.pairCount} pary na jednym urządzeniu • Wspólny ekran i punkty</p>
+              <p class="mode-sub">${state.pairCount} pary na jednym urządzeniu • Pełna kolejka tur i punktacja</p>
             </div>
             <div class="code-badge">1 TELEFON</div>
           </div>
         </div>
 
+        ${(game.id === "marilyn" || game.id === "gra_na_p") ? `
         <div class="mode-card" id="startLocalLooseCard">
           <div class="mode-card-header">
             <div>
               <h2 class="mode-title">🎉 Gra na 1 telefonie (Luźna bez presji)</h2>
-              <p class="mode-sub">Szybkie losowanie kart i hasła bez limitu czasu • ${state.pairCount} pary</p>
+              <p class="mode-sub">Tylko hasła z możliwością Zgadł / Nie zgadł bez zegara</p>
             </div>
             <div class="code-badge">LUŹNA</div>
           </div>
         </div>
+        ` : ""}
 
         <div class="mode-card featured">
           <div class="mode-card-header" id="createMpRoomHeader">
@@ -1435,12 +1632,15 @@
         render();
       });
 
-      document.getElementById("startLocalLooseCard").addEventListener("click", () => {
-        state.localMode = "loose";
-        initLocalGame(game.id, "loose", state.pairCount);
-        state.screen = "play_local";
-        render();
-      });
+      const looseEl = document.getElementById("startLocalLooseCard");
+      if (looseEl) {
+        looseEl.addEventListener("click", () => {
+          state.localMode = "loose";
+          initLocalGame(game.id, "loose", state.pairCount);
+          state.screen = "play_local";
+          render();
+        });
+      }
 
       document.getElementById("createRoomNowBtn").addEventListener("click", async () => {
         await startHostRoom(game.id, state.pairCount);
@@ -1524,79 +1724,15 @@
       }).length;
     }
 
-    function pickRandomDistinct(arr, count) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy.slice(0, Math.min(count, copy.length));
-    }
-
     function buildFreshGameStart(gameId, teamCount) {
       const clampedTeams = Math.max(2, Math.min(6, Number(teamCount) || 2));
-      const deckList = DECK[gameId] || DECK.marilyn;
-      const randomSeed = Math.floor(Math.random() * 10000);
-      const rd = buildInitialRoundData(gameId, randomSeed, clampedTeams);
-
-      if (gameId === "spy") {
-        const totalSlots = clampedTeams * 2;
-        const spyCount = clampedTeams >= 4 ? 2 : 1;
-        const allSlots = Array.from({ length: totalSlots }, (_, i) => i);
-        const spySlots = pickRandomDistinct(allSlots, spyCount);
-        const starterTeam = Math.floor(Math.random() * clampedTeams);
-        return {
-          ...rd,
-          spySlots,
-          questionRound: 1,
-          questionTurnIdx: starterTeam * 2,
-          accusedSlot: null,
-          guessPromptActive: false,
-          votes: {}
-        };
-      }
-
+      const rd = buildInitialRoundData(gameId, 0, clampedTeams);
       if (gameId === "marilyn" || gameId === "gra_na_p") {
-        return {
-          ...rd,
-          activeTeamIdx: Math.floor(Math.random() * clampedTeams),
-          clueSlot: Math.random() < 0.5 ? "A" : "B"
-        };
+        return { ...rd, phase: "running", secondsLeft: 60 };
       }
-
-      if (gameId === "rewolwer") {
-        return {
-          ...rd,
-          activeTeamIdx: Math.floor(Math.random() * clampedTeams),
-          clueSlot: Math.random() < 0.5 ? "A" : "B",
-          lap: 1
-        };
-      }
-
       if (gameId === "9_5s") {
-        return {
-          ...rd,
-          cycle: 1,
-          speakerTeamIdx: Math.floor(Math.random() * clampedTeams),
-          speakerSlot: Math.random() < 0.5 ? "A" : "B",
-          secondsLeft: 10,
-          running: false,
-          phase: "ready",
-          claimedCount: 0,
-          votes: {}
-        };
+        return { ...rd, phase: "running", secondsLeft: 10 };
       }
-
-      if (gameId === "ankietowani") {
-        return {
-          ...rd,
-          buzzerTeamIdx: null,
-          activeTeamIdx: null,
-          roundNum: 1,
-          lastFeedback: ""
-        };
-      }
-
       return rd;
     }
 
@@ -1634,11 +1770,64 @@
         render();
         return;
       }
-      const game = GAMES.find((g) => g.id === room.gameId) || GAMES[0];
       setTopbar("🏠 Wyjdź", `HOST • POKÓJ #${room.code}`, true);
-
       root.innerHTML = `<div id="mpHostDynamic"></div>`;
       renderMpHostBody();
+      startMpHostTimerLoop();
+    }
+
+    function startMpHostTimerLoop() {
+      clearTimer();
+      state.timerInterval = setInterval(async () => {
+        if (state.screen !== "mp_host" || !state.mpRoomData) return;
+        const room = state.mpRoomData;
+        if (room.phase !== "playing") return;
+        const rd = room.roundData || {};
+
+        if ((room.gameId === "marilyn" || room.gameId === "gra_na_p") && rd.phase === "running") {
+          const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
+          if (nextSec <= 5 && nextSec > 0) playTone(520, 0.06);
+          if (nextSec === 0) {
+            playTone(220, 0.25, "sawtooth");
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: 0, phase: "voting", votes: {} }
+            });
+          } else {
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: nextSec }
+            });
+          }
+        } else if (room.gameId === "9_5s" && rd.phase === "running") {
+          const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
+          if (nextSec <= 3 && nextSec > 0) playTone(600, 0.06);
+          if (nextSec === 0) {
+            playTone(220, 0.25, "sawtooth");
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: 0, phase: "voting", votes: {} }
+            });
+          } else {
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: nextSec }
+            });
+          }
+        } else if (room.gameId === "tv_bomb" && rd.phase === "running") {
+          const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
+          if (nextSec === 0) {
+            playTone(130, 0.45, "sawtooth");
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: 0, phase: "exploded" }
+            });
+          } else {
+            const ratio = nextSec / (rd.totalBombSeconds || 180);
+            if (ratio < 0.2) playTone(880, 0.05);
+            else if (ratio < 0.45 && nextSec % 2 === 0) playTone(720, 0.05);
+            else if (nextSec % 3 === 0) playTone(540, 0.05);
+            await patchRoomState(room.code, {
+              roundData: { ...rd, secondsLeft: nextSec }
+            });
+          }
+        }
+      }, 1000);
     }
 
     function getSpyPartnerInfo(room, spySlotKey) {
@@ -1667,8 +1856,9 @@
       const activePairs = countActivePairs(room.teams);
       const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
       const isLobby = (room.phase || "playing") === "lobby";
+      const rd = room.roundData || {};
 
-      const pairsHtml = room.teams.map((t) => {
+      const pairsHtml = room.teams.map((t, tIdx) => {
         const nameA = t.players && getPlayerName(t.players.A);
         const readyA = t.players && isPlayerReady(t.players.A);
         const nameB = t.players && getPlayerName(t.players.B);
@@ -1681,7 +1871,12 @@
           <div class="pair-card">
             <div class="pair-card-head">
               <span>${t.dot} ${t.name}</span>
-              <span class="score-pts">${t.score} pkt</span>
+              <span class="flex-row" style="gap:4px;">
+                <button class="btn-xs" data-host-pts-minus="${tIdx}" type="button">-1</button>
+                <span class="score-pts">${t.score} pkt</span>
+                <button class="btn-xs" data-host-pts-plus="${tIdx}" type="button">+1</button>
+                <button class="btn-xs" data-host-pts-plus2="${tIdx}" type="button">+2</button>
+              </span>
             </div>
             <div class="slot-pill ${nameA ? "connected" : ""}">
               <span>Osoba A</span>
@@ -1704,84 +1899,106 @@
             </div>
             <div class="secret-word" style="font-size:22px;">Role i hasła wylosują się dopiero po kliknięciu „Rozpocznij grę”</div>
             <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
-              Każdy telefon wybiera wolne miejsce (A/B) i klika <strong>Gotowy</strong>. Dopiero przy starcie gry losujemy szpiegów, hasła i kolejność tur.
+              Host ma pełny panel edycji punktów (+1 / +2 / -1) przy każdej drużynie w trakcie całej rozgrywki.
             </p>
           </div>
         `;
-      } else {
-      if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
-        const activeTeam = room.teams[room.roundData.activeTeamIdx % room.teams.length];
+      } else if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+        const activeTeam = room.teams[info.teamIdx];
+        const voteVals = Object.values(rd.votes || {});
+        const agreeCnt = voteVals.filter((v) => v === "yes").length;
+        const disagreeCnt = voteVals.filter((v) => v === "no").length;
+
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🔒 TAJNE HASŁO UKRYTE NA EKRANIE HOSTA
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${Math.min(info.overallTurnNum, info.totalTurns)} / ${info.totalTurns}</span>
+              <span class="timer-big ${(rd.secondsLeft || 0) <= 10 ? "timer-urgent" : ""}">${rd.secondsLeft ?? 60}s</span>
             </div>
-            <div class="secret-word">Aktywna para: ${activeTeam.dot} ${activeTeam.name} • Podpowiada: Osoba ${room.roundData.clueSlot}</div>
+            <div class="secret-word" style="margin-top:10px;">
+              ${activeTeam.dot} ${activeTeam.name}: Osoba ${info.clueSlot} podpowiada → Osoba ${info.guessSlot} zgaduje
+            </div>
             <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
-              Osoba podpowiadająca widzi hasło i zakazane słowa/zasadę P na swoim telefonie i klika Zgadł (+2) lub Skucha (-1).
+              Hasło i zakazane słowa widzi podpowiadający oraz obserwatorzy; osoba zgadująca (${activeTeam.name} Osoba ${info.guessSlot}) nie widzi hasła.
             </p>
+            ${rd.phase === "voting" ? `
+              <div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid var(--border);">
+                <strong>🗳️ Głosowanie po turze:</strong> Akceptuję: <strong>${agreeCnt}</strong> • Nie zgadzam się: <strong>${disagreeCnt}</strong>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Host może skorygować punkty przyciskami przy drużynie i przejść do kolejnej tury.</div>
+              </div>
+            ` : ""}
           </div>
         `;
       } else if (room.gameId === "spy") {
-        const spyCount = (room.roundData.spySlots || []).length;
+        const spyCount = (rd.spySlots || []).length;
         stageHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🕵️ GRA W SZPIEGA • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA PYTAŃ ${room.roundData.questionRound}/2
+              🕵️ GRA W SZPIEGA • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA PYTAŃ ${rd.questionRound || 1}/2
             </div>
-            <div style="font-size:19px;font-weight:800;margin:8px 0;">Pytanie: „${room.roundData.question}”</div>
+            <div style="font-size:19px;font-weight:800;margin:8px 0;">Pytanie: „${rd.question}”</div>
             <p style="margin:0;font-size:12.5px;color:var(--muted);">
-              Lokalizacja i role szpiegów są widoczne wyłącznie na telefonach graczy.
+              Gracze mają przycisk „Podejrzyj rolę (gdy nikt nie patrzy)” na swoim telefonie. Po 2 turach pytań ktoś musi kliknąć zgłoszenie jako pierwszy!
             </p>
+            ${rd.firstClicker ? `<div class="ok-msg">🚨 Pierwsze zgłoszenie kliknął(a): <strong>${rd.firstClicker}</strong>!</div>` : ""}
           </div>
         `;
       } else if (room.gameId === "rewolwer") {
-        const activeTeam = room.teams[room.roundData.activeTeamIdx % room.teams.length];
+        const activeTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         stageHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🔫 REWOLWER • KÓŁKO ${room.roundData.lap}/4 • HASŁO UKRYTE DLA WIDZÓW
+              🔫 REWOLWER • WSPÓLNE HASŁO • BEZ LIMITU CZASU (1 SŁOWO)
             </div>
-            <div class="secret-word">Podpowiada: ${activeTeam.dot} ${activeTeam.name} (1 słowo)</div>
+            <div class="secret-word">
+              Teraz podpowiada: ${activeTeam.dot} ${activeTeam.name} (Osoba ${rd.clueSlot} → Osoba ${rd.guessSlot})
+            </div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
+              Zamiana ról A↔B następuje dopiero po odgadnięciu hasła (+2 pkt dla trafiającej drużyny).
+            </p>
           </div>
         `;
       } else if (room.gameId === "9_5s") {
-        const speakerTeam = room.teams[room.roundData.speakerTeamIdx % room.teams.length];
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+        const speakerTeam = room.teams[info.teamIdx];
+        const voteVals = Object.values(rd.votes || {});
+        const yesCnt = voteVals.filter((v) => v === "yes").length;
+        const noCnt = voteVals.filter((v) => v === "no").length;
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              ⏱️ 9,5 SEKUNDY • CYKL ${room.roundData.cycle}/2 • FAZA: ${room.roundData.phase.toUpperCase()}
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${Math.min(info.overallTurnNum, info.totalTurns)} / ${info.totalTurns}</span>
+              <span class="timer-big ${(rd.secondsLeft || 0) <= 3 ? "timer-urgent" : ""}">${rd.secondsLeft ?? 10}s</span>
             </div>
-            <div style="font-size:19px;font-weight:800;margin:8px 0;">Kategoria: „${room.roundData.prompt}”</div>
-            <div class="flex-row" style="justify-content:space-between;">
-              <span>Odpowiada: <strong>${speakerTeam.dot} ${speakerTeam.name} (Osoba ${room.roundData.speakerSlot})</strong></span>
-              <span class="timer-big">${room.roundData.secondsLeft}s</span>
-            </div>
-            <div style="margin-top:8px;font-size:13px;">Zadeklarowane odpowiedzi: <strong>${room.roundData.claimedCount}</strong></div>
+            <div style="font-size:19px;font-weight:800;margin:8px 0;">Pytanie: „${rd.prompt}”</div>
+            <div>Odpowiada: <strong>${speakerTeam.dot} ${speakerTeam.name} (Osoba ${info.clueSlot})</strong> • Poprawne odpowiedzi: <strong>${rd.claimedCount || 0}</strong> (min. 2)</div>
+            ${rd.phase === "voting" ? `
+              <div style="margin-top:10px;font-size:12.5px;">
+                🗳️ Głosowanie: Akceptuję (<strong>${yesCnt}</strong>) vs Odrzucam (<strong>${noCnt}</strong>) • Host może ręcznie skorygować punkty.
+              </div>
+            ` : ""}
           </div>
         `;
       } else if (room.gameId === "ankietowani") {
-        const ansHtml = (room.roundData.answers || []).map((a) => `
+        const activeTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
+        const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / room.teams.length) + 1);
+        const ansHtml = (rd.answers || []).map((a) => `
           <div class="slot-pill ${a.revealed ? "connected" : ""}">
             <span>${a.revealed ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
-            <strong>${a.revealed ? `${a.pts} pkt` : `${a.pts} pkt`}</strong>
+            <strong>${a.pts} pkt</strong>
           </div>
         `).join("");
-        const buzzerLabel = room.roundData.buzzerTeamIdx !== null
-          ? `Zgłoszona drużyna: ${room.teams[room.roundData.buzzerTeamIdx].dot} ${room.teams[room.roundData.buzzerTeamIdx].name} (Runda ${room.roundData.roundNum}/2)`
-          : "Oczekiwanie na zgłoszenie drużyny na telefonie…";
         stageHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              📊 ANKIETOWANI • ${buzzerLabel}
+              📊 ANKIETOWANI • TURA ${currentRound} / 4 • AKTYWNA DRUŻYNA: ${activeTeam.dot} ${activeTeam.name}
             </div>
-            <div style="font-size:19px;font-weight:800;margin:8px 0;">${room.roundData.question}</div>
+            <div style="font-size:19px;font-weight:800;margin:8px 0;">${rd.question}</div>
             ${ansHtml}
-            ${room.roundData.lastFeedback ? `<div class="ok-msg">${room.roundData.lastFeedback}</div>` : ""}
+            ${rd.lastFeedback ? `<div class="ok-msg">${rd.lastFeedback}</div>` : ""}
           </div>
         `;
-      }
-
       }
 
       hostEl.innerHTML = `
@@ -1793,7 +2010,8 @@
             </div>
             <div style="text-align:right;">
               <div style="font-size:12px;font-weight:800;color:var(--accent-gold);">${game.icon} ${game.name}</div>
-              <div style="font-size:12px;color:var(--muted);">${room.pairCount} pary • Runda #${room.round + 1}</div>
+              <div style="font-size:12px;color:var(--muted);">${room.pairCount} pary • Host: pełna edycja punktów</div>
+              <div style="margin-top:6px;">${renderPoolBadgeHtml(room.gameId, true)}</div>
             </div>
           </div>
 
@@ -1810,7 +2028,7 @@
                 ⚡ Zacznij teraz (min. 2 graczy)
               </button>
             ` : `
-              <button class="btn-gold" id="hostNextRoundBtn" type="button">⏭ Następne hasło / runda</button>
+              <button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ Następna tura / runda →</button>
               <button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ Wróć do poczekalni</button>
             `}
             <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 Otwórz ekran dołączania</button>
@@ -1819,37 +2037,44 @@
         </div>
       `;
 
+      // Edycja punktów przez Hosta
+      document.querySelectorAll("[data-host-pts-minus]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-host-pts-minus"));
+          const teams = room.teams.map((t, i) => i === idx ? { ...t, score: (t.score || 0) - 1 } : t);
+          await patchRoomState(room.code, { teams });
+        });
+      });
+      document.querySelectorAll("[data-host-pts-plus]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-host-pts-plus"));
+          const teams = room.teams.map((t, i) => i === idx ? { ...t, score: (t.score || 0) + 1 } : t);
+          await patchRoomState(room.code, { teams });
+        });
+      });
+      document.querySelectorAll("[data-host-pts-plus2]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const idx = Number(btn.getAttribute("data-host-pts-plus2"));
+          const teams = room.teams.map((t, i) => i === idx ? { ...t, score: (t.score || 0) + 2 } : t);
+          await patchRoomState(room.code, { teams });
+        });
+      });
+
       const startGameBtn = document.getElementById("hostStartGameBtn");
       if (startGameBtn) {
         startGameBtn.addEventListener("click", async () => {
-          if (joinedCount < 2) {
-            state.testStatus = "Poczekaj aż dołączy co najmniej 2 graczy.";
-            renderMpHostBody();
-            return;
-          }
+          if (joinedCount < 2) return;
           const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
-          await patchRoomState(room.code, {
-            phase: "playing",
-            round: 1,
-            roundData: freshRound
-          });
+          await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
 
       const forceStartBtn = document.getElementById("hostForceStartBtn");
       if (forceStartBtn) {
         forceStartBtn.addEventListener("click", async () => {
-          if (joinedCount < 2) {
-            state.testStatus = "Potrzeba co najmniej 2 połączonych graczy, aby wystartować.";
-            renderMpHostBody();
-            return;
-          }
+          if (joinedCount < 2) return;
           const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
-          await patchRoomState(room.code, {
-            phase: "playing",
-            round: 1,
-            roundData: freshRound
-          });
+          await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
 
@@ -1860,14 +2085,90 @@
         });
       }
 
-      const nextRoundBtn = document.getElementById("hostNextRoundBtn");
-      if (nextRoundBtn) nextRoundBtn.addEventListener("click", async () => {
-        const nextRound = room.round + 1;
-        await patchRoomState(room.code, {
-          round: nextRound,
-          roundData: buildInitialRoundData(room.gameId, nextRound, room.pairCount)
+      const nextTurnBtn = document.getElementById("hostNextTurnBtn");
+      if (nextTurnBtn) {
+        nextTurnBtn.addEventListener("click", async () => {
+          if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+            const nextTurn = (rd.overallTurnIdx || 0) + 1;
+            const info = getCycleTurnInfo(nextTurn, room.teams.length);
+            const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+            await patchRoomState(room.code, {
+              round: nextTurn + 1,
+              roundData: {
+                ...rd,
+                word: nextItem.word,
+                forbidden: nextItem.forbidden || [],
+                cardSeed: (rd.cardSeed || 0) + 1,
+                overallTurnIdx: info.overallTurnIdx,
+                activeTeamIdx: info.teamIdx,
+                clueSlot: info.clueSlot,
+                guessSlot: info.guessSlot,
+                teamTurnNum: info.teamTurnNum,
+                totalTurns: info.totalTurns,
+                secondsLeft: 60,
+                phase: info.isFinished ? "finished" : "running",
+                votes: {}
+              }
+            });
+          } else if (room.gameId === "9_5s") {
+            const nextTurn = (rd.overallTurnIdx || 0) + 1;
+            const info = getCycleTurnInfo(nextTurn, room.teams.length);
+            const nextItem = pickItemForRound("9_5s", (rd.cardSeed || 0) + 1);
+            await patchRoomState(room.code, {
+              round: nextTurn + 1,
+              roundData: {
+                ...rd,
+                prompt: nextItem.prompt,
+                cardSeed: (rd.cardSeed || 0) + 1,
+                overallTurnIdx: info.overallTurnIdx,
+                speakerTeamIdx: info.teamIdx,
+                speakerSlot: info.clueSlot,
+                listenerSlot: info.guessSlot,
+                teamTurnNum: info.teamTurnNum,
+                totalTurns: info.totalTurns,
+                secondsLeft: 10,
+                phase: info.isFinished ? "finished" : "running",
+                claimedCount: 0,
+                votes: {}
+              }
+            });
+          } else if (room.gameId === "spy") {
+            const nextSeed = (rd.questionSeed || 0) + 1;
+            if ((rd.questionRound || 1) === 1) {
+              await patchRoomState(room.code, {
+                roundData: { ...rd, questionRound: 2, question: pickSpyQuestion(nextSeed), questionSeed: nextSeed }
+              });
+            } else {
+              await patchRoomState(room.code, {
+                round: room.round + 1,
+                roundData: buildInitialRoundData("spy", nextSeed, room.pairCount)
+              });
+            }
+          } else if (room.gameId === "rewolwer") {
+            const nextSeed = (rd.cardSeed || 0) + 1;
+            const nextItem = pickItemForRound("rewolwer", nextSeed);
+            const nextSolved = (rd.solvedCount || 0) + 1;
+            const clueSlot = nextSolved % 2 === 0 ? "A" : "B";
+            await patchRoomState(room.code, {
+              round: room.round + 1,
+              roundData: {
+                ...rd,
+                word: nextItem.word,
+                cardSeed: nextSeed,
+                solvedCount: nextSolved,
+                clueSlot,
+                guessSlot: clueSlot === "A" ? "B" : "A"
+              }
+            });
+          } else if (room.gameId === "ankietowani") {
+            const nextSeed = (rd.questionSeed || 0) + 1;
+            await patchRoomState(room.code, {
+              round: room.round + 1,
+              roundData: buildInitialRoundData("ankietowani", nextSeed, room.pairCount)
+            });
+          }
         });
-      });
+      }
 
       document.getElementById("hostOpenPhoneJoinBtn").addEventListener("click", () => {
         state.joinError = "";
@@ -1880,6 +2181,7 @@
         state.screen = "game_hub";
         render();
       });
+      bindPoolResetButtons(() => renderMpHostBody());
     }
 
     function renderMpJoin(root) {
@@ -2010,6 +2312,7 @@
           slot: selectedSlot
         };
         state.joinError = "";
+        state.spyPeekOpen = false;
         state.screen = "mp_controller";
         render();
         subscribeRoom(codeRaw, (latest) => {
@@ -2068,119 +2371,170 @@
             </button>
           </div>
         `;
-      } else {
+      } else if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+        const isMyTeam = info.teamIdx === sess.teamIdx;
+        const isClueGiver = isMyTeam && info.clueSlot === sess.slot;
+        const isGuesser = isMyTeam && info.guessSlot === sess.slot;
 
-      if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
-        const isClueTeam = (rd.activeTeamIdx % room.teams.length) === sess.teamIdx;
-        const isClueSlot = rd.clueSlot === sess.slot;
-        if (isClueTeam && isClueSlot) {
-          const forbiddenHtml = (rd.forbidden || []).length
-            ? `<div class="forbidden-list">${rd.forbidden.map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}</div>`
-            : `<div style="font-size:12px;color:var(--accent-gold);margin-top:8px;">Pamiętaj: podpowiadaj wyłącznie słowami na literę <strong>P</strong>!</div>`;
+        if (info.isFinished || rd.phase === "finished") {
           rolePanelHtml = `
             <div class="secret-box">
-              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">TWOJA TURA • PODPOWIADASZ</div>
-              <div class="secret-word">${rd.word}</div>
-              ${forbiddenHtml}
+              <div class="secret-word">🏁 Koniec wszystkich ${info.totalTurns} tur!</div>
+              <p style="font-size:13px;color:var(--muted);">Sprawdź końcową tabelę punktów na ekranie Hosta.</p>
             </div>
-            <div class="flex-row">
-              <button class="btn-gold" id="ctrlCorrectBtn" type="button">✓ Zgadł (+2 pkt)</button>
-              <button class="btn-ghost" id="ctrlFailBtn" type="button">✕ Skucha / Pas (-1 pkt)</button>
+          `;
+        } else if (isGuesser) {
+          // Jedyna osoba, która NIE widzi hasła
+          rolePanelHtml = `
+            <div class="secret-box">
+              <div style="font-size:11px;font-weight:800;color:#f87171;">🙈 ZGADUJESZ W TEJ TURZE (${rd.secondsLeft ?? 60}s)</div>
+              <div class="secret-word">HASŁO UKRYTE!</div>
+              <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0;">
+                Słuchaj podpowiedzi swojej pary (Osoba ${info.clueSlot}) i zgaduj na głos!
+              </p>
             </div>
           `;
         } else {
+          // Zarówno gracz podpowiadający, jak i reszta graczy widzą hasło i zakazane słowa
+          const forbiddenHtml = (rd.forbidden || []).length
+            ? `<div class="forbidden-list">${rd.forbidden.map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}</div>`
+            : `<div style="font-size:12px;color:var(--accent-gold);margin-top:8px;">Podpowiedzi wyłącznie na literę <strong>P</strong>!</div>`;
+
           rolePanelHtml = `
             <div class="secret-box">
-              <div style="font-size:11px;font-weight:800;color:var(--muted);">EKRAN CHRONIONY PRZED PODGLĄDEM</div>
-              <div style="font-size:17px;font-weight:800;margin-top:6px;">
-                ${isClueTeam ? "W tej turze zgadujesz na głos!" : "Obserwujesz turę innej pary"}
+              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">
+                ${isClueGiver ? `🎙️ PODPOWIADASZ (${rd.secondsLeft ?? 60}s)` : `👀 OBSERWUJESZ TURĘ (${rd.secondsLeft ?? 60}s)`}
               </div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0;">Hasło i zakazane słowa są widoczne tylko na telefonie osoby podpowiadającej.</p>
+              <div class="secret-word">${rd.word}</div>
+              ${forbiddenHtml}
             </div>
+            ${isClueGiver ? `
+              <div class="flex-row">
+                <button class="btn-gold" id="ctrlCorrectBtn" type="button">✓ Zgadł (+2 pkt)</button>
+                <button class="btn-ghost" id="ctrlFailBtn" type="button">✕ Błąd / Pas (-1 pkt)</button>
+              </div>
+            ` : `
+              <div style="margin-top:8px;">
+                <div style="font-size:12px;font-weight:800;margin-bottom:6px;">🗳️ Głosowanie po turze (czy zgadzasz się z wynikiem?):</div>
+                <div class="flex-row">
+                  <button class="btn-gold" id="ctrlVoteAgreeBtn" type="button">👍 Zgadzam się</button>
+                  <button class="btn-ghost" id="ctrlVoteDisagreeBtn" type="button">👎 Nie zgadzam się</button>
+                </div>
+              </div>
+            `}
           `;
         }
       } else if (room.gameId === "spy") {
         const mySlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
         const isSpy = (rd.spySlots || []).includes(mySlotIdx);
         const partner = isSpy ? getSpyPartnerInfo(room, mySlotIdx) : null;
+
         rolePanelHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:${isSpy ? "#f87171" : "#4ade80"};">
-              ${isSpy ? "🕵️ JESTEŚ SZPIEGIEM" : "📍 ZNASZ LOKALIZACJĘ"}
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
+              🕵️ GRA W SZPIEGA • RUNDA PYTAŃ ${rd.questionRound || 1}/2
             </div>
-            <div class="secret-word">${isSpy ? "NIE ZDRADŹ SIĘ!" : rd.location}</div>
-            ${isSpy && partner ? `<div style="font-size:12.5px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong> (${partner.teamName})</div>` : ""}
-            <p style="font-size:12px;color:var(--muted);margin:8px 0 0;">Aktualne pytanie: „${rd.question}”</p>
+            <div style="font-size:17px;font-weight:800;margin:8px 0;">Pytanie: „${rd.question}”</div>
+
+            <div style="margin:12px 0;">
+              <button class="btn-ghost" id="ctrlToggleSpyPeekBtn" type="button" style="width:100%;">
+                ${state.spyPeekOpen ? "🙈 Ukryj moją rolę / lokalizację" : "👁️ Podejrzyj tylko gdy nikt nie patrzy"}
+              </button>
+              ${state.spyPeekOpen ? `
+                <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid var(--border-strong);">
+                  <div style="font-size:11px;font-weight:800;color:${isSpy ? "#f87171" : "#4ade80"};">
+                    ${isSpy ? "🕵️ JESTEŚ SZPIEGIEM!" : "📍 TWOJA LOKALIZACJA:"}
+                  </div>
+                  <div class="secret-word" style="font-size:24px;">${isSpy ? "SZPIEG" : rd.location}</div>
+                  ${isSpy && partner ? `<div style="font-size:12px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong> (${partner.teamName})</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
           </div>
+
           <div class="flex-row">
-            ${isSpy ? `<button class="btn-gold" id="ctrlSpyGuessBtn" type="button">🎯 Zgaduję lokalizację</button>` : ""}
-            <button class="btn-ghost" id="ctrlAccuseSpyBtn" type="button">🚨 Wskaż szpiega (solo)</button>
+            <button class="btn-gold" id="ctrlSpyFirstClickBtn" type="button">🚨 Zgłaszam się pierwszy (wskaż szpiega / lokalizację)</button>
           </div>
-          ${rd.accusedSlot !== null ? `<div class="ok-msg">Zgłoszono wskazanie szpiega w rundzie!</div>` : ""}
+          ${rd.firstClicker ? `<div class="ok-msg">Pierwszy kliknął(a): <strong>${rd.firstClicker}</strong></div>` : ""}
         `;
       } else if (room.gameId === "rewolwer") {
-        const isClueTeam = (rd.activeTeamIdx % room.teams.length) === sess.teamIdx;
+        const isClueTeam = ((rd.activeTeamIdx || 0) % room.teams.length) === sess.teamIdx;
         const isClueSlot = rd.clueSlot === sess.slot;
         if (isClueTeam && isClueSlot) {
           rolePanelHtml = `
             <div class="secret-box">
-              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">PODAJESZ DOKŁADNIE 1 SŁOWO</div>
+              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">🔫 TWOJA TURA • PODAJ 1 SŁOWO</div>
               <div class="secret-word">${rd.word}</div>
+              <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">Brak limitu czasu, ale tylko 1 słowo podpowiedzi!</p>
             </div>
             <div class="flex-row">
-              <button class="btn-gold" id="ctrlRevHitBtn" type="button">✓ ZGADŁ! (+2 pkt)</button>
+              <button class="btn-gold" id="ctrlRevHitBtn" type="button">✓ ZGADŁ! (+2 pkt i zmiana A↔B)</button>
               <button class="btn-ghost" id="ctrlRevMissBtn" type="button">✕ Nie trafił → Kolejna drużyna</button>
             </div>
           `;
         } else {
           rolePanelHtml = `
-            <div class="secret-box">
-              <div style="font-size:11px;font-weight:800;color:var(--muted);">HASŁO UKRYTE</div>
-              <div style="font-size:16px;font-weight:800;margin-top:6px;">
-                ${isClueTeam ? "Słuchaj 1-słowowej podpowiedzi i zgaduj!" : "Czekasz na swoją kolej przejęcia hasła"}
-              </div>
+            <div class="secret-box" style="text-align:center;">
+              <div style="font-size:44px;margin:4px 0;">🤠🔫🌵</div>
+              <div class="secret-word" style="font-size:22px;">DZIKI ZACHÓD • HASŁO UKRYTE</div>
+              <p style="font-size:12px;color:var(--muted);margin:6px 0 0;">
+                ${isClueTeam ? "Słuchaj 1-słowowej podpowiedzi swojej pary i zgaduj!" : "Czekasz na swoją kolej w rewolwerze."}
+              </p>
             </div>
           `;
         }
       } else if (room.gameId === "9_5s") {
-        const isSpeaker = (rd.speakerTeamIdx % room.teams.length) === sess.teamIdx && rd.speakerSlot === sess.slot;
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+        const isSpeaker = info.teamIdx === sess.teamIdx && info.clueSlot === sess.slot;
         rolePanelHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">KATEGORIA • 10 SEKUND</div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">⏱️ 9,5 SEKUNDY (${rd.secondsLeft ?? 10}s)</div>
             <div style="font-size:18px;font-weight:800;margin:6px 0;">${rd.prompt}</div>
-            <div style="font-size:13px;">Odpowiedzi: <strong>${rd.claimedCount}</strong></div>
+            <div style="font-size:13px;">Poprawne odpowiedzi: <strong>${rd.claimedCount || 0}</strong> (min. 2 do punktów)</div>
           </div>
-          <div class="flex-row">
-            ${isSpeaker ? `
-              <button class="btn-gold" id="ctrlStart10sBtn" type="button">▶ Start 10s</button>
-              <button class="btn-ghost" id="ctrlMinusAnsBtn" type="button">-</button>
-              <button class="btn-ghost" id="ctrlPlusAnsBtn" type="button">+</button>
-            ` : `
-              <button class="btn-gold" id="ctrlVoteYesBtn" type="button">✓ Przyznaj punkty</button>
-              <button class="btn-ghost" id="ctrlVoteNoBtn" type="button">✕ 0 pkt</button>
-            `}
-          </div>
+          ${isSpeaker ? `
+            <div class="flex-row">
+              <button class="btn-ghost" id="ctrlMinusAnsBtn" type="button">➖ -1 odp.</button>
+              <button class="btn-gold" id="ctrlPlusAnsBtn" type="button">➕ +1 odp.</button>
+              <button class="btn-green" id="ctrlSubmit95Btn" type="button">✓ Wyślij do akceptacji</button>
+            </div>
+          ` : `
+            <div style="font-size:12px;font-weight:800;margin-bottom:6px;">🗳️ Głosowanie większości (akceptujesz liczbę odpowiedzi?):</div>
+            <div class="flex-row">
+              <button class="btn-gold" id="ctrlVoteYes95Btn" type="button">👍 Akceptuję</button>
+              <button class="btn-ghost" id="ctrlVoteNo95Btn" type="button">👎 Nie akceptuję</button>
+            </div>
+          `}
         `;
       } else if (room.gameId === "ankietowani") {
-        const canAnswer = rd.activeTeamIdx === sess.teamIdx;
-        rolePanelHtml = `
-          <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">ANKIETOWANI • RUNDA ${rd.roundNum}/2</div>
-            <div style="font-size:17px;font-weight:800;margin:6px 0;">${rd.question}</div>
-          </div>
-          <div class="flex-row" style="margin-bottom:10px;">
-            <button class="btn-gold" id="ctrlBuzzBtn" type="button">🔔 Zgłaszam się (pierwszy)</button>
-          </div>
-          ${canAnswer ? `
+        const activeTeamIdx = (rd.activeTeamIdx || 0) % room.teams.length;
+        const isMyTurn = activeTeamIdx === sess.teamIdx;
+        const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / room.teams.length) + 1);
+
+        if (!isMyTurn) {
+          rolePanelHtml = `
+            <div class="secret-box" style="text-align:center;">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);">📊 ANKIETOWANI • TURA ${currentRound}/4</div>
+              <div class="secret-word" style="font-size:22px;">⏳ Czekaj na swoją kolej</div>
+              <p style="font-size:12.5px;color:var(--muted);margin:6px 0 0;">
+                Teraz odpowiada: <strong>${room.teams[activeTeamIdx].dot} ${room.teams[activeTeamIdx].name}</strong>
+              </p>
+            </div>
+          `;
+        } else {
+          rolePanelHtml = `
+            <div class="secret-box">
+              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">📊 TWOJA KOLEJ • TURA ${currentRound}/4</div>
+              <div style="font-size:17px;font-weight:800;margin:6px 0;">${rd.question}</div>
+            </div>
             <div class="flex-row">
               <input id="ctrlSurveyInput" class="input-control" type="text" placeholder="Wpisz odpowiedź..." style="flex:1;" />
               <button class="btn-gold" id="ctrlSendSurveyBtn" type="button">Wyślij</button>
             </div>
-          ` : `<div style="font-size:12px;color:var(--muted);">Oczekujesz na swoją kolejkę w rundzie.</div>`}
-          ${rd.lastFeedback ? `<div class="ok-msg">${rd.lastFeedback}</div>` : ""}
-        `;
-      }
-
+            ${rd.lastFeedback ? `<div class="ok-msg">${rd.lastFeedback}</div>` : ""}
+          `;
+        }
       }
 
       el.innerHTML = `
@@ -2192,22 +2546,9 @@
             </div>
             <div class="score-pts">${myTeam.score} pkt</div>
           </div>
-
           ${rolePanelHtml}
         </div>
       `;
-
-      const updateTeamScore = async (delta) => {
-        const teams = [...room.teams];
-        const tIdx = rd.activeTeamIdx % teams.length;
-        teams[tIdx] = { ...teams[tIdx], score: (teams[tIdx].score || 0) + delta };
-        const nextRound = room.round + 1;
-        await patchRoomState(room.code, {
-          teams,
-          round: nextRound,
-          roundData: buildInitialRoundData(room.gameId, nextRound, room.pairCount)
-        });
-      };
 
       const readyBtn = document.getElementById("ctrlToggleReadyBtn");
       if (readyBtn) {
@@ -2216,110 +2557,211 @@
           const teams = room.teams.map((t) => ({ ...t, players: { ...(t.players || {}) } }));
           const tObj = teams[sess.teamIdx] || teams[0];
           const curSlot = tObj.players ? tObj.players[sess.slot] : null;
-          const nextReady = !isPlayerReady(curSlot);
-          tObj.players[sess.slot] = { name: sess.name, ready: nextReady };
+          tObj.players[sess.slot] = { name: sess.name, ready: !isPlayerReady(curSlot) };
           await patchRoomState(room.code, { teams });
         });
       }
 
       const cBtn = document.getElementById("ctrlCorrectBtn");
-      if (cBtn) cBtn.addEventListener("click", () => { playTone(740, 0.12); updateTeamScore(2); });
+      if (cBtn) {
+        cBtn.addEventListener("click", async () => {
+          playTone(740, 0.12);
+          const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+          const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) + 2 } : t);
+          const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+          await patchRoomState(room.code, {
+            teams,
+            roundData: {
+              ...rd,
+              word: nextItem.word,
+              forbidden: nextItem.forbidden || [],
+              cardSeed: (rd.cardSeed || 0) + 1,
+              proposedDelta: 2,
+              proposedLabel: "Zgadł (+2 pkt)"
+            }
+          });
+        });
+      }
 
       const fBtn = document.getElementById("ctrlFailBtn");
-      if (fBtn) fBtn.addEventListener("click", () => { playTone(260, 0.16, "sawtooth"); updateTeamScore(-1); });
+      if (fBtn) {
+        fBtn.addEventListener("click", async () => {
+          playTone(260, 0.16, "sawtooth");
+          const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+          const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) - 1 } : t);
+          const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+          await patchRoomState(room.code, {
+            teams,
+            roundData: {
+              ...rd,
+              word: nextItem.word,
+              forbidden: nextItem.forbidden || [],
+              cardSeed: (rd.cardSeed || 0) + 1,
+              proposedDelta: -1,
+              proposedLabel: "Błąd / Pas (-1 pkt)"
+            }
+          });
+        });
+      }
 
-      const sgBtn = document.getElementById("ctrlSpyGuessBtn");
-      if (sgBtn) sgBtn.addEventListener("click", async () => {
-        await patchRoomState(room.code, { roundData: { ...rd, guessPromptActive: true } });
-      });
+      const vAgree = document.getElementById("ctrlVoteAgreeBtn");
+      if (vAgree) {
+        vAgree.addEventListener("click", async () => {
+          const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "yes" };
+          await patchRoomState(room.code, { roundData: { ...rd, votes } });
+        });
+      }
 
-      const acBtn = document.getElementById("ctrlAccuseSpyBtn");
-      if (acBtn) acBtn.addEventListener("click", async () => {
-        const mySlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
-        await patchRoomState(room.code, { roundData: { ...rd, accusedSlot: mySlotIdx } });
-      });
+      const vDisagree = document.getElementById("ctrlVoteDisagreeBtn");
+      if (vDisagree) {
+        vDisagree.addEventListener("click", async () => {
+          const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "no" };
+          await patchRoomState(room.code, { roundData: { ...rd, votes } });
+        });
+      }
+
+      const peekBtn = document.getElementById("ctrlToggleSpyPeekBtn");
+      if (peekBtn) {
+        peekBtn.addEventListener("click", () => {
+          state.spyPeekOpen = !state.spyPeekOpen;
+          renderMpControllerBody();
+        });
+      }
+
+      const spyFirstBtn = document.getElementById("ctrlSpyFirstClickBtn");
+      if (spyFirstBtn) {
+        spyFirstBtn.addEventListener("click", async () => {
+          playTone(880, 0.14);
+          if (!rd.firstClicker) {
+            await patchRoomState(room.code, {
+              roundData: { ...rd, firstClicker: `${sess.name} (${myTeam.name})`, phase: "buzzer" }
+            });
+          }
+        });
+      }
 
       const rhBtn = document.getElementById("ctrlRevHitBtn");
-      if (rhBtn) rhBtn.addEventListener("click", () => updateTeamScore(2));
+      if (rhBtn) {
+        rhBtn.addEventListener("click", async () => {
+          playTone(760, 0.12);
+          const winIdx = (rd.activeTeamIdx || 0) % room.teams.length;
+          const teams = room.teams.map((t, i) => i === winIdx ? { ...t, score: (t.score || 0) + 2 } : t);
+          const nextSolved = (rd.solvedCount || 0) + 1;
+          const clueSlot = nextSolved % 2 === 0 ? "A" : "B";
+          const nextSeed = (rd.cardSeed || 0) + 1;
+          const nextItem = pickItemForRound("rewolwer", nextSeed);
+          await patchRoomState(room.code, {
+            teams,
+            roundData: {
+              ...rd,
+              word: nextItem.word,
+              cardSeed: nextSeed,
+              solvedCount: nextSolved,
+              clueSlot,
+              guessSlot: clueSlot === "A" ? "B" : "A",
+              lastWinnerIdx: winIdx
+            }
+          });
+        });
+      }
 
       const rmBtn = document.getElementById("ctrlRevMissBtn");
-      if (rmBtn) rmBtn.addEventListener("click", async () => {
-        const nextTeam = (rd.activeTeamIdx + 1) % room.teams.length;
-        const nextLap = nextTeam === 0 ? rd.lap + 1 : rd.lap;
-        await patchRoomState(room.code, {
-          roundData: { ...rd, activeTeamIdx: nextTeam, lap: nextLap }
+      if (rmBtn) {
+        rmBtn.addEventListener("click", async () => {
+          const nextTeam = ((rd.activeTeamIdx || 0) + 1) % room.teams.length;
+          await patchRoomState(room.code, {
+            roundData: { ...rd, activeTeamIdx: nextTeam }
+          });
         });
-      });
-
-      const s10Btn = document.getElementById("ctrlStart10sBtn");
-      if (s10Btn) s10Btn.addEventListener("click", async () => {
-        await patchRoomState(room.code, { roundData: { ...rd, running: true, phase: "running", secondsLeft: 10 } });
-      });
+      }
 
       const pBtn = document.getElementById("ctrlPlusAnsBtn");
-      if (pBtn) pBtn.addEventListener("click", async () => {
-        await patchRoomState(room.code, { roundData: { ...rd, claimedCount: (rd.claimedCount || 0) + 1 } });
-      });
+      if (pBtn) {
+        pBtn.addEventListener("click", async () => {
+          await patchRoomState(room.code, { roundData: { ...rd, claimedCount: (rd.claimedCount || 0) + 1 } });
+        });
+      }
 
       const mBtn = document.getElementById("ctrlMinusAnsBtn");
-      if (mBtn) mBtn.addEventListener("click", async () => {
-        await patchRoomState(room.code, { roundData: { ...rd, claimedCount: Math.max(0, (rd.claimedCount || 0) - 1) } });
-      });
-
-      const vyBtn = document.getElementById("ctrlVoteYesBtn");
-      if (vyBtn) vyBtn.addEventListener("click", async () => {
-        const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "yes" };
-        const teams = [...room.teams];
-        const sIdx = rd.speakerTeamIdx % teams.length;
-        if ((rd.claimedCount || 0) >= 3) {
-          teams[sIdx] = { ...teams[sIdx], score: (teams[sIdx].score || 0) + (rd.claimedCount || 0) };
-        }
-        await patchRoomState(room.code, { teams, roundData: { ...rd, votes } });
-      });
-
-      const vnBtn = document.getElementById("ctrlVoteNoBtn");
-      if (vnBtn) vnBtn.addEventListener("click", async () => {
-        const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "no" };
-        await patchRoomState(room.code, { roundData: { ...rd, votes } });
-      });
-
-      const buzzBtn = document.getElementById("ctrlBuzzBtn");
-      if (buzzBtn) buzzBtn.addEventListener("click", async () => {
-        playTone(880, 0.14);
-        const currentBuzzer = rd.buzzerTeamIdx !== null ? rd.buzzerTeamIdx : sess.teamIdx;
-        await patchRoomState(room.code, {
-          roundData: { ...rd, buzzerTeamIdx: currentBuzzer, activeTeamIdx: currentBuzzer }
+      if (mBtn) {
+        mBtn.addEventListener("click", async () => {
+          await patchRoomState(room.code, { roundData: { ...rd, claimedCount: Math.max(0, (rd.claimedCount || 0) - 1) } });
         });
-      });
+      }
+
+      const sub95Btn = document.getElementById("ctrlSubmit95Btn");
+      if (sub95Btn) {
+        sub95Btn.addEventListener("click", async () => {
+          const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+          const cnt = rd.claimedCount || 0;
+          const earned = cnt >= 2 ? cnt : 0;
+          const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) + earned } : t);
+          await patchRoomState(room.code, {
+            teams,
+            roundData: { ...rd, phase: "voting", votes: {} }
+          });
+        });
+      }
+
+      const vy95 = document.getElementById("ctrlVoteYes95Btn");
+      if (vy95) {
+        vy95.addEventListener("click", async () => {
+          const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "yes" };
+          await patchRoomState(room.code, { roundData: { ...rd, votes } });
+        });
+      }
+
+      const vn95 = document.getElementById("ctrlVoteNo95Btn");
+      if (vn95) {
+        vn95.addEventListener("click", async () => {
+          const votes = { ...(rd.votes || {}), [`${sess.teamIdx}_${sess.slot}`]: "no" };
+          await patchRoomState(room.code, { roundData: { ...rd, votes } });
+        });
+      }
 
       const sendSurBtn = document.getElementById("ctrlSendSurveyBtn");
-      if (sendSurBtn) sendSurBtn.addEventListener("click", async () => {
-        const inp = document.getElementById("ctrlSurveyInput");
-        const qText = (inp ? inp.value : "").trim().toLowerCase();
-        if (!qText) return;
-        const answers = [...(rd.answers || [])];
-        const hit = answers.find((a) => !a.revealed && (
-          a.label.toLowerCase().includes(qText) ||
-          (a.aliases || []).some((al) => qText.includes(al.toLowerCase()) || al.toLowerCase().includes(qText))
-        ));
-        const teams = [...room.teams];
-        let feedback = `Brak dopasowania dla „${qText}”.`;
-        if (hit) {
-          hit.revealed = true;
-          hit.byTeam = sess.teamIdx;
-          teams[sess.teamIdx] = { ...teams[sess.teamIdx], score: (teams[sess.teamIdx].score || 0) + hit.pts };
-          feedback = `Trafiono: ${hit.label} (+${hit.pts} pkt dla ${teams[sess.teamIdx].name})!`;
-        }
-        const nextTeam = (sess.teamIdx + 1) % teams.length;
-        const nextRoundNum = nextTeam === rd.buzzerTeamIdx ? rd.roundNum + 1 : rd.roundNum;
-        await patchRoomState(room.code, {
-          teams,
-          roundData: { ...rd, answers, activeTeamIdx: nextTeam, roundNum: nextRoundNum, lastFeedback: feedback }
+      if (sendSurBtn) {
+        sendSurBtn.addEventListener("click", async () => {
+          const inp = document.getElementById("ctrlSurveyInput");
+          const qText = (inp ? inp.value : "").trim().toLowerCase();
+          if (!qText) return;
+          const answers = [...(rd.answers || [])];
+          const hit = answers.find((a) => !a.revealed && (
+            a.label.toLowerCase().includes(qText) ||
+            (a.aliases || []).some((al) => qText.includes(al.toLowerCase()) || al.toLowerCase().includes(qText))
+          ));
+          const teams = [...room.teams];
+          let feedback = `Brak dopasowania dla „${qText}”.`;
+          if (hit) {
+            hit.revealed = true;
+            hit.byTeam = sess.teamIdx;
+            teams[sess.teamIdx] = { ...teams[sess.teamIdx], score: (teams[sess.teamIdx].score || 0) + hit.pts };
+            feedback = `Trafiono: ${hit.label} (+${hit.pts} pkt dla ${teams[sess.teamIdx].name})!`;
+          }
+          const nextStep = (rd.stepIdx || 0) + 1;
+          const totalSteps = 4 * teams.length;
+          const nextTeam = nextStep % teams.length;
+          const allRevealed = answers.every((a) => a.revealed);
+          const isOver = nextStep >= totalSteps || allRevealed;
+
+          await patchRoomState(room.code, {
+            teams,
+            roundData: {
+              ...rd,
+              answers,
+              stepIdx: nextStep,
+              activeTeamIdx: nextTeam,
+              phase: isOver ? "summary" : "playing",
+              lastFeedback: isOver ? `${feedback} Koniec pytania — niewypełnione odpowiedzi przepadają.` : feedback
+            }
+          });
         });
-      });
+      }
     }
 
+    // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
     function initLocalGame(gameId, mode, pairCount) {
+      state.spyPeekOpen = false;
       state.localGame = {
         gameId,
         mode,
@@ -2330,6 +2772,34 @@
       };
     }
 
+    function startLocalTimerIfRunning() {
+      clearTimer();
+      const lg = state.localGame;
+      if (!lg || lg.mode === "loose") return;
+      const rd = lg.roundData;
+      if ((lg.gameId === "marilyn" || lg.gameId === "gra_na_p" || lg.gameId === "9_5s") && rd.phase === "running") {
+        state.timerInterval = setInterval(() => {
+          if (state.screen !== "play_local" || !state.localGame) return;
+          const curRd = state.localGame.roundData;
+          if (curRd.phase !== "running") return;
+          if (curRd.secondsLeft > 1) {
+            curRd.secondsLeft -= 1;
+            if (curRd.secondsLeft <= 5) playTone(540, 0.06);
+            const timerEl = document.getElementById("localTimerValue");
+            if (timerEl) {
+              timerEl.textContent = `${curRd.secondsLeft}s`;
+              if (curRd.secondsLeft <= 5) timerEl.classList.add("timer-urgent");
+            }
+          } else {
+            curRd.secondsLeft = 0;
+            curRd.phase = "timeup";
+            playTone(210, 0.3, "sawtooth");
+            render();
+          }
+        }, 1000);
+      }
+    }
+
     function renderPlayLocal(root) {
       const lg = state.localGame;
       if (!lg) {
@@ -2338,171 +2808,621 @@
         return;
       }
       const game = GAMES.find((g) => g.id === lg.gameId) || GAMES[0];
-      setTopbar("🏠 Gry", `${game.name.toUpperCase()} • LOKALNIE`, false);
-
-      const scoreHtml = lg.teams.map((t, idx) => `
-        <div class="score-item ${idx === (lg.roundData.activeTeamIdx || 0) % lg.teams.length ? "active-team" : ""}">
-          <span>${t.dot} ${t.name}</span>
-          <span class="score-pts">${t.score}</span>
-        </div>
-      `).join("");
+      setTopbar("🏠 Gry", `${game.name.toUpperCase()} • 1 TELEFON`, false);
 
       const rd = lg.roundData;
-      let detailHtml = "";
-      if (lg.gameId === "marilyn") {
-        detailHtml = `
-          <div class="secret-word">${rd.word}</div>
-          <div class="forbidden-list">${(rd.forbidden || []).map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}</div>
-        `;
-      } else if (lg.gameId === "spy") {
-        detailHtml = `
-          <div class="secret-word">Lokalizacja: ${rd.location}</div>
-          <div style="font-size:14px;font-weight:700;margin-top:6px;">Pytanie: „${rd.question}”</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">Liczba szpiegów w tej rozgrywce: ${(rd.spySlots || []).length}</div>
-        `;
-      } else if (lg.gameId === "rewolwer") {
-        detailHtml = `
-          <div class="secret-word">${rd.word}</div>
-          <div style="font-size:12.5px;color:var(--muted);">Kółko ${rd.lap}/4 • Podpowiedź: dokładnie 1 słowo</div>
-        `;
-      } else if (lg.gameId === "9_5s") {
-        detailHtml = `
-          <div class="secret-word">${rd.prompt}</div>
-          <div style="font-size:13px;color:var(--muted);">Odpowiedzi: <strong>${rd.claimedCount}</strong> (min. 3 do głosowania)</div>
-        `;
-      } else if (lg.gameId === "ankietowani") {
-        detailHtml = `
-          <div style="font-size:18px;font-weight:800;margin-bottom:8px;">${rd.question}</div>
-          ${(rd.answers || []).map((a) => `
-            <div class="slot-pill ${a.revealed ? "connected" : ""}">
-              <span>${a.revealed ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
-              <strong>${a.pts} pkt</strong>
+
+      // Tryb luźny (Marilyn Monroe / Gra na P): tylko hasła + Zgadł / Nie zgadł
+      if (lg.mode === "loose" && (lg.gameId === "marilyn" || lg.gameId === "gra_na_p")) {
+        const forbiddenHtml = (rd.forbidden || []).length
+          ? `<div class="forbidden-list" style="justify-content:center;">${rd.forbidden.map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}</div>`
+          : `<div style="font-size:12.5px;color:var(--accent-gold);margin-top:6px;">Podpowiadaj wyłącznie na literę <strong>P</strong></div>`;
+
+        root.innerHTML = `
+          <div class="card-panel" style="text-align:center;">
+            <div class="flex-row" style="justify-content:center;gap:8px;">
+              <span class="turn-pill">🎉 TRYB LUŹNY BEZ PRESJI • KARTA #${lg.round + 1}</span>
+              ${renderPoolBadgeHtml(lg.gameId, true)}
             </div>
-          `).join("")}
+            <div class="secret-box" style="margin:18px 0;">
+              <div class="secret-word" style="font-size:32px;">${rd.word}</div>
+              ${forbiddenHtml}
+            </div>
+            <div class="flex-row" style="justify-content:center;">
+              <button class="btn-green" id="looseHitBtn" type="button">✓ Zgadł</button>
+              <button class="btn-ghost" id="looseMissBtn" type="button">✕ Nie zgadł</button>
+            </div>
+          </div>
         `;
-      } else {
-        detailHtml = `<div class="secret-word">${rd.word}</div><div style="font-size:12px;color:var(--accent-gold);">Tylko słowa na literę P!</div>`;
+
+        const nextLoose = () => {
+          lg.round += 1;
+          const nextItem = pickItemForRound(lg.gameId, lg.round);
+          lg.roundData = { ...rd, word: nextItem.word, forbidden: nextItem.forbidden || [] };
+          render();
+        };
+        document.getElementById("looseHitBtn").addEventListener("click", () => { playTone(740, 0.1); nextLoose(); });
+        document.getElementById("looseMissBtn").addEventListener("click", () => { playTone(320, 0.12); nextLoose(); });
+        return;
       }
 
-      root.innerHTML = `
-        <div class="card-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <span style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              ${game.icon} ${game.name} • ${lg.mode === "team" ? "TRYB DRUŻYNOWY" : "TRYB LUŹNY"}
-            </span>
-            <span style="font-size:12px;color:var(--muted);">${lg.pairCount} pary • Runda #${lg.round + 1}</span>
+      const poolBarHtml = `<div style="margin:6px 0 10px;">${renderPoolBadgeHtml(lg.gameId, true)}</div>`;
+      const scoreHtml = lg.teams.map((t, idx) => {
+        const activeIdx = lg.gameId === "9_5s" ? (rd.speakerTeamIdx || 0) : (rd.activeTeamIdx || 0);
+        return `
+          <div class="score-item ${idx === activeIdx % lg.teams.length ? "active-team" : ""}">
+            <span>${t.dot} ${t.name}</span>
+            <span class="score-pts">${t.score}</span>
           </div>
+        `;
+      }).join("");
 
-          <div class="scoreboard">${scoreHtml}</div>
+      // GRY 1 I 3: MARILYN MONROE / GRA NA P (4*N tur po 60s)
+      if (lg.gameId === "marilyn" || lg.gameId === "gra_na_p") {
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, lg.teams.length);
+        const curTeam = lg.teams[info.teamIdx];
 
-          <div class="secret-box">${detailHtml}</div>
-
-          <div class="flex-row">
-            <button class="btn-gold" id="localPlusBtn" type="button">✓ Punkt (+2 pkt)</button>
-            <button class="btn-ghost" id="localMinusBtn" type="button">✕ Minus (-1 pkt)</button>
-            <button class="btn-ghost" id="localNextBtn" type="button">⏭ Następne →</button>
-          </div>
-        </div>
-      `;
-
-      const advanceLocal = (deltaPts) => {
-        const teams = [...lg.teams];
-        const tIdx = (rd.activeTeamIdx || 0) % teams.length;
-        if (deltaPts !== 0) {
-          teams[tIdx] = { ...teams[tIdx], score: (teams[tIdx].score || 0) + deltaPts };
+        if (info.isFinished || rd.phase === "finished") {
+          const sorted = [...lg.teams].sort((a, b) => b.score - a.score);
+          root.innerHTML = `
+            <div class="card-panel" style="text-align:center;">
+              <span class="turn-pill">🏁 KONIEC GRY (${info.totalTurns} TUR)</span>
+              <h1 style="margin:12px 0;">Zwycięzca: ${sorted[0].dot} ${sorted[0].name} (${sorted[0].score} pkt)</h1>
+              <div class="scoreboard">${scoreHtml}</div>
+              <button class="btn-gold" id="localRestartBtn" type="button">🔄 Zagraj ponownie</button>
+            </div>
+          `;
+          document.getElementById("localRestartBtn").addEventListener("click", () => {
+            initLocalGame(lg.gameId, lg.mode, lg.pairCount);
+            render();
+          });
+          return;
         }
-        const nextRound = lg.round + 1;
-        state.localGame = {
-          ...lg,
-          teams,
-          round: nextRound,
-          roundData: buildInitialRoundData(lg.gameId, nextRound, lg.pairCount)
-        };
-        render();
-      };
 
-      document.getElementById("localPlusBtn").addEventListener("click", () => { playTone(720, 0.1); advanceLocal(2); });
-      document.getElementById("localMinusBtn").addEventListener("click", () => { playTone(280, 0.14, "sawtooth"); advanceLocal(-1); });
-      document.getElementById("localNextBtn").addEventListener("click", () => advanceLocal(0));
+        if (rd.phase === "prep") {
+          root.innerHTML = `
+            <div class="card-panel" style="text-align:center;">
+              <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${info.overallTurnNum} / ${info.totalTurns}</span>
+              <div style="font-size:11px;font-weight:800;color:var(--muted);margin-top:14px;">TERAZ GRA</div>
+              <h1 style="margin:4px 0 12px;font-size:32px;font-weight:900;">${curTeam.dot} ${curTeam.name}</h1>
+
+              <div class="prep-box">
+                <div style="font-size:18px;font-weight:900;color:var(--accent-gold);">
+                  Osoba ${info.clueSlot} podpowiada → Osoba ${info.guessSlot} zgaduje
+                </div>
+                <p style="margin:6px 0 0;font-size:12px;color:var(--muted);">
+                  Przekaż telefon osobie opisującej (Osoba ${info.clueSlot} z ${curTeam.name}). Hasło pojawi się dopiero po starcie!
+                </p>
+              </div>
+
+              <div class="scoreboard">${scoreHtml}</div>
+              ${poolBarHtml}
+
+              <button class="btn-green" id="localStartTurnBtn" type="button" style="width:100%;margin-top:8px;">
+                START RUNDY (60s)
+              </button>
+            </div>
+          `;
+          document.getElementById("localStartTurnBtn").addEventListener("click", () => {
+            playTone(680, 0.12);
+            rd.phase = "running";
+            rd.secondsLeft = 60;
+            render();
+          });
+          return;
+        }
+
+        const forbiddenHtml = (rd.forbidden || []).length
+          ? `<div class="forbidden-list" style="justify-content:center;">${rd.forbidden.map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}</div>`
+          : `<div style="font-size:12.5px;color:var(--accent-gold);margin-top:6px;">Podpowiadaj wyłącznie słowami na literę <strong>P</strong>!</div>`;
+
+        root.innerHTML = `
+          <div class="card-panel" style="text-align:center;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="turn-pill">${curTeam.dot} ${curTeam.name}: ${info.clueSlot} → ${info.guessSlot}</span>
+              <span id="localTimerValue" class="timer-big ${rd.secondsLeft <= 10 ? "timer-urgent" : ""}">${rd.secondsLeft}s</span>
+            </div>
+
+            <div class="secret-box">
+              <div style="font-size:11px;font-weight:800;color:var(--muted);">HASŁO DLA OSOBY ${info.clueSlot}</div>
+              <div class="secret-word" style="font-size:30px;">${rd.word}</div>
+              ${forbiddenHtml}
+            </div>
+
+            ${rd.phase === "running" ? `
+              <div class="flex-row" style="justify-content:center;">
+                <button class="btn-green" id="localHitWordBtn" type="button">✓ Zgadł (+2 pkt)</button>
+                <button class="btn-red" id="localMissWordBtn" type="button">✕ Błąd / Pas (-1 pkt)</button>
+              </div>
+            ` : `
+              <div style="margin:10px 0;font-weight:800;color:#f87171;">⏰ Koniec 60 sekund!</div>
+            `}
+
+            <div style="margin-top:14px;">
+              <button class="btn-ghost" id="localEndTurnBtn" type="button">⏭ Następna tura →</button>
+            </div>
+          </div>
+        `;
+
+        const nextCard = (delta) => {
+          lg.teams[info.teamIdx].score += delta;
+          rd.cardSeed = (rd.cardSeed || 0) + 1;
+          const item = pickItemForRound(lg.gameId, rd.cardSeed);
+          rd.word = item.word;
+          rd.forbidden = item.forbidden || [];
+          render();
+        };
+
+        const hitBtn = document.getElementById("localHitWordBtn");
+        if (hitBtn) hitBtn.addEventListener("click", () => { playTone(740, 0.1); nextCard(2); });
+
+        const missBtn = document.getElementById("localMissWordBtn");
+        if (missBtn) missBtn.addEventListener("click", () => { playTone(260, 0.14, "sawtooth"); nextCard(-1); });
+
+        document.getElementById("localEndTurnBtn").addEventListener("click", () => {
+          const nextTurn = (rd.overallTurnIdx || 0) + 1;
+          const nextInfo = getCycleTurnInfo(nextTurn, lg.teams.length);
+          rd.cardSeed = (rd.cardSeed || 0) + 1;
+          const item = pickItemForRound(lg.gameId, rd.cardSeed);
+          lg.round = nextTurn;
+          lg.roundData = {
+            ...rd,
+            word: item.word,
+            forbidden: item.forbidden || [],
+            overallTurnIdx: nextInfo.overallTurnIdx,
+            activeTeamIdx: nextInfo.teamIdx,
+            clueSlot: nextInfo.clueSlot,
+            guessSlot: nextInfo.guessSlot,
+            teamTurnNum: nextInfo.teamTurnNum,
+            secondsLeft: 60,
+            phase: nextInfo.isFinished ? "finished" : "prep"
+          };
+          render();
+        });
+
+        startLocalTimerIfRunning();
+        return;
+      }
+
+      // GRA 2: GRA W SZPIEGA (1 telefon)
+      if (lg.gameId === "spy") {
+        root.innerHTML = `
+          <div class="card-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+              <span class="turn-pill">🕵️ GRA W SZPIEGA • ${rd.spySlots.length === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"}</span>
+              <span style="font-size:12px;color:var(--muted);">Runda pytań ${rd.questionRound}/2</span>
+            </div>
+
+            <div class="scoreboard">${scoreHtml}</div>
+            ${poolBarHtml}
+
+            <div class="secret-box">
+              <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Pytanie: „${rd.question}”</div>
+              <button class="btn-ghost" id="localSpyPeekBtn" type="button" style="width:100%;">
+                ${state.spyPeekOpen ? "🙈 Ukryj lokalizację" : "👁️ Podejrzyj lokalizację tylko gdy nikt nie patrzy"}
+              </button>
+              ${state.spyPeekOpen ? `
+                <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,0.35);">
+                  <div class="secret-word" style="font-size:24px;">📍 ${rd.location}</div>
+                </div>
+              ` : ""}
+            </div>
+
+            <div class="flex-row">
+              <button class="btn-gold" id="localSpyHitBtn" type="button">🎯 Trafiony Szpieg (+${rd.spySlots.length === 2 ? 4 : 2} pkt)</button>
+              <button class="btn-red" id="localSpyWinBtn" type="button">🕵️ Błędne wskazanie — Szpieg wygrywa (+2 pkt)</button>
+              <button class="btn-ghost" id="localSpyNextQBtn" type="button">⏭ Następne pytanie / runda</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("localSpyPeekBtn").addEventListener("click", () => {
+          state.spyPeekOpen = !state.spyPeekOpen;
+          render();
+        });
+        document.getElementById("localSpyHitBtn").addEventListener("click", () => {
+          lg.teams[0].score += rd.spySlots.length === 2 ? 4 : 2;
+          state.spyPeekOpen = false;
+          lg.round += 1;
+          lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
+          render();
+        });
+        document.getElementById("localSpyWinBtn").addEventListener("click", () => {
+          lg.teams[lg.teams.length - 1].score += 2;
+          state.spyPeekOpen = false;
+          lg.round += 1;
+          lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
+          render();
+        });
+        document.getElementById("localSpyNextQBtn").addEventListener("click", () => {
+          state.spyPeekOpen = false;
+          if ((rd.questionRound || 1) === 1) {
+            const nextSeed = (rd.questionSeed || 0) + 1;
+            lg.roundData = {
+              ...rd,
+              questionRound: 2,
+              question: pickSpyQuestion(nextSeed),
+              questionSeed: nextSeed
+            };
+          } else {
+            lg.round += 1;
+            lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
+          }
+          render();
+        });
+        return;
+      }
+
+      // GRA 4: REWOLWER (1 telefon)
+      if (lg.gameId === "rewolwer") {
+        const curTeam = lg.teams[(rd.activeTeamIdx || 0) % lg.teams.length];
+        root.innerHTML = `
+          <div class="card-panel" style="text-align:center;">
+            <span class="turn-pill">🔫 REWOLWER • WSPÓLNE HASŁO • 1 SŁOWO PODPOWIEDZI</span>
+            <div class="scoreboard">${scoreHtml}</div>
+            ${poolBarHtml}
+
+            <div class="secret-box">
+              <div style="font-size:13px;font-weight:800;color:var(--accent-gold);">
+                Teraz podpowiada: ${curTeam.dot} ${curTeam.name} — Osoba ${rd.clueSlot} → Osoba ${rd.guessSlot}
+              </div>
+              <div class="secret-word" style="font-size:30px;">${rd.word}</div>
+              <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">
+                Bez limitu czasu. Zamiana ról A↔B następuje dopiero po odgadnięciu hasła!
+              </p>
+            </div>
+
+            <div class="flex-row" style="justify-content:center;">
+              <button class="btn-green" id="localRevHitBtn" type="button">✓ ZGADŁ! (+2 pkt dla ${curTeam.name} i zmiana A↔B)</button>
+              <button class="btn-ghost" id="localRevPassBtn" type="button">✕ Nie trafił → Przekaż telefon kolejnej drużynie</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("localRevHitBtn").addEventListener("click", () => {
+          playTone(760, 0.12);
+          curTeam.score += 2;
+          const nextSolved = (rd.solvedCount || 0) + 1;
+          const clueSlot = nextSolved % 2 === 0 ? "A" : "B";
+          rd.cardSeed = (rd.cardSeed || 0) + 1;
+          const nextItem = pickItemForRound("rewolwer", rd.cardSeed);
+          lg.roundData = {
+            ...rd,
+            word: nextItem.word,
+            solvedCount: nextSolved,
+            clueSlot,
+            guessSlot: clueSlot === "A" ? "B" : "A"
+          };
+          render();
+        });
+
+        document.getElementById("localRevPassBtn").addEventListener("click", () => {
+          rd.activeTeamIdx = ((rd.activeTeamIdx || 0) + 1) % lg.teams.length;
+          render();
+        });
+        return;
+      }
+
+      // GRA 5: 9,5 SEKUNDY (4*N tur po 10s)
+      if (lg.gameId === "9_5s") {
+        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, lg.teams.length);
+        const speakerTeam = lg.teams[info.teamIdx];
+
+        if (info.isFinished || rd.phase === "finished") {
+          const sorted = [...lg.teams].sort((a, b) => b.score - a.score);
+          root.innerHTML = `
+            <div class="card-panel" style="text-align:center;">
+              <span class="turn-pill">🏁 KONIEC 9,5 SEKUNDY</span>
+              <h1 style="margin:12px 0;">Zwycięzca: ${sorted[0].dot} ${sorted[0].name} (${sorted[0].score} pkt)</h1>
+              <div class="scoreboard">${scoreHtml}</div>
+              <button class="btn-gold" id="localRestart95Btn" type="button">🔄 Zagraj ponownie</button>
+            </div>
+          `;
+          document.getElementById("localRestart95Btn").addEventListener("click", () => {
+            initLocalGame("9_5s", lg.mode, lg.pairCount);
+            render();
+          });
+          return;
+        }
+
+        if (rd.phase === "prep") {
+          root.innerHTML = `
+            <div class="card-panel" style="text-align:center;">
+              <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${info.overallTurnNum} / ${info.totalTurns}</span>
+              <h1 style="margin:12px 0 6px;font-size:28px;">${speakerTeam.dot} ${speakerTeam.name} • Osoba ${info.clueSlot}</h1>
+              <p style="font-size:13px;color:var(--muted);">Przekaż telefon osobie odpowiadającej. Masz 10 sekund na min. 2 poprawne odpowiedzi (1 pkt za każdą).</p>
+              <div class="scoreboard">${scoreHtml}</div>
+              ${poolBarHtml}
+              <button class="btn-green" id="localStart95Btn" type="button" style="width:100%;">START 10 SEKUND</button>
+            </div>
+          `;
+          document.getElementById("localStart95Btn").addEventListener("click", () => {
+            playTone(680, 0.12);
+            rd.phase = "running";
+            rd.secondsLeft = 10;
+            render();
+          });
+          return;
+        }
+
+        root.innerHTML = `
+          <div class="card-panel" style="text-align:center;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="turn-pill">${speakerTeam.dot} ${speakerTeam.name} • Osoba ${info.clueSlot}</span>
+              <span id="localTimerValue" class="timer-big ${rd.secondsLeft <= 3 ? "timer-urgent" : ""}">${rd.secondsLeft}s</span>
+            </div>
+            <div class="secret-box">
+              <div style="font-size:18px;font-weight:800;">${rd.prompt}</div>
+              <div class="secret-word" style="font-size:32px;">Poprawne odpowiedzi: ${rd.claimedCount}</div>
+              <div style="font-size:12px;color:var(--muted);">Minimum 2 poprawne odpowiedzi = ${rd.claimedCount >= 2 ? `${rd.claimedCount} pkt` : "0 pkt"}</div>
+            </div>
+            <div class="flex-row" style="justify-content:center;margin-bottom:12px;">
+              <button class="btn-ghost" id="local95MinusBtn" type="button">➖ -1</button>
+              <button class="btn-gold" id="local95PlusBtn" type="button">➕ +1 poprawna odpowiedź</button>
+            </div>
+            <button class="btn-green" id="local95ConfirmBtn" type="button">✓ Zatwierdź (${rd.claimedCount >= 2 ? `+${rd.claimedCount} pkt` : "0 pkt"}) i następna tura →</button>
+          </div>
+        `;
+
+        document.getElementById("local95MinusBtn").addEventListener("click", () => {
+          rd.claimedCount = Math.max(0, (rd.claimedCount || 0) - 1);
+          render();
+        });
+        document.getElementById("local95PlusBtn").addEventListener("click", () => {
+          rd.claimedCount = (rd.claimedCount || 0) + 1;
+          render();
+        });
+        document.getElementById("local95ConfirmBtn").addEventListener("click", () => {
+          const pts = (rd.claimedCount || 0) >= 2 ? rd.claimedCount : 0;
+          speakerTeam.score += pts;
+          const nextTurn = (rd.overallTurnIdx || 0) + 1;
+          const nextInfo = getCycleTurnInfo(nextTurn, lg.teams.length);
+          rd.cardSeed = (rd.cardSeed || 0) + 1;
+          const nextItem = pickItemForRound("9_5s", rd.cardSeed);
+          lg.roundData = {
+            ...rd,
+            prompt: nextItem.prompt,
+            overallTurnIdx: nextInfo.overallTurnIdx,
+            speakerTeamIdx: nextInfo.teamIdx,
+            speakerSlot: nextInfo.clueSlot,
+            teamTurnNum: nextInfo.teamTurnNum,
+            secondsLeft: 10,
+            claimedCount: 0,
+            phase: nextInfo.isFinished ? "finished" : "prep"
+          };
+          render();
+        });
+        startLocalTimerIfRunning();
+        return;
+      }
+
+      // GRA 6: ANKIETOWANI (4 tury przez wszystkie drużyny, punkty 6-4-2-1)
+      if (lg.gameId === "ankietowani") {
+        const curTeam = lg.teams[(rd.activeTeamIdx || 0) % lg.teams.length];
+        const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / lg.teams.length) + 1);
+        const ansHtml = (rd.answers || []).map((a) => `
+          <div class="slot-pill ${a.revealed ? "connected" : ""}">
+            <span>${a.revealed ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
+            <strong>${a.pts} pkt</strong>
+          </div>
+        `).join("");
+
+        root.innerHTML = `
+          <div class="card-panel">
+            <span class="turn-pill">📊 ANKIETOWANI • TURA ${currentRound} / 4 • ${curTeam.dot} ${curTeam.name}</span>
+            <div class="scoreboard">${scoreHtml}</div>
+            ${poolBarHtml}
+
+            <div class="secret-box">
+              <div style="font-size:18px;font-weight:800;margin-bottom:10px;">${rd.question}</div>
+              ${ansHtml}
+              ${rd.lastFeedback ? `<div class="ok-msg">${rd.lastFeedback}</div>` : ""}
+            </div>
+
+            ${rd.phase === "playing" ? `
+              <div class="flex-row">
+                <input id="localSurveyInput" class="input-control" type="text" placeholder="Wpisz odpowiedź drużyny ${curTeam.name}..." style="flex:1;" />
+                <button class="btn-gold" id="localSurveySendBtn" type="button">Sprawdź</button>
+              </div>
+            ` : `
+              <button class="btn-gold" id="localNextSurveyQBtn" type="button">⏭ Następne pytanie z ankiety →</button>
+            `}
+          </div>
+        `;
+
+        const sendBtn = document.getElementById("localSurveySendBtn");
+        if (sendBtn) {
+          sendBtn.addEventListener("click", () => {
+            const val = (document.getElementById("localSurveyInput").value || "").trim().toLowerCase();
+            if (!val) return;
+            const hit = (rd.answers || []).find((a) => !a.revealed && (
+              a.label.toLowerCase().includes(val) ||
+              (a.aliases || []).some((al) => val.includes(al.toLowerCase()) || al.toLowerCase().includes(val))
+            ));
+            if (hit) {
+              hit.revealed = true;
+              curTeam.score += hit.pts;
+              rd.lastFeedback = `✅ ${curTeam.name} trafia: ${hit.label} (+${hit.pts} pkt)!`;
+              playTone(760, 0.12);
+            } else {
+              rd.lastFeedback = `✕ Pudło (${curTeam.name})!`;
+              playTone(280, 0.14, "sawtooth");
+            }
+            rd.stepIdx = (rd.stepIdx || 0) + 1;
+            rd.activeTeamIdx = rd.stepIdx % lg.teams.length;
+            if (rd.stepIdx >= 4 * lg.teams.length || rd.answers.every((a) => a.revealed)) {
+              rd.phase = "summary";
+              rd.lastFeedback += " Koniec 4 tur — niewypełnione odpowiedzi przepadają.";
+            }
+            render();
+          });
+        }
+
+        const nextQBtn = document.getElementById("localNextSurveyQBtn");
+        if (nextQBtn) {
+          nextQBtn.addEventListener("click", () => {
+            const nextSeed = (rd.questionSeed || 0) + 1;
+            lg.roundData = buildInitialRoundData("ankietowani", nextSeed, lg.pairCount);
+            render();
+          });
+        }
+      }
     }
 
+    // --- PROGRAM TV + FINAŁ BOMBA (2:30 - 3:50 losowo, przyspieszający zegar, wybór przy remisie) ---
     function initTvShow() {
       const shuffled = [...GAMES].sort(() => Math.random() - 0.5).slice(0, 3);
       state.tvState = {
         pairCount: state.pairCount,
         teams: createInitialTeams(state.pairCount),
         lineup: shuffled,
-        stage: "game", // game | final_bomb | finished
+        stage: "game", // game | tiebreaker | final_bomb | finished
         gameIndex: 0,
-        jokerUsedByTeam: {},
-        bombHolderTeamIdx: 0,
+        finalistIndices: [0, 1],
+        bombHolderPos: 0, // 0 lub 1 w finalistIndices
         bombPhraseIdx: 0,
-        bombExploded: false
+        totalBombSeconds: 180,
+        bombSecondsLeft: 180,
+        bombRunning: false,
+        winnerTeamIdx: null,
+        loserTeamIdx: null
       };
     }
 
+    function startTvBombTimer() {
+      clearTimer();
+      const s = state.tvState;
+      if (!s || s.stage !== "final_bomb" || !s.bombRunning) return;
+      state.timerInterval = setInterval(() => {
+        if (state.screen !== "tv_show" || !state.tvState || !state.tvState.bombRunning) return;
+        const cur = state.tvState;
+        if (cur.bombSecondsLeft > 1) {
+          cur.bombSecondsLeft -= 1;
+          const ratio = cur.bombSecondsLeft / cur.totalBombSeconds;
+          // Pikający dźwięk przyspieszający wraz z upływającym czasem
+          if (ratio < 0.2) playTone(920, 0.06);
+          else if (ratio < 0.45 && cur.bombSecondsLeft % 2 === 0) playTone(740, 0.06);
+          else if (cur.bombSecondsLeft % 3 === 0) playTone(560, 0.06);
+
+          const statusEl = document.getElementById("tvBombPulseLabel");
+          if (statusEl) {
+            if (ratio < 0.2) statusEl.textContent = "🚨 BARDZO SZYBKIE PIKANIE! ZARAZ WYBUCHNIE!";
+            else if (ratio < 0.5) statusEl.textContent = "⚡ Pikanie przyspiesza!";
+            else statusEl.textContent = "💣 Bomba tyka (czas ukryty między 2:30 a 3:50)…";
+          }
+        } else {
+          cur.bombSecondsLeft = 0;
+          cur.bombRunning = false;
+          cur.stage = "finished";
+          cur.loserTeamIdx = cur.finalistIndices[cur.bombHolderPos];
+          cur.winnerTeamIdx = cur.finalistIndices[cur.bombHolderPos === 0 ? 1 : 0];
+          playTone(120, 0.5, "sawtooth");
+          render();
+        }
+      }, 1000);
+    }
+
     function renderTvShow(root) {
-      const tv = state.tvState;
-      if (!tv) {
-        initTvShow();
-      }
+      if (!state.tvState) initTvShow();
       const s = state.tvState;
       setTopbar("🏠 Start", "PROGRAM TV • 3 GRY + BOMBA", false);
 
-      const scoresHtml = s.teams.map((t, idx) => `
-        <div class="score-item ${idx === s.bombHolderTeamIdx && s.stage === "final_bomb" ? "active-team" : ""}">
-          <span>${t.dot} ${t.name}</span>
-          <span class="score-pts">${t.score} pkt</span>
-        </div>
-      `).join("");
+      const scoresHtml = s.teams.map((t, idx) => {
+        const isFinalist = s.stage === "final_bomb" && s.finalistIndices.includes(idx);
+        const isHolder = s.stage === "final_bomb" && s.finalistIndices[s.bombHolderPos] === idx;
+        return `
+          <div class="score-item ${isHolder ? "active-team" : ""}">
+            <span>${t.dot} ${t.name} ${isFinalist ? "★" : ""}</span>
+            <span class="flex-row" style="gap:4px;">
+              <button class="btn-xs" data-tv-minus="${idx}" type="button">-1</button>
+              <span class="score-pts">${t.score}</span>
+              <button class="btn-xs" data-tv-plus2="${idx}" type="button">+2</button>
+            </span>
+          </div>
+        `;
+      }).join("");
 
       let contentHtml = "";
       if (s.stage === "game") {
         const curGame = s.lineup[s.gameIndex];
-        const canJoker = (s.gameIndex === 1 || s.gameIndex === 2);
-        const lastTeam = [...s.teams].sort((a, b) => a.score - b.score)[0];
         contentHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
               KONKURENCJA ${s.gameIndex + 1} Z 3 • ${s.lineup.map((g) => g.name).join(" → ")}
             </div>
+            <div style="margin:6px 0;">${renderPoolBadgeHtml(curGame.id, true)}</div>
             <div class="secret-word">${curGame.icon} ${curGame.name}</div>
             <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${curGame.rules}</p>
-            ${canJoker ? `<div style="margin-top:8px;font-size:12px;color:var(--accent-gold-bright);">🃏 Joker ×2 dostępny dla ostatniej drużyny (${lastTeam.name}) w 2. i 3. grze!</div>` : ""}
+            <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">
+              Ogólna tabela punktów decyduje, które 2 drużyny awansują do wielkiego finału BOMBA.
+            </p>
           </div>
           <div class="flex-row">
-            <button class="btn-gold" id="tvAdd2Btn" type="button">+2 pkt (lider / tura)</button>
-            ${canJoker ? `<button class="btn-ghost" id="tvJokerBtn" type="button">🃏 Użyj Joker ×2 (+4 pkt dla ${lastTeam.name})</button>` : ""}
             <button class="btn-red" id="tvNextStageBtn" type="button">
-              ${s.gameIndex < 2 ? "Następna gra →" : "Przejdź do finału: BOMBA 💣"}
+              ${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}
             </button>
+          </div>
+        `;
+      } else if (s.stage === "tiebreaker") {
+        const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
+        const firstIdx = ranked[0].idx;
+        const secondScore = ranked[1].t.score;
+        const tiedCandidates = ranked.filter((item, pos) => pos >= 1 && item.t.score === secondScore);
+
+        contentHtml = `
+          <div class="secret-box">
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
+              ⚖️ REMIS NA 2. MIEJSCU • DECYZJA PROWADZĄCEGO
+            </div>
+            <div class="secret-word" style="font-size:22px;">1. finalista: ${ranked[0].t.dot} ${ranked[0].t.name} (${ranked[0].t.score} pkt)</div>
+            <p style="margin:6px 0 12px;font-size:13px;color:var(--muted);">
+              Wybierz drugą drużynę, która wchodzi do finału Bomba:
+            </p>
+            <div class="flex-row">
+              ${tiedCandidates.map((c) => `
+                <button class="btn-gold" data-pick-second-finalist="${c.idx}" type="button">
+                  ★ Wybierz: ${c.t.dot} ${c.t.name} (${c.t.score} pkt)
+                </button>
+              `).join("")}
+            </div>
           </div>
         `;
       } else if (s.stage === "final_bomb") {
         const phraseObj = DECK.bomb[s.bombPhraseIdx % DECK.bomb.length];
-        const holder = s.teams[s.bombHolderTeamIdx];
+        const holderIdx = s.finalistIndices[s.bombHolderPos];
+        const holder = s.teams[holderIdx];
+        const f1 = s.teams[s.finalistIndices[0]];
+        const f2 = s.teams[s.finalistIndices[1]];
+
         contentHtml = `
-          <div class="secret-box">
+          <div class="secret-box" style="text-align:center;">
             <div style="font-size:11px;font-weight:800;color:#f87171;text-transform:uppercase;">
-              💣 FINAŁ: BOMBA • ZEGAR UKRYTY • TRZYMA: ${holder.dot} ${holder.name}
+              💣 FINAŁ: BOMBA (${f1.name} vs ${f2.name}) • HASŁA DWUSŁOWNE
             </div>
-            <div class="secret-word">${phraseObj.phrase}</div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
-              Po odgadnięciu przekaż bombę rywalom. Gdy wybuchnie — trzymająca drużyna przegrywa finał!
-            </p>
+            <div style="margin-top:6px;">${renderPoolBadgeHtml("bomb", true)}</div>
+            <div id="tvBombPulseLabel" style="font-size:13px;font-weight:800;color:var(--accent-gold);margin-top:6px;">
+              💣 Bomba tyka (losowy czas między 2:30 a 3:50)…
+            </div>
+            <div style="font-size:15px;font-weight:900;margin-top:8px;">
+              Trzyma bombę: <span style="color:#f87171;">${holder.dot} ${holder.name}</span>
+            </div>
+            <div class="secret-word" style="font-size:32px;margin:10px 0;">${phraseObj.phrase}</div>
+            <div class="forbidden-list" style="justify-content:center;">
+              ${(phraseObj.forbidden || []).map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}
+            </div>
           </div>
-          <div class="flex-row">
-            <button class="btn-gold" id="tvPassBombBtn" type="button">✓ ZGADŁ! PRZEKAŻ BOMBĘ →</button>
-            <button class="btn-red" id="tvDetonateBtn" type="button">💥 Wybuch bomby (Koniec finału)</button>
+          <div class="flex-row" style="justify-content:center;">
+            <button class="btn-green" id="tvPassBombBtn" type="button">✓ ZGADŁ! PRZEKAŻ BOMBĘ RYWALOM →</button>
+            <button class="btn-ghost" id="tvSkipBombWordBtn" type="button">↻ Nowe hasło (ta sama drużyna)</button>
           </div>
         `;
       } else {
-        const loser = s.teams[s.bombHolderTeamIdx];
-        const winner = [...s.teams].filter((_, i) => i !== s.bombHolderTeamIdx).sort((a, b) => b.score - a.score)[0] || s.teams[0];
+        const winner = s.teams[s.winnerTeamIdx ?? 0];
+        const loser = s.teams[s.loserTeamIdx ?? 1];
         contentHtml = `
-          <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🏆 FINAŁ ZAKOŃCZONY</div>
-            <div class="secret-word">Mistrz Programu TV: ${winner.dot} ${winner.name}</div>
+          <div class="secret-box" style="text-align:center;">
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">💥 BOOOM! FINAŁ ZAKOŃCZONY</div>
+            <div class="secret-word">🏆 Wygrywa: ${winner.dot} ${winner.name}</div>
             <p style="margin:6px 0 0;font-size:13px;color:#f87171;">Bomba wybuchła u drużyny: ${loser.dot} ${loser.name}.</p>
           </div>
           <button class="btn-gold" id="tvRestartBtn" type="button">🔄 Nowy Program TV</button>
@@ -2511,57 +3431,95 @@
 
       root.innerHTML = `
         <div class="card-panel">
-          <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • ${s.pairCount} PARY</div>
+          <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • OGÓLNA TABELA PUNKTÓW</div>
           <div class="scoreboard">${scoresHtml}</div>
           ${contentHtml}
         </div>
       `;
 
-      const a2 = document.getElementById("tvAdd2Btn");
-      if (a2) a2.addEventListener("click", () => {
-        s.teams[0].score += 2;
-        playTone(700, 0.1);
-        render();
+      document.querySelectorAll("[data-tv-minus]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-tv-minus"));
+          s.teams[idx].score -= 1;
+          render();
+        });
       });
 
-      const jk = document.getElementById("tvJokerBtn");
-      if (jk) jk.addEventListener("click", () => {
-        const sortedIdx = s.teams.map((t, i) => ({ t, i })).sort((a, b) => a.t.score - b.t.score)[0].i;
-        s.teams[sortedIdx].score += 4;
-        playTone(860, 0.14);
-        render();
+      document.querySelectorAll("[data-tv-plus2]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-tv-plus2"));
+          s.teams[idx].score += 2;
+          playTone(700, 0.08);
+          render();
+        });
       });
+
+      const launchFinalBomb = (f1Idx, f2Idx) => {
+        s.finalistIndices = [f1Idx, f2Idx];
+        s.bombHolderPos = 0;
+        s.bombPhraseIdx = 0;
+        // Losowy czas między 2:30 (150s) a 3:50 (230s)
+        const randomSec = Math.floor(150 + Math.random() * (230 - 150 + 1));
+        s.totalBombSeconds = randomSec;
+        s.bombSecondsLeft = randomSec;
+        s.bombRunning = true;
+        s.stage = "final_bomb";
+        render();
+      };
 
       const ns = document.getElementById("tvNextStageBtn");
-      if (ns) ns.addEventListener("click", () => {
-        if (s.gameIndex < 2) {
-          s.gameIndex += 1;
-        } else {
-          s.stage = "final_bomb";
-        }
-        render();
+      if (ns) {
+        ns.addEventListener("click", () => {
+          if (s.gameIndex < 2) {
+            s.gameIndex += 1;
+            render();
+          } else {
+            const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
+            if (ranked.length > 2 && ranked[1].t.score === ranked[2].t.score) {
+              s.stage = "tiebreaker";
+              render();
+            } else {
+              launchFinalBomb(ranked[0].idx, ranked[1].idx);
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll("[data-pick-second-finalist]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
+          const secondIdx = Number(btn.getAttribute("data-pick-second-finalist"));
+          launchFinalBomb(ranked[0].idx, secondIdx);
+        });
       });
 
       const pb = document.getElementById("tvPassBombBtn");
-      if (pb) pb.addEventListener("click", () => {
-        s.bombHolderTeamIdx = (s.bombHolderTeamIdx + 1) % s.teams.length;
-        s.bombPhraseIdx += 1;
-        playTone(620, 0.1);
-        render();
-      });
+      if (pb) {
+        pb.addEventListener("click", () => {
+          s.bombHolderPos = s.bombHolderPos === 0 ? 1 : 0;
+          s.bombPhraseIdx += 1;
+          playTone(620, 0.1);
+          render();
+        });
+      }
 
-      const det = document.getElementById("tvDetonateBtn");
-      if (det) det.addEventListener("click", () => {
-        s.stage = "finished";
-        playTone(150, 0.35, "sawtooth");
-        render();
-      });
+      const sb = document.getElementById("tvSkipBombWordBtn");
+      if (sb) {
+        sb.addEventListener("click", () => {
+          s.bombPhraseIdx += 1;
+          render();
+        });
+      }
 
       const rst = document.getElementById("tvRestartBtn");
-      if (rst) rst.addEventListener("click", () => {
-        initTvShow();
-        render();
-      });
+      if (rst) {
+        rst.addEventListener("click", () => {
+          initTvShow();
+          render();
+        });
+      }
+
+      startTvBombTimer();
     }
 
     document.getElementById("navLeftBtn").addEventListener("click", () => {

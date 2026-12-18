@@ -960,7 +960,7 @@
   <script type="module">
     import { DECK } from "./database.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue, update } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, update, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCmdlt-z4yNRPzY0RH2fYSM0mqOXnyVopY",
@@ -1021,6 +1021,8 @@
       testStatus: "",
       localGame: null,
       tvState: null,
+      tvRoomRole: "local", // local | host | participant
+      tvParticipants: [],
       timerInterval: null,
       spyPeekOpen: false
     };
@@ -1145,6 +1147,7 @@
           <span class="flex-row" style="gap:6px;">
             <span class="turn-pill" style="font-size:10px;padding:4px 10px;">📚 Pula: ${stats.remaining}/${stats.total}</span>
             <button class="btn-xs" data-reset-pool="${gameId}" type="button" title="Resetuj pulę">↻ Reset</button>
+            ${GAMES.some((g) => g.id === gameId) ? `<button class="btn-xs" data-show-rules="${gameId}" type="button">📜 Zasady</button>` : ""}
           </span>
         `;
       }
@@ -1152,11 +1155,19 @@
         <div class="flex-row" style="justify-content:center;gap:8px;margin-top:8px;">
           <span class="turn-pill">📚 Dostępne w puli: <strong>${stats.remaining}</strong> / ${stats.total} (zużyto: ${stats.usedCount})</span>
           <button class="btn-ghost" data-reset-pool="${gameId}" type="button" style="padding:6px 12px;font-size:11.5px;">↻ Resetuj pulę</button>
+          ${GAMES.some((g) => g.id === gameId) ? `<button class="btn-ghost" data-show-rules="${gameId}" type="button" style="padding:6px 12px;font-size:11.5px;">📜 Pokaż zasady</button>` : ""}
         </div>
       `;
     }
 
     function bindPoolResetButtons(afterResetCallback) {
+      document.querySelectorAll("[data-show-rules]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const game = GAMES.find((g) => g.id === btn.getAttribute("data-show-rules"));
+          if (game) alert(`${game.icon} ${game.name}\n\nZASADY GRY\n${game.rules}`);
+        });
+      });
       document.querySelectorAll("[data-reset-pool]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1456,6 +1467,34 @@
       };
     }
 
+    // Sprzątanie starych pokoi: Spark, bez Cloud Functions i bez zmian Rules.
+    // Usuwamy wyłącznie rekordy z prawidłowym znacznikiem updatedAt starszym niż 7 dni.
+    async function cleanupInactiveRooms() {
+      const markerKey = "zps_room_cleanup_last_run";
+      const now = Date.now();
+      let lastRun = 0;
+      try { lastRun = Number(localStorage.getItem(markerKey) || 0); } catch (_) { return; }
+      if (!cloudAvailable || !rtdb || (Number.isFinite(lastRun) && now - lastRun < 24 * 60 * 60 * 1000)) return;
+      try {
+        const snap = await get(ref(rtdb, "rooms"));
+        if (snap.exists()) {
+          const rooms = snap.val() || {};
+          const cutoff = now - 7 * 24 * 60 * 60 * 1000;
+          const removals = [];
+          for (const [code, room] of Object.entries(rooms)) {
+            const activity = room && room.updatedAt;
+            if (typeof activity !== "number" || !Number.isFinite(activity) || activity <= 0) continue;
+            if (activity < cutoff) removals.push(remove(ref(rtdb, `rooms/${code}`)));
+          }
+          if (removals.length) await Promise.all(removals);
+        }
+        localStorage.setItem(markerKey, String(now));
+      } catch (err) {
+        // Nie ponawiaj przy każdym renderze/odświeżeniu; kolejna próba po 24 h.
+        try { localStorage.setItem(markerKey, String(now)); } catch (_) {}
+      }
+    }
+
     function clearTimer() {
       if (state.timerInterval) {
         clearInterval(state.timerInterval);
@@ -1493,15 +1532,8 @@
 
       const tilesHtml = GAMES.map((g) => `
         <button class="game-tile" type="button" data-open-game="${g.id}">
-          <div class="game-tile-top">
-            <span class="ready-badge">● GOTOWE</span>
-            <span class="game-num">${g.num}</span>
-          </div>
           <div class="game-tile-body">
-            <div>
-              <h3 class="game-name">${g.name}</h3>
-              <p class="game-desc">${g.desc}</p>
-            </div>
+            <div><h3 class="game-name">${g.name}</h3></div>
             <span class="game-icon">${g.icon}</span>
           </div>
         </button>
@@ -1556,20 +1588,12 @@
         <div class="section-row">
           <span>WYBIERZ GRĘ INDYWIDUALNĄ (6)</span>
           <span class="flex-row" style="gap:8px;">
-            <span>2–6 PAR • 6/6 GOTOWYCH</span>
             <button class="btn-xs" data-reset-pool="ALL" type="button">↻ Resetuj wszystkie pule</button>
           </span>
         </div>
 
         <div class="games-grid">${tilesHtml}</div>
 
-        <div class="join-strip">
-          <div>
-            <p class="join-strip-title">📱 Masz kod pokoju od prowadzącego?</p>
-            <p class="join-strip-sub">Dołącz telefonem jako kontroler (para i rola A/B) po 4-cyfrowym kodzie</p>
-          </div>
-          <button class="btn-red" id="homeJoinCodeBtn" type="button">Wpisz kod →</button>
-        </div>
 
         <div class="footer-bar">
           <span>Zero Presji Show • 2–6 Par • Tryb Lokalny i Multiplayer</span>
@@ -1601,12 +1625,6 @@
         render();
       });
 
-      document.getElementById("homeJoinCodeBtn").addEventListener("click", () => {
-        state.joinError = "";
-        state.joinStatus = "";
-        state.screen = "mp_join";
-        render();
-      });
     }
 
     function renderGameHub(root) {
@@ -2302,7 +2320,7 @@
             <div class="flex-row" id="joinTeamGroup">${teamButtons}</div>
           </div>
 
-          <div style="margin-top:14px;">
+          <div id="joinSlotWrap" style="margin-top:14px;">
             <label class="field-label">Miejsce w parze</label>
             <div class="flex-row" id="joinSlotGroup">
               <button type="button" class="pill-choice selected" data-join-slot="A">Osoba A</button>
@@ -2321,6 +2339,21 @@
 
       let selectedTeamIdx = 0;
       let selectedSlot = "A";
+      const joinCodeInput = document.getElementById("joinCodeInput");
+      if (joinCodeInput) joinCodeInput.addEventListener("change", async () => {
+        const candidate = joinCodeInput.value.trim();
+        if (!/^\d{4}$/.test(candidate)) return;
+        const found = await fetchRoomOnce(candidate);
+        const isTvRoom = found && (found.mode === "tv_show" || found.gameId === "tv_show");
+        const slotWrap = document.getElementById("joinSlotWrap");
+        if (slotWrap) slotWrap.style.display = isTvRoom ? "none" : "block";
+        const teamLimit = isTvRoom ? Math.max(2, Math.min(6, Number(found.pairCount) || 2)) : 6;
+        document.querySelectorAll("[data-join-team]").forEach((button, idx) => { button.style.display = idx < teamLimit ? "" : "none"; });
+        if (selectedTeamIdx >= teamLimit) {
+          selectedTeamIdx = 0;
+          document.querySelectorAll("[data-join-team]").forEach((button, idx) => button.classList.toggle("selected", idx === 0));
+        }
+      });
 
       document.querySelectorAll("[data-join-team]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2352,6 +2385,52 @@
         if (!room) {
           state.joinError = `Pokój #${codeRaw} nie istnieje. Sprawdź kod na ekranie Hosta.`;
           render();
+          return;
+        }
+
+        if (room.mode === "tv_show" || room.gameId === "tv_show") {
+          const tvTeamCount = Math.max(2, Math.min(6, Number(room.pairCount) || 2));
+          if (selectedTeamIdx >= tvTeamCount) {
+            state.joinError = `Ten program ma ${tvTeamCount} drużyny. Wybierz jedną z dostępnych.`;
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
+          const participants = Array.isArray(room.tvParticipants) ? room.tvParticipants : [];
+          const cleanName = playerName.trim();
+          if (participants.some((p) => String(p.name || "").toLocaleLowerCase("pl-PL") === cleanName.toLocaleLowerCase("pl-PL"))) {
+            state.joinError = `Imię „${cleanName}” jest już używane w tym pokoju. Wybierz inne.`;
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
+          participants.push({ name: cleanName, teamIdx: selectedTeamIdx, joinedAt: Date.now() });
+          await patchRoomState(codeRaw, { tvParticipants: participants });
+          const verifiedRoom = await fetchRoomOnce(codeRaw);
+          const registered = Array.isArray(verifiedRoom?.tvParticipants) && verifiedRoom.tvParticipants.some((p) => p.name === cleanName);
+          if (!registered) {
+            state.joinError = "Nie udało się dołączyć do programu przez Firebase. Spróbuj ponownie.";
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
+          state.mpRoomCode = codeRaw;
+          state.mpRoomData = { ...room, tvParticipants: participants };
+          state.tvParticipants = participants;
+          state.tvState = room.tvState;
+          state.tvRoomRole = "participant";
+          state.controllerSession = { code: codeRaw, name: cleanName, teamIdx: selectedTeamIdx, tv: true };
+          state.screen = "tv_show";
+          render();
+          subscribeRoom(codeRaw, (latest) => {
+            state.mpRoomData = latest;
+            if (latest && latest.tvState) state.tvState = latest.tvState;
+            state.tvParticipants = Array.isArray(latest.tvParticipants) ? latest.tvParticipants : [];
+            if (state.screen === "tv_show" && state.tvRoomRole === "participant") renderTvShowBody(document.getElementById("appRoot"));
+          });
           return;
         }
 
@@ -2603,6 +2682,7 @@
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">${game.icon} ${game.name} • POKÓJ #${room.code}</div>
               <div style="font-size:16px;font-weight:900;">${sess.name} — ${myTeam.dot} ${myTeam.name} (Osoba ${sess.slot})</div>
+              <button class="btn-xs" data-show-rules="${room.gameId}" type="button" style="margin-top:7px;">📜 Pokaż zasady gry</button>
             </div>
             <div class="score-pts">${myTeam.score} pkt</div>
           </div>
@@ -2797,6 +2877,7 @@
           });
         });
       }
+      bindPoolResetButtons();
     }
 
     // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
@@ -3260,10 +3341,49 @@
       };
     }
 
+    async function startTvHostRoom() {
+      if (!state.tvState) initTvShow();
+      const code = generate4DigitCode();
+      const roomObj = {
+        code,
+        gameId: "tv_show",
+        mode: "tv_show",
+        phase: "playing",
+        pairCount: state.tvState.pairCount,
+        teams: state.tvState.teams,
+        tvState: state.tvState,
+        tvParticipants: [],
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      const saved = await saveRoomState(code, roomObj);
+      if (!saved.cloud) {
+        state.tvRoomRole = "local";
+        alert("Nie udało się utworzyć pokoju w Firebase. Sprawdź połączenie i spróbuj ponownie.");
+        return;
+      }
+      state.mpRoomCode = code;
+      state.mpRoomData = roomObj;
+      state.tvRoomRole = "host";
+      state.tvParticipants = [];
+      state.screen = "tv_show";
+      subscribeRoom(code, (latest) => {
+        state.mpRoomData = latest;
+        if (latest && latest.tvState) state.tvState = latest.tvState;
+        state.tvParticipants = Array.isArray(latest.tvParticipants) ? latest.tvParticipants : [];
+        if (state.screen === "tv_show" && state.tvRoomRole === "host") renderTvShowBody(document.getElementById("appRoot"));
+      });
+      render();
+    }
+
+    async function persistTvState() {
+      if (state.tvRoomRole !== "host" || !state.mpRoomCode || !state.tvState) return;
+      await patchRoomState(state.mpRoomCode, { tvState: state.tvState, teams: state.tvState.teams });
+    }
+
     function startTvBombTimer() {
-      clearTimer();
       const s = state.tvState;
-      if (!s || s.stage !== "final_bomb" || !s.bombRunning) return;
+      if (!s || s.stage !== "final_bomb" || !s.bombRunning || state.tvRoomRole === "participant" || state.timerInterval) return;
       state.timerInterval = setInterval(() => {
         if (state.screen !== "tv_show" || !state.tvState || !state.tvState.bombRunning) return;
         const cur = state.tvState;
@@ -3275,6 +3395,7 @@
           else if (ratio < 0.45 && cur.bombSecondsLeft % 2 === 0) playTone(740, 0.06);
           else if (cur.bombSecondsLeft % 3 === 0) playTone(560, 0.06);
 
+          if (state.tvRoomRole === "host") persistTvState();
           const statusEl = document.getElementById("tvBombPulseLabel");
           if (statusEl) {
             if (ratio < 0.2) statusEl.textContent = "🚨 BARDZO SZYBKIE PIKANIE! ZARAZ WYBUCHNIE!";
@@ -3288,6 +3409,7 @@
           cur.loserTeamIdx = cur.finalistIndices[cur.bombHolderPos];
           cur.winnerTeamIdx = cur.finalistIndices[cur.bombHolderPos === 0 ? 1 : 0];
           playTone(120, 0.5, "sawtooth");
+          if (state.tvRoomRole === "host") persistTvState();
           render();
         }
       }, 1000);
@@ -3295,9 +3417,15 @@
 
     function renderTvShow(root) {
       if (!state.tvState) initTvShow();
-      const s = state.tvState;
-      setTopbar("🏠 Start", "PROGRAM TV • 3 GRY + BOMBA", false);
+      const label = state.tvRoomRole === "host" ? `PROGRAM TV • HOST #${state.mpRoomCode}` : state.tvRoomRole === "participant" ? `PROGRAM TV • POKÓJ #${state.mpRoomCode}` : "PROGRAM TV • 3 GRY + BOMBA";
+      setTopbar("🏠 Start", label, state.tvRoomRole !== "local");
+      renderTvShowBody(root);
+    }
 
+    function renderTvShowBody(root) {
+      if (!root || !state.tvState) return;
+      const s = state.tvState;
+      const readOnly = state.tvRoomRole === "participant";
       const scoresHtml = s.teams.map((t, idx) => {
         const isFinalist = s.stage === "final_bomb" && s.finalistIndices.includes(idx);
         const isHolder = s.stage === "final_bomb" && s.finalistIndices[s.bombHolderPos] === idx;
@@ -3305,9 +3433,9 @@
           <div class="score-item ${isHolder ? "active-team" : ""}">
             <span>${t.dot} ${t.name} ${isFinalist ? "★" : ""}</span>
             <span class="flex-row" style="gap:4px;">
-              <button class="btn-xs" data-tv-minus="${idx}" type="button">-1</button>
+              ${readOnly ? "" : `<button class="btn-xs" data-tv-minus="${idx}" type="button">-1</button>`}
               <span class="score-pts">${t.score}</span>
-              <button class="btn-xs" data-tv-plus2="${idx}" type="button">+2</button>
+              ${readOnly ? "" : `<button class="btn-xs" data-tv-plus2="${idx}" type="button">+2</button>`}
             </span>
           </div>
         `;
@@ -3321,18 +3449,18 @@
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
               KONKURENCJA ${s.gameIndex + 1} Z 3 • ${s.lineup.map((g) => g.name).join(" → ")}
             </div>
-            <div style="margin:6px 0;">${renderPoolBadgeHtml(curGame.id, true)}</div>
+            <div style="margin:6px 0;">${readOnly ? `<button class="btn-xs" data-show-rules="${curGame.id}" type="button">📜 Zasady gry</button>` : renderPoolBadgeHtml(curGame.id, true)}</div>
             <div class="secret-word">${curGame.icon} ${curGame.name}</div>
             <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${curGame.rules}</p>
             <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">
               Ogólna tabela punktów decyduje, które 2 drużyny awansują do wielkiego finału BOMBA.
             </p>
           </div>
-          <div class="flex-row">
+          ${readOnly ? "" : `<div class="flex-row">
             <button class="btn-red" id="tvNextStageBtn" type="button">
               ${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}
             </button>
-          </div>
+          </div>`}
         `;
       } else if (s.stage === "tiebreaker") {
         const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
@@ -3349,13 +3477,13 @@
             <p style="margin:6px 0 12px;font-size:13px;color:var(--muted);">
               Wybierz drugą drużynę, która wchodzi do finału Bomba:
             </p>
-            <div class="flex-row">
+            ${readOnly ? "" : `<div class="flex-row">
               ${tiedCandidates.map((c) => `
                 <button class="btn-gold" data-pick-second-finalist="${c.idx}" type="button">
                   ★ Wybierz: ${c.t.dot} ${c.t.name} (${c.t.score} pkt)
                 </button>
               `).join("")}
-            </div>
+            </div>`}
           </div>
         `;
       } else if (s.stage === "final_bomb") {
@@ -3370,7 +3498,7 @@
             <div style="font-size:11px;font-weight:800;color:#f87171;text-transform:uppercase;">
               💣 FINAŁ: BOMBA (${f1.name} vs ${f2.name}) • HASŁA DWUSŁOWNE
             </div>
-            <div style="margin-top:6px;">${renderPoolBadgeHtml("bomb", true)}</div>
+            <div style="margin-top:6px;">${readOnly ? "" : renderPoolBadgeHtml("bomb", true)}</div>
             <div id="tvBombPulseLabel" style="font-size:13px;font-weight:800;color:var(--accent-gold);margin-top:6px;">
               💣 Bomba tyka (losowy czas między 2:30 a 3:50)…
             </div>
@@ -3382,10 +3510,10 @@
               ${(phraseObj.forbidden || []).map((w) => `<span class="forbidden-chip">🚫 ${w}</span>`).join("")}
             </div>
           </div>
-          <div class="flex-row" style="justify-content:center;">
+          ${readOnly ? "" : `<div class="flex-row" style="justify-content:center;">
             <button class="btn-green" id="tvPassBombBtn" type="button">✓ ZGADŁ! PRZEKAŻ BOMBĘ RYWALOM →</button>
             <button class="btn-ghost" id="tvSkipBombWordBtn" type="button">↻ Nowe hasło (ta sama drużyna)</button>
-          </div>
+          </div>`}
         `;
       } else {
         const winner = s.teams[s.winnerTeamIdx ?? 0];
@@ -3396,31 +3524,49 @@
             <div class="secret-word">🏆 Wygrywa: ${winner.dot} ${winner.name}</div>
             <p style="margin:6px 0 0;font-size:13px;color:#f87171;">Bomba wybuchła u drużyny: ${loser.dot} ${loser.name}.</p>
           </div>
-          <button class="btn-gold" id="tvRestartBtn" type="button">🔄 Nowy Program TV</button>
+          ${readOnly ? "" : `<button class="btn-gold" id="tvRestartBtn" type="button">🔄 Nowy Program TV</button>`}
         `;
       }
 
+      const roomInfoHtml = state.tvRoomRole === "local" ? `
+        <div class="flex-row" style="justify-content:center;margin:0 0 14px;">
+          <button class="btn-gold" id="tvCreateRoomBtn" type="button">💻 Uruchom multiplayer (Host)</button>
+          <button class="btn-ghost" id="tvJoinRoomBtn" type="button">📱 Dołącz telefonem</button>
+        </div>` : `
+        <div class="secret-box" style="margin-bottom:14px;">
+          <div style="font-size:11px;font-weight:900;color:var(--accent-gold);">${state.tvRoomRole === "host" ? "HOST • KOD DOŁĄCZANIA" : "POŁĄCZONO Z PROGRAMEM TV"}</div>
+          <div class="secret-word" style="font-size:30px;letter-spacing:5px;">${state.mpRoomCode}</div>
+          <div style="font-size:12px;color:var(--muted);">Host na komputerze • uczestnicy oglądają aktualny przebieg na telefonach</div>
+          ${state.tvRoomRole === "host" ? `<div style="margin-top:8px;font-size:12px;">Uczestnicy: ${(state.tvParticipants || []).map((p) => `${TEAM_COLORS[p.teamIdx]?.dot || "👤"} ${p.name} (${TEAM_COLORS[p.teamIdx]?.name || "Drużyna"})`).join(" • ") || "Jeszcze nikt nie dołączył"}</div>` : `<div style="margin-top:8px;font-size:12px;">Twój udział: ${state.controllerSession?.name || "uczestnik"} • ${TEAM_COLORS[state.controllerSession?.teamIdx]?.name || "Drużyna"}</div>`}
+        </div>`;
       root.innerHTML = `
         <div class="card-panel">
           <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • OGÓLNA TABELA PUNKTÓW</div>
+          ${roomInfoHtml}
           <div class="scoreboard">${scoresHtml}</div>
           ${contentHtml}
         </div>
       `;
+      const tvCreateBtn = document.getElementById("tvCreateRoomBtn");
+      if (tvCreateBtn) tvCreateBtn.addEventListener("click", startTvHostRoom);
+      const tvJoinBtn = document.getElementById("tvJoinRoomBtn");
+      if (tvJoinBtn) tvJoinBtn.addEventListener("click", () => { state.joinError = ""; state.joinStatus = ""; state.mpRoomCode = ""; state.screen = "mp_join"; render(); });
 
       document.querySelectorAll("[data-tv-minus]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const idx = Number(btn.getAttribute("data-tv-minus"));
           s.teams[idx].score -= 1;
+          await persistTvState();
           render();
         });
       });
 
       document.querySelectorAll("[data-tv-plus2]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const idx = Number(btn.getAttribute("data-tv-plus2"));
           s.teams[idx].score += 2;
           playTone(700, 0.08);
+          await persistTvState();
           render();
         });
       });
@@ -3435,19 +3581,22 @@
         s.bombSecondsLeft = randomSec;
         s.bombRunning = true;
         s.stage = "final_bomb";
+        persistTvState();
         render();
       };
 
       const ns = document.getElementById("tvNextStageBtn");
       if (ns) {
-        ns.addEventListener("click", () => {
+        ns.addEventListener("click", async () => {
           if (s.gameIndex < 2) {
             s.gameIndex += 1;
+            await persistTvState();
             render();
           } else {
             const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
             if (ranked.length > 2 && ranked[1].t.score === ranked[2].t.score) {
               s.stage = "tiebreaker";
+              await persistTvState();
               render();
             } else {
               launchFinalBomb(ranked[0].idx, ranked[1].idx);
@@ -3466,31 +3615,35 @@
 
       const pb = document.getElementById("tvPassBombBtn");
       if (pb) {
-        pb.addEventListener("click", () => {
+        pb.addEventListener("click", async () => {
           s.bombHolderPos = s.bombHolderPos === 0 ? 1 : 0;
           s.bombPhraseIdx += 1;
           playTone(620, 0.1);
+          await persistTvState();
           render();
         });
       }
 
       const sb = document.getElementById("tvSkipBombWordBtn");
       if (sb) {
-        sb.addEventListener("click", () => {
+        sb.addEventListener("click", async () => {
           s.bombPhraseIdx += 1;
+          await persistTvState();
           render();
         });
       }
 
       const rst = document.getElementById("tvRestartBtn");
       if (rst) {
-        rst.addEventListener("click", () => {
+        rst.addEventListener("click", async () => {
           initTvShow();
+          await persistTvState();
           render();
         });
       }
 
       startTvBombTimer();
+      bindPoolResetButtons();
     }
 
     document.getElementById("navLeftBtn").addEventListener("click", () => {
@@ -3510,6 +3663,7 @@
       updateSoundBtn();
     });
 
+    cleanupInactiveRooms();
     render();
   </script>
 </body>

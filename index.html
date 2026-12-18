@@ -940,6 +940,26 @@
     @media (max-width:680px) { .host-dashboard { padding:10px 10px 28px; } .host-head { padding:10px; } .host-brand img { width:62px;height:62px; } .host-live { font-size:10px;padding:8px; } .host-grid { grid-template-columns:1fr; } .host-announcement { grid-column:auto; } .host-controls { grid-template-columns:1fr 1fr; } .host-timer-panel { min-height:190px; } .host-team-list { grid-template-columns:1fr; } }
     @media (max-width:390px) { .host-controls { grid-template-columns:1fr; } .host-meta { grid-template-columns:1fr; } }
 
+    /* Oprawa teleturnieju TV */
+    .tv-studio { position:relative; overflow:hidden; border:1px solid rgba(255,179,0,.42); border-radius:22px; padding:clamp(14px,2.4vw,26px); margin-bottom:16px; background:radial-gradient(ellipse at 50% -20%,rgba(255,179,0,.22),transparent 58%),linear-gradient(135deg,rgba(49,10,17,.98),rgba(12,7,9,.98)); box-shadow:0 18px 55px rgba(0,0,0,.32),0 0 32px rgba(255,179,0,.08); }
+    .tv-studio:after { content:""; position:absolute; inset:-60% -20%; pointer-events:none; background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.045) 50%,transparent 58%); animation:tvSweep 7s linear infinite; }
+    @keyframes tvSweep { from{transform:translateX(-35%)} to{transform:translateX(35%)} }
+    .tv-studio-kicker { color:#ffd166; font-size:10px; font-weight:950; letter-spacing:.22em; text-transform:uppercase; }
+    .tv-studio-title { font-family:'Anton','Bebas Neue',sans-serif; font-size:clamp(28px,5vw,48px); letter-spacing:.04em; line-height:1; margin:7px 0; color:#fff; text-shadow:0 3px 22px rgba(255,179,0,.25); }
+    .tv-avatar-row { display:flex; gap:9px; flex-wrap:wrap; margin-top:14px; }
+    .tv-avatar { display:flex; align-items:center; gap:8px; padding:8px 11px; border:1px solid rgba(255,255,255,.13); border-radius:999px; background:rgba(255,255,255,.055); font-size:12px; font-weight:850; animation:tvFloat 3s ease-in-out infinite; }
+    .tv-avatar:nth-child(2n){animation-delay:.45s}.tv-avatar:nth-child(3n){animation-delay:.9s}
+    .tv-avatar b { font-size:23px; }
+    @keyframes tvFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
+    .tv-joker-panel { border:1px solid rgba(255,193,7,.55); background:linear-gradient(120deg,rgba(120,72,0,.22),rgba(255,179,0,.08)); border-radius:16px; padding:13px; margin:12px 0; }
+    .tv-joker-title { color:#ffd166; font-weight:950; letter-spacing:.08em; }
+    .tv-rank-line { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .tv-score-controls { display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .tv-score-controls .btn-xs { min-width:35px; }
+    .tv-stage-progress { display:flex; gap:6px; margin:12px 0 16px; }
+    .tv-stage-progress span { height:5px; border-radius:8px; flex:1; background:rgba(255,255,255,.13); }
+    .tv-stage-progress span.active { background:linear-gradient(90deg,#e51c23,#ffcf4a); box-shadow:0 0 12px rgba(255,179,0,.45); }
+
   </style>
 </head>
 <body data-theme="original">
@@ -1810,6 +1830,15 @@
       }).length;
     }
 
+    function getRoomGameId(room) {
+      if (!room) return null;
+      return room.mode === "tv_show" ? (room.activeGameId || null) : room.gameId;
+    }
+
+    function isTvRoom(room) {
+      return Boolean(room && room.mode === "tv_show");
+    }
+
     function buildFreshGameStart(gameId, teamCount) {
       const clampedTeams = Math.max(2, Math.min(6, Number(teamCount) || 2));
       const rd = buildInitialRoundData(gameId, 0, clampedTeams);
@@ -1868,9 +1897,11 @@
         if (state.screen !== "mp_host" || !state.mpRoomData) return;
         const room = state.mpRoomData;
         if (room.phase !== "playing") return;
+        const gameId = getRoomGameId(room);
+        if (!gameId) return;
         const rd = room.roundData || {};
 
-        if ((room.gameId === "marilyn" || room.gameId === "gra_na_p") && rd.phase === "running") {
+        if ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase === "running") {
           const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
           if (nextSec <= 5 && nextSec > 0) playTone(520, 0.06);
           if (nextSec === 0) {
@@ -1883,7 +1914,7 @@
               roundData: { ...rd, secondsLeft: nextSec }
             });
           }
-        } else if (room.gameId === "9_5s" && rd.phase === "running") {
+        } else if (gameId === "9_5s" && rd.phase === "running") {
           const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
           if (nextSec <= 3 && nextSec > 0) playTone(600, 0.06);
           if (nextSec === 0) {
@@ -1935,7 +1966,9 @@
       const room = state.mpRoomData;
       const hostEl = document.getElementById("mpHostDynamic");
       if (!room || !hostEl) return;
-      const game = GAMES.find((g) => g.id === room.gameId) || GAMES[0];
+      const gameId = getRoomGameId(room);
+      const game = GAMES.find((g) => g.id === gameId) || GAMES[0];
+      const tvMode = isTvRoom(room);
 
       const joinedCount = countJoinedPlayers(room.teams);
       const readyCount = countReadyPlayers(room.teams);
@@ -1989,7 +2022,7 @@
             </p>
           </div>
         `;
-      } else if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+      } else if (gameId === "marilyn" || gameId === "gra_na_p") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const activeTeam = room.teams[info.teamIdx];
         const voteVals = Object.values(rd.votes || {});
@@ -2016,7 +2049,7 @@
             ` : ""}
           </div>
         `;
-      } else if (room.gameId === "spy") {
+      } else if (gameId === "spy") {
         const spyCount = (rd.spySlots || []).length;
         const qIdx = (rd.questionRound - 1) * room.teams.length * 2 + (rd.questionTurnIdx || 0);
         const qSlot = Math.min(room.teams.length * 2 - 1, rd.questionTurnIdx || 0);
@@ -2032,7 +2065,7 @@
             ${rd.firstClicker ? `<div class="ok-msg">🚨 Pierwsze zgłoszenie kliknął(a): <strong>${rd.firstClicker}</strong>!</div>` : ""}
           </div>
         `;
-      } else if (room.gameId === "rewolwer") {
+      } else if (gameId === "rewolwer") {
         stageHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • WSZYSTKIE DRUŻYNY RÓWNOLEGLE</div>
@@ -2040,7 +2073,7 @@
             <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Każdy podpowiadający A widzi wspólne hasło. Zgadujący B widzą przycisk „Zgadł +2 pkt”. Po pierwszym trafieniu role zmieniają się we wszystkich drużynach.</p>${rd.lastWinnerIdx !== null && rd.lastWinnerIdx !== undefined ? `<div class="ok-msg">Ostatnio trafiła: ${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} (+2 pkt)</div>` : ""}
           </div>
         `;
-      } else if (room.gameId === "9_5s") {
+      } else if (gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const speakerTeam = room.teams[info.teamIdx];
         const voteVals = Object.values(rd.votes || {});
@@ -2061,7 +2094,7 @@
             ` : ""}
           </div>
         `;
-      } else if (room.gameId === "ankietowani") {
+      } else if (gameId === "ankietowani") {
         const activeTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / room.teams.length) + 1);
         const ansHtml = (rd.answers || []).map((a) => `
@@ -2089,23 +2122,23 @@
         <div class="host-score-row"><div class="host-score-label"><span>${i === 0 ? "👑 " : ""}${t.dot} ${t.name}</span><strong>${t.score || 0} pkt</strong></div>
           <div class="host-score-track"><div class="host-score-fill" style="width:${Math.max(0,(t.score || 0)/maxScore*100)}%;background:${chartColors[room.teams.indexOf(t) % chartColors.length]};color:${chartColors[room.teams.indexOf(t) % chartColors.length]};"></div></div></div>`).join("");
       let timerValue = "—";
-      if (["marilyn", "gra_na_p", "9_5s"].includes(room.gameId)) timerValue = `${rd.secondsLeft ?? (room.gameId === "9_5s" ? 10 : 60)}s`;
+      if (["marilyn", "gra_na_p", "9_5s"].includes(gameId)) timerValue = `${rd.secondsLeft ?? (gameId === "9_5s" ? 10 : 60)}s`;
       let currentPlayerLabel = "Oczekiwanie na start";
       let nextPlayerLabel = "—";
-      if (!isLobby && ["marilyn", "gra_na_p", "9_5s"].includes(room.gameId)) {
+      if (!isLobby && ["marilyn", "gra_na_p", "9_5s"].includes(gameId)) {
         const idx = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const curT = room.teams[idx.teamIdx];
         currentPlayerLabel = `${curT.name} • ${getPlayerName(curT.players && curT.players[idx.clueSlot]) || `Osoba ${idx.clueSlot}`}`;
         const nextIdx = getCycleTurnInfo((rd.overallTurnIdx || 0) + 1, room.teams.length);
         const nextT = room.teams[nextIdx.teamIdx];
         nextPlayerLabel = `${nextT.name} • ${getPlayerName(nextT.players && nextT.players[nextIdx.clueSlot]) || `Osoba ${nextIdx.clueSlot}`}`;
-      } else if (!isLobby && room.gameId === "rewolwer") {
+      } else if (!isLobby && gameId === "rewolwer") {
         currentPlayerLabel = `Wszyscy gracze ${rd.clueSlot || "A"} podpowiadają`;
         nextPlayerLabel = `Wszyscy gracze ${rd.guessSlot || "B"} zgadują`;
-      } else if (!isLobby && room.gameId === "spy") {
+      } else if (!isLobby && gameId === "spy") {
         currentPlayerLabel = rd.phase === "reveal" ? "Zapoznanie z rolami" : `Indywidualne pytania • runda ${rd.questionRound || 1}`;
         nextPlayerLabel = rd.phase === "reveal" ? "Rozpocznij pytania" : "Kolejny etap";
-      } else if (!isLobby && room.gameId === "ankietowani") {
+      } else if (!isLobby && gameId === "ankietowani") {
         const t = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         currentPlayerLabel = `${t.name} • kolej na odpowiedź`;
         nextPlayerLabel = `${room.teams[((rd.activeTeamIdx || 0) + 1) % room.teams.length].name}`;
@@ -2125,10 +2158,10 @@
         </div>
         <section class="host-team-list">${teamCards}</section>
         <div class="host-controls">
-          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ NASTĘPNY ETAP<br><small>${room.gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "buzzer" ? "Nowa rozgrywka" : (rd.questionRound === 1 ? "Druga runda pytań" : "Przejdź do zgłoszeń"))) : "Przejdź dalej"}</small></button><button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
-          <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button><button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "buzzer" ? "Nowa rozgrywka" : (rd.questionRound === 1 ? "Druga runda pytań" : "Przejdź do zgłoszeń"))) : "Przejdź dalej"}</small></button><button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button">🏁 ZAKOŃCZ KONKURENCJĘ<br><small>Zapisz wynik w Programie TV</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
         </div>
-        <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(room.gameId,true)}</div>
+        <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(gameId,true)}</div>
         </div>`;
 
       // Edycja punktów przez Hosta
@@ -2158,7 +2191,7 @@
       if (startGameBtn) {
         startGameBtn.addEventListener("click", async () => {
           if (joinedCount < 2) return;
-          const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
+          const freshRound = buildFreshGameStart(gameId, room.pairCount);
           await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
@@ -2167,7 +2200,7 @@
       if (forceStartBtn) {
         forceStartBtn.addEventListener("click", async () => {
           if (joinedCount < 2) return;
-          const freshRound = buildFreshGameStart(room.gameId, room.pairCount);
+          const freshRound = buildFreshGameStart(gameId, room.pairCount);
           await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
@@ -2182,10 +2215,10 @@
       const nextTurnBtn = document.getElementById("hostNextTurnBtn");
       if (nextTurnBtn) {
         nextTurnBtn.addEventListener("click", async () => {
-          if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+          if (gameId === "marilyn" || gameId === "gra_na_p") {
             const nextTurn = (rd.overallTurnIdx || 0) + 1;
             const info = getCycleTurnInfo(nextTurn, room.teams.length);
-            const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+            const nextItem = pickItemForRound(gameId, (rd.cardSeed || 0) + 1);
             await patchRoomState(room.code, {
               round: nextTurn + 1,
               roundData: {
@@ -2204,7 +2237,7 @@
                 votes: {}
               }
             });
-          } else if (room.gameId === "9_5s") {
+          } else if (gameId === "9_5s") {
             const nextTurn = (rd.overallTurnIdx || 0) + 1;
             const info = getCycleTurnInfo(nextTurn, room.teams.length);
             const nextItem = pickItemForRound("9_5s", (rd.cardSeed || 0) + 1);
@@ -2226,7 +2259,7 @@
                 votes: {}
               }
             });
-          } else if (room.gameId === "spy") {
+          } else if (gameId === "spy") {
             if (rd.phase === "reveal") {
               await patchRoomState(room.code, { roundData: { ...rd, phase: "questions", questionRound: 1, questionTurnIdx: 0 } });
             } else if ((rd.questionRound || 1) === 1) {
@@ -2237,7 +2270,7 @@
             } else {
               await patchRoomState(room.code, { roundData: { ...rd, phase: "buzzer" } });
             }
-          } else if (room.gameId === "rewolwer") {
+          } else if (gameId === "rewolwer") {
             const nextSeed = (rd.cardSeed || 0) + 1;
             const nextItem = pickItemForRound("rewolwer", nextSeed);
             const nextSolved = (rd.solvedCount || 0) + 1;
@@ -2253,7 +2286,7 @@
                 guessSlot: clueSlot === "A" ? "B" : "A"
               }
             });
-          } else if (room.gameId === "ankietowani") {
+          } else if (gameId === "ankietowani") {
             const nextSeed = (rd.questionSeed || 0) + 1;
             await patchRoomState(room.code, {
               round: room.round + 1,
@@ -2270,10 +2303,13 @@
         render();
       });
 
-      document.getElementById("hostBackHubBtn").addEventListener("click", () => {
+      const hostBackHubBtn = document.getElementById("hostBackHubBtn");
+      if (hostBackHubBtn) hostBackHubBtn.addEventListener("click", () => {
         state.screen = "game_hub";
         render();
       });
+      const hostTvFinishBtn = document.getElementById("hostTvFinishBtn");
+      if (hostTvFinishBtn) hostTvFinishBtn.addEventListener("click", finishTvCompetition);
       bindPoolResetButtons(() => renderMpHostBody());
     }
 
@@ -2389,6 +2425,13 @@
         }
 
         if (room.mode === "tv_show" || room.gameId === "tv_show") {
+          if (room.activeGameId && room.phase === "playing") {
+            state.joinError = "Konkurencja już trwa. Dołączanie będzie możliwe przed następną grą.";
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
           const tvTeamCount = Math.max(2, Math.min(6, Number(room.pairCount) || 2));
           if (selectedTeamIdx >= tvTeamCount) {
             state.joinError = `Ten program ma ${tvTeamCount} drużyny. Wybierz jedną z dostępnych.`;
@@ -2397,8 +2440,13 @@
             render();
             return;
           }
-          const participants = Array.isArray(room.tvParticipants) ? room.tvParticipants : [];
+          const participants = Array.isArray(room.tvParticipants) ? [...room.tvParticipants] : [];
           const cleanName = playerName.trim();
+          if (!cleanName) {
+            state.joinError = "Wpisz swoje imię.";
+            render();
+            return;
+          }
           if (participants.some((p) => String(p.name || "").toLocaleLowerCase("pl-PL") === cleanName.toLocaleLowerCase("pl-PL"))) {
             state.joinError = `Imię „${cleanName}” jest już używane w tym pokoju. Wybierz inne.`;
             state.mpRoomCode = codeRaw;
@@ -2406,10 +2454,21 @@
             render();
             return;
           }
-          participants.push({ name: cleanName, teamIdx: selectedTeamIdx, joinedAt: Date.now() });
-          await patchRoomState(codeRaw, { tvParticipants: participants });
+          const teams = Array.isArray(room.teams) ? room.teams.map(t => ({...t, players:{...(t.players||{})}})) : createInitialTeams(tvTeamCount);
+          const team = teams[selectedTeamIdx];
+          const selectedSlot = !getPlayerName(team.players.A) ? "A" : (!getPlayerName(team.players.B) ? "B" : null);
+          if (!selectedSlot) {
+            state.joinError = `${team.name} ma już dwie osoby. Wybierz inną drużynę.`;
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
+          team.players[selectedSlot] = { name: cleanName, ready: true };
+          participants.push({ name: cleanName, teamIdx: selectedTeamIdx, slot: selectedSlot, joinedAt: Date.now() });
+          await patchRoomState(codeRaw, { tvParticipants: participants, teams });
           const verifiedRoom = await fetchRoomOnce(codeRaw);
-          const registered = Array.isArray(verifiedRoom?.tvParticipants) && verifiedRoom.tvParticipants.some((p) => p.name === cleanName);
+          const registered = Array.isArray(verifiedRoom?.tvParticipants) && verifiedRoom.tvParticipants.some((p) => p.name === cleanName && p.slot === selectedSlot);
           if (!registered) {
             state.joinError = "Nie udało się dołączyć do programu przez Firebase. Spróbuj ponownie.";
             state.mpRoomCode = codeRaw;
@@ -2418,18 +2477,18 @@
             return;
           }
           state.mpRoomCode = codeRaw;
-          state.mpRoomData = { ...room, tvParticipants: participants };
+          state.mpRoomData = verifiedRoom;
           state.tvParticipants = participants;
           state.tvState = room.tvState;
           state.tvRoomRole = "participant";
-          state.controllerSession = { code: codeRaw, name: cleanName, teamIdx: selectedTeamIdx, tv: true };
-          state.screen = "tv_show";
+          state.controllerSession = { code: codeRaw, name: cleanName, teamIdx: selectedTeamIdx, slot: selectedSlot, tv: true };
+          state.screen = "mp_controller";
           render();
           subscribeRoom(codeRaw, (latest) => {
             state.mpRoomData = latest;
             if (latest && latest.tvState) state.tvState = latest.tvState;
             state.tvParticipants = Array.isArray(latest.tvParticipants) ? latest.tvParticipants : [];
-            if (state.screen === "tv_show" && state.tvRoomRole === "participant") renderTvShowBody(document.getElementById("appRoot"));
+            if (state.screen === "mp_controller") renderMpControllerBody();
           });
           return;
         }
@@ -2513,7 +2572,13 @@
         return;
       }
 
-      const game = GAMES.find((g) => g.id === room.gameId) || GAMES[0];
+      const gameId = getRoomGameId(room);
+      if (isTvRoom(room) && !gameId) {
+        const tvTeams = (room.tvState && room.tvState.teams) || [];
+        el.innerHTML = `<div class="card-panel"><div style="font-size:12px;font-weight:900;color:var(--accent-gold);">📺 ZERO PRESJI SHOW • POKÓJ #${room.code}</div><div class="secret-word" style="font-size:22px;">⏳ Oczekiwanie na kolejną konkurencję</div><p style="color:var(--muted);font-size:13px;">Jesteś połączony jako ${sess.name}. Gdy prowadzący uruchomi grę, na tym ekranie pojawi się Twoja rola i zadanie.</p><div class="scoreboard">${tvTeams.slice().sort((a,b)=>(b.score||0)-(a.score||0)).map(t=>`<div class="score-item"><span>${t.dot} ${t.name}</span><strong>${t.score||0} pkt</strong></div>`).join("")}</div></div>`;
+        return;
+      }
+      const game = GAMES.find((g) => g.id === gameId) || GAMES[0];
       const myTeam = room.teams[sess.teamIdx] || room.teams[0];
       const rd = room.roundData || {};
       const joinedCount = countJoinedPlayers(room.teams);
@@ -2537,7 +2602,7 @@
             </button>
           </div>
         `;
-      } else if (room.gameId === "marilyn" || room.gameId === "gra_na_p") {
+      } else if (gameId === "marilyn" || gameId === "gra_na_p") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const isMyTeam = info.teamIdx === sess.teamIdx;
         const isClueGiver = isMyTeam && info.clueSlot === sess.slot;
@@ -2591,7 +2656,7 @@
             `}
           `;
         }
-      } else if (room.gameId === "spy") {
+      } else if (gameId === "spy") {
         const mySlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
         const isSpy = (rd.spySlots || []).includes(mySlotIdx);
         const partner = isSpy ? getSpyPartnerInfo(room, mySlotIdx) : null;
@@ -2608,7 +2673,7 @@
           ${rd.phase === "buzzer" ? `<div class="flex-row"><button class="btn-gold" id="ctrlSpyFirstClickBtn" type="button">🚨 Zgłaszam się pierwszy (wskaż szpiega / lokalizację)</button></div>` : ""}
           ${rd.firstClicker ? `<div class="ok-msg">Pierwszy kliknął(a): <strong>${rd.firstClicker}</strong></div>` : ""}
         `;
-      } else if (room.gameId === "rewolwer") {
+      } else if (gameId === "rewolwer") {
         const isClueGiver = rd.clueSlot === sess.slot;
         rolePanelHtml = isClueGiver ? `
           <div class="secret-box" style="text-align:center;">
@@ -2622,7 +2687,7 @@
             <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi osoby A ze swojej drużyny.</p>
             ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<button class="btn-green" id="ctrlRevHitBtn" type="button" style="width:100%;font-size:18px;">✓ ZGADŁ +2 PKT</button>`}
           </div>`;
-      } else if (room.gameId === "9_5s") {
+      } else if (gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const isSpeaker = info.teamIdx === sess.teamIdx && info.clueSlot === sess.slot;
         rolePanelHtml = `
@@ -2646,7 +2711,7 @@
             </div>
           `}
         `;
-      } else if (room.gameId === "ankietowani") {
+      } else if (gameId === "ankietowani") {
         const activeTeamIdx = (rd.activeTeamIdx || 0) % room.teams.length;
         const isMyTurn = activeTeamIdx === sess.teamIdx;
         const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / room.teams.length) + 1);
@@ -2682,7 +2747,7 @@
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">${game.icon} ${game.name} • POKÓJ #${room.code}</div>
               <div style="font-size:16px;font-weight:900;">${sess.name} — ${myTeam.dot} ${myTeam.name} (Osoba ${sess.slot})</div>
-              <button class="btn-xs" data-show-rules="${room.gameId}" type="button" style="margin-top:7px;">📜 Pokaż zasady gry</button>
+              <button class="btn-xs" data-show-rules="${gameId}" type="button" style="margin-top:7px;">📜 Pokaż zasady gry</button>
             </div>
             <div class="score-pts">${myTeam.score} pkt</div>
           </div>
@@ -2708,7 +2773,7 @@
           playTone(740, 0.12);
           const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
           const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) + 2 } : t);
-          const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+          const nextItem = pickItemForRound(gameId, (rd.cardSeed || 0) + 1);
           await patchRoomState(room.code, {
             teams,
             roundData: {
@@ -2729,7 +2794,7 @@
           playTone(260, 0.16, "sawtooth");
           const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
           const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) - 1 } : t);
-          const nextItem = pickItemForRound(room.gameId, (rd.cardSeed || 0) + 1);
+          const nextItem = pickItemForRound(gameId, (rd.cardSeed || 0) + 1);
           await patchRoomState(room.code, {
             teams,
             roundData: {
@@ -3330,6 +3395,12 @@
         lineup: shuffled,
         stage: "game", // game | tiebreaker | final_bomb | finished
         gameIndex: 0,
+        competitionStatus: "ready", // ready | active | completed
+        jokerUsed: false,
+        jokerOfferPending: false,
+        jokerOfferTeamIdx: null,
+        jokerArmedTeamIdx: null,
+        jokerApplied: false,
         finalistIndices: [0, 1],
         bombHolderPos: 0, // 0 lub 1 w finalistIndices
         bombPhraseIdx: 0,
@@ -3348,9 +3419,10 @@
         code,
         gameId: "tv_show",
         mode: "tv_show",
-        phase: "playing",
+        activeGameId: null,
+        phase: "tv_break",
         pairCount: state.tvState.pairCount,
-        teams: state.tvState.teams,
+        teams: createInitialTeams(state.tvState.pairCount),
         tvState: state.tvState,
         tvParticipants: [],
         createdAt: Date.now(),
@@ -3372,13 +3444,72 @@
         if (latest && latest.tvState) state.tvState = latest.tvState;
         state.tvParticipants = Array.isArray(latest.tvParticipants) ? latest.tvParticipants : [];
         if (state.screen === "tv_show" && state.tvRoomRole === "host") renderTvShowBody(document.getElementById("appRoot"));
+        if (state.screen === "mp_host" && state.tvRoomRole === "host") renderMpHostBody();
       });
+      render();
+    }
+
+    async function startTvCompetition() {
+      const room = state.mpRoomData;
+      const s = state.tvState;
+      if (!room || !s || state.tvRoomRole !== "host" || s.stage !== "game" || s.competitionStatus === "active") return;
+      const selected = s.lineup[s.gameIndex];
+      if (!selected) return;
+      const roster = (room.teams || []).map((t, i) => ({
+        ...t,
+        score: 0,
+        players: { ...(t.players || {}) }
+      }));
+      const joined = countJoinedPlayers(roster);
+      if (joined < 2) {
+        alert("Do gry potrzebne są co najmniej 2 osoby. Uczestnicy muszą dołączyć do pokoju z telefonów.");
+        return;
+      }
+      const freshRound = buildFreshGameStart(selected.id, roster.length);
+      s.competitionStatus = "active";
+      await patchRoomState(room.code, {
+        activeGameId: selected.id,
+        phase: "playing",
+        round: 1,
+        roundData: freshRound,
+        teams: roster,
+        tvState: s
+      });
+      state.mpRoomData = { ...state.mpRoomData, activeGameId: selected.id, phase: "playing", round: 1, roundData: freshRound, teams: roster, tvState: s };
+      state.screen = "mp_host";
+      render();
+    }
+
+    async function finishTvCompetition() {
+      const room = state.mpRoomData;
+      const s = state.tvState;
+      if (!room || !s || state.tvRoomRole !== "host" || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
+      const gameScores = room.teams || [];
+      s.teams = s.teams.map((tvTeam, idx) => {
+        const gained = Number(gameScores[idx]?.score || 0);
+        let award = gained;
+        if (s.jokerArmedTeamIdx === idx && !s.jokerApplied && gained > 0) {
+          award = gained * 2;
+          s.jokerApplied = true;
+          s.jokerUsed = true;
+          s.jokerArmedTeamIdx = null;
+        }
+        return { ...tvTeam, score: (Number(tvTeam.score) || 0) + award };
+      });
+      s.competitionStatus = "completed";
+      await patchRoomState(room.code, {
+        activeGameId: null,
+        phase: "tv_break",
+        tvState: s
+      });
+      state.mpRoomData = { ...state.mpRoomData, activeGameId: null, phase: "tv_break", tvState: s };
+      state.screen = "tv_show";
       render();
     }
 
     async function persistTvState() {
       if (state.tvRoomRole !== "host" || !state.mpRoomCode || !state.tvState) return;
-      await patchRoomState(state.mpRoomCode, { tvState: state.tvState, teams: state.tvState.teams });
+      await patchRoomState(state.mpRoomCode, { tvState: state.tvState });
     }
 
     function startTvBombTimer() {
@@ -3426,16 +3557,18 @@
       if (!root || !state.tvState) return;
       const s = state.tvState;
       const readOnly = state.tvRoomRole === "participant";
-      const scoresHtml = s.teams.map((t, idx) => {
+      const rankedTeams = s.teams.map((t, idx) => ({ t, idx })).sort((a,b) => b.t.score-a.t.score);
+      const scoresHtml = rankedTeams.map(({t,idx}, rank) => {
         const isFinalist = s.stage === "final_bomb" && s.finalistIndices.includes(idx);
         const isHolder = s.stage === "final_bomb" && s.finalistIndices[s.bombHolderPos] === idx;
+        const hasJoker = s.jokerArmedTeamIdx === idx && !s.jokerApplied;
         return `
           <div class="score-item ${isHolder ? "active-team" : ""}">
-            <span>${t.dot} ${t.name} ${isFinalist ? "★" : ""}</span>
-            <span class="flex-row" style="gap:4px;">
-              ${readOnly ? "" : `<button class="btn-xs" data-tv-minus="${idx}" type="button">-1</button>`}
+            <span>${rank===0?"🥇":rank===1?"🥈":rank===2?"🥉":""} ${t.dot} ${t.name} ${isFinalist ? "★" : ""} ${hasJoker ? "🃏" : ""}</span>
+            <span class="tv-score-controls">
+              ${readOnly ? "" : `<button class="btn-xs" data-tv-adjust="${idx}|-2" type="button">-2</button><button class="btn-xs" data-tv-adjust="${idx}|-1" type="button">-1</button>`}
               <span class="score-pts">${t.score}</span>
-              ${readOnly ? "" : `<button class="btn-xs" data-tv-plus2="${idx}" type="button">+2</button>`}
+              ${readOnly ? "" : `<button class="btn-xs" data-tv-adjust="${idx}|1" type="button">+1</button><button class="btn-xs" data-tv-adjust="${idx}|2" type="button">+2</button>`}
             </span>
           </div>
         `;
@@ -3445,6 +3578,13 @@
       if (s.stage === "game") {
         const curGame = s.lineup[s.gameIndex];
         contentHtml = `
+          <div class="tv-studio">
+            <div class="tv-studio-kicker">NA ŻYWO • KONKURENCJA ${s.gameIndex + 1} / 3</div>
+            <div class="tv-studio-title">ZERO PRESJI SHOW</div>
+            <div style="font-size:13px;color:#f8e7c2;font-weight:750;">🎙️ Prowadzący: Witamy w kolejnej konkurencji!</div>
+            <div class="tv-avatar-row"><span class="tv-avatar"><b>🎤</b> Prowadzący</span><span class="tv-avatar"><b>🦊</b> Drużyna walczy</span><span class="tv-avatar"><b>🦁</b> Rywale</span><span class="tv-avatar"><b>🐼</b> Czas na punkty</span></div>
+            <div class="tv-stage-progress"><span class="active"></span><span class="${s.gameIndex>=1?"active":""}"></span><span class="${s.gameIndex>=2?"active":""}"></span><span></span></div>
+          </div>
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
               KONKURENCJA ${s.gameIndex + 1} Z 3 • ${s.lineup.map((g) => g.name).join(" → ")}
@@ -3452,15 +3592,11 @@
             <div style="margin:6px 0;">${readOnly ? `<button class="btn-xs" data-show-rules="${curGame.id}" type="button">📜 Zasady gry</button>` : renderPoolBadgeHtml(curGame.id, true)}</div>
             <div class="secret-word">${curGame.icon} ${curGame.name}</div>
             <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${curGame.rules}</p>
-            <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">
-              Ogólna tabela punktów decyduje, które 2 drużyny awansują do wielkiego finału BOMBA.
-            </p>
+            <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">Wynik tej konkurencji host zapisuje w tabeli programu. Dwie najlepsze drużyny po trzech grach awansują do BOMBY.</p>
           </div>
-          ${readOnly ? "" : `<div class="flex-row">
-            <button class="btn-red" id="tvNextStageBtn" type="button">
-              ${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}
-            </button>
-          </div>`}
+          ${readOnly ? "" : state.tvRoomRole === "host" ? `<div class="flex-row">
+            ${s.competitionStatus === "completed" ? `<button class="btn-red" id="tvNextStageBtn" type="button">${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}</button>` : `<button class="btn-gold" id="tvStartCompetitionBtn" type="button">▶ ROZPOCZNIJ KONKURENCJĘ</button>`}
+          </div>` : `<p style="font-size:12px;color:var(--muted);">Aby uruchomić prawdziwą konkurencję z telefonami uczestników, utwórz pokój multiplayer przyciskiem powyżej.</p>`}
         `;
       } else if (s.stage === "tiebreaker") {
         const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
@@ -3528,6 +3664,17 @@
         `;
       }
 
+      let jokerHtml = "";
+      if (!readOnly && s.stage === "game" && s.jokerOfferPending && s.jokerOfferTeamIdx !== null) {
+        const jt = s.teams[s.jokerOfferTeamIdx];
+        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER – PROPOZYCJA DLA OSTATNIEJ DRUŻYNY</div><p style="margin:7px 0;color:var(--text);font-size:13px;">${jt.dot} <strong>${jt.name}</strong> może podwoić punkty zdobyte w następnej konkurencji. Joker jest dobrowolny i dostępny tylko raz w całym programie.</p><div class="flex-row"><button class="btn-gold" id="tvAcceptJokerBtn" type="button">🃏 Przyznaj Jokera</button><button class="btn-ghost" id="tvDeclineJokerBtn" type="button">Nie bierze – zachowaj Jokera</button></div></div>`;
+      } else if (s.jokerUsed) {
+        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER WYKORZYSTANY</div><div style="font-size:12px;color:var(--muted);">W tym programie nie można już przyznać kolejnego Jokera.</div></div>`;
+      } else if (s.jokerArmedTeamIdx !== null) {
+        const jt = s.teams[s.jokerArmedTeamIdx];
+        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot} ${jt.name} – punkty z tej konkurencji będą podwojone przy ręcznym rozliczeniu przez hosta.</div></div>`;
+      }
+
       const roomInfoHtml = state.tvRoomRole === "local" ? `
         <div class="flex-row" style="justify-content:center;margin:0 0 14px;">
           <button class="btn-gold" id="tvCreateRoomBtn" type="button">💻 Uruchom multiplayer (Host)</button>
@@ -3544,6 +3691,7 @@
           <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • OGÓLNA TABELA PUNKTÓW</div>
           ${roomInfoHtml}
           <div class="scoreboard">${scoresHtml}</div>
+          ${jokerHtml}
           ${contentHtml}
         </div>
       `;
@@ -3552,23 +3700,37 @@
       const tvJoinBtn = document.getElementById("tvJoinRoomBtn");
       if (tvJoinBtn) tvJoinBtn.addEventListener("click", () => { state.joinError = ""; state.joinStatus = ""; state.mpRoomCode = ""; state.screen = "mp_join"; render(); });
 
-      document.querySelectorAll("[data-tv-minus]").forEach((btn) => {
+      document.querySelectorAll("[data-tv-adjust]").forEach((btn) => {
         btn.addEventListener("click", async () => {
-          const idx = Number(btn.getAttribute("data-tv-minus"));
-          s.teams[idx].score -= 1;
+          const [idxRaw, amountRaw] = btn.getAttribute("data-tv-adjust").split("|");
+          const idx = Number(idxRaw), amount = Number(amountRaw);
+          if (!Number.isInteger(idx) || !Number.isFinite(amount) || !s.teams[idx]) return;
+          const isJokerTeam = s.jokerArmedTeamIdx === idx && !s.jokerApplied && amount > 0;
+          s.teams[idx].score += isJokerTeam ? amount * 2 : amount;
+          if (isJokerTeam) { s.jokerApplied = true; s.jokerUsed = true; s.jokerArmedTeamIdx = null; }
+          if (amount > 0) playTone(700, 0.08);
           await persistTvState();
           render();
         });
       });
 
-      document.querySelectorAll("[data-tv-plus2]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const idx = Number(btn.getAttribute("data-tv-plus2"));
-          s.teams[idx].score += 2;
-          playTone(700, 0.08);
-          await persistTvState();
-          render();
-        });
+      const acceptJokerBtn = document.getElementById("tvAcceptJokerBtn");
+      if (acceptJokerBtn) acceptJokerBtn.addEventListener("click", async () => {
+        s.jokerArmedTeamIdx = s.jokerOfferTeamIdx;
+        s.jokerOfferTeamIdx = null;
+        s.jokerOfferPending = false;
+        s.jokerApplied = false;
+        s.gameIndex = Math.min(2, s.gameIndex + 1);
+        s.competitionStatus = "ready";
+        await persistTvState(); render();
+      });
+      const declineJokerBtn = document.getElementById("tvDeclineJokerBtn");
+      if (declineJokerBtn) declineJokerBtn.addEventListener("click", async () => {
+        s.jokerOfferTeamIdx = null;
+        s.jokerOfferPending = false;
+        s.gameIndex = Math.min(2, s.gameIndex + 1);
+        s.competitionStatus = "ready";
+        await persistTvState(); render();
       });
 
       const launchFinalBomb = (f1Idx, f2Idx) => {
@@ -3585,11 +3747,25 @@
         render();
       };
 
+      const tvStartCompetitionBtn = document.getElementById("tvStartCompetitionBtn");
+      if (tvStartCompetitionBtn) tvStartCompetitionBtn.addEventListener("click", startTvCompetition);
+
       const ns = document.getElementById("tvNextStageBtn");
       if (ns) {
         ns.addEventListener("click", async () => {
           if (s.gameIndex < 2) {
+            if (!s.jokerUsed && s.jokerArmedTeamIdx === null) {
+              const minScore = Math.min(...s.teams.map(t => Number(t.score) || 0));
+              const lowest = s.teams.map((t, idx) => ({t,idx})).filter(x => (Number(x.t.score)||0) === minScore);
+              // Przy remisie host wybiera jedną z ostatnich drużyn; nie przyznajemy automatycznie.
+              s.jokerOfferTeamIdx = lowest.length === 1 ? lowest[0].idx : lowest[0].idx;
+              s.jokerOfferPending = true;
+              await persistTvState(); render();
+              return;
+            }
+            s.jokerArmedTeamIdx = null;
             s.gameIndex += 1;
+            s.competitionStatus = "ready";
             await persistTvState();
             render();
           } else {
@@ -3636,7 +3812,14 @@
       const rst = document.getElementById("tvRestartBtn");
       if (rst) {
         rst.addEventListener("click", async () => {
+          if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
           initTvShow();
+          if (state.mpRoomCode && state.tvRoomRole === "host") {
+            const currentRoom = state.mpRoomData || {};
+            const preservedRoster = (currentRoom.teams || createInitialTeams(state.tvState.pairCount)).map((t) => ({ ...t, score: 0, players: { ...(t.players || {}) } }));
+            await patchRoomState(state.mpRoomCode, { activeGameId: null, phase: "tv_break", tvState: state.tvState, teams: preservedRoster });
+            state.mpRoomData = await fetchRoomOnce(state.mpRoomCode);
+          }
           await persistTvState();
           render();
         });

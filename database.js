@@ -2704,49 +2704,94 @@ export const DECK = {
   ],
   "spy": [
     {
-      "location": "Market"
+      "location": "Lotnisko"
     },
     {
-      "location": "Parking"
+      "location": "Dworzec kolejowy"
     },
     {
-      "location": "Las"
+      "location": "Przystanek autobusowy"
     },
     {
-      "location": "Park"
+      "location": "Metro"
     },
     {
-      "location": "Centrum handlowe"
+      "location": "Port"
     },
     {
-      "location": "Plaża"
+      "location": "Prom"
     },
     {
-      "location": "Muzeum"
+      "location": "Samolot"
     },
     {
-      "location": "Boisko"
+      "location": "Pociąg"
+    },
+    {
+      "location": "Autobus"
+    },
+    {
+      "location": "Taksówka"
     },
     {
       "location": "Szkoła"
     },
     {
+      "location": "Uniwersytet"
+    },
+    {
       "location": "Przedszkole"
+    },
+    {
+      "location": "Biblioteka"
+    },
+    {
+      "location": "Muzeum"
+    },
+    {
+      "location": "Galeria sztuki"
+    },
+    {
+      "location": "Teatr"
+    },
+    {
+      "location": "Kino"
+    },
+    {
+      "location": "Sala koncertowa"
+    },
+    {
+      "location": "Studio nagraniowe"
     },
     {
       "location": "Szpital"
     },
     {
+      "location": "Przychodnia"
+    },
+    {
+      "location": "Gabinet dentystyczny"
+    },
+    {
       "location": "Apteka"
     },
     {
-      "location": "Lotnisko"
+      "location": "Komisariat"
     },
     {
-      "location": "Dworzec"
+      "location": "Straż pożarna"
     },
     {
-      "location": "Stacja benzynowa"
+      "location": "Sąd"
+    },
+    {
+      "location": "Urząd miasta"
+    },
+    {
+      "location": "Poczta"
+    },
+    {
+      "location": "Bank"
     },
     {
       "location": "Restauracja"
@@ -2758,94 +2803,13 @@ export const DECK = {
       "location": "Kawiarnia"
     },
     {
-      "location": "Bar"
-    },
-    {
       "location": "Pub"
     },
     {
-      "location": "Kino"
+      "location": "Klub nocny"
     },
     {
-      "location": "Teatr"
-    },
-    {
-      "location": "Biblioteka"
-    },
-    {
-      "location": "Siłownia"
-    },
-    {
-      "location": "Basen"
-    },
-    {
-      "location": "Stadion"
-    },
-    {
-      "location": "Plac zabaw"
-    },
-    {
-      "location": "Zoo"
-    },
-    {
-      "location": "Aquapark"
-    },
-    {
-      "location": "Hotel"
-    },
-    {
-      "location": "Pensjonat"
-    },
-    {
-      "location": "Camping"
-    },
-    {
-      "location": "Góry"
-    },
-    {
-      "location": "Jezioro"
-    },
-    {
-      "location": "Rzeka"
-    },
-    {
-      "location": "Wieś"
-    },
-    {
-      "location": "Miasto"
-    },
-    {
-      "location": "Rynek"
-    },
-    {
-      "location": "Kościół"
-    },
-    {
-      "location": "Cmentarz"
-    },
-    {
-      "location": "Komisariat"
-    },
-    {
-      "location": "Więzienie"
-    },
-    {
-      "location": "Sąd"
-    },
-    {
-      "location": "Urząd"
-    },
-    {
-      "location": "Bank"
-    },
-    {
-      "location": "Poczta"
-    },
-    {
-      "location": "Sklep"
-    },
-    {
-      "location": "Supermarket"
+      "location": "Bar mleczny"
     },
     {
       "location": "Piekarnia"
@@ -2854,40 +2818,52 @@ export const DECK = {
       "location": "Cukiernia"
     },
     {
-      "location": "Salon fryzjerski"
+      "location": "Lodziarnia"
     },
     {
-      "location": "Warsztat"
+      "location": "Food truck"
     },
     {
-      "location": "Myjnia"
+      "location": "Supermarket"
     },
     {
-      "location": "Garaż"
+      "location": "Targowisko"
+    },
+    {
+      "location": "Centrum handlowe"
+    },
+    {
+      "location": "Sklep odzieżowy"
+    },
+    {
+      "location": "Sklep meblowy"
+    },
+    {
+      "location": "Sklep zoologiczny"
+    },
+    {
+      "location": "Warsztat samochodowy"
+    },
+    {
+      "location": "Myjnia samochodowa"
+    },
+    {
+      "location": "Stacja benzynowa"
     },
     {
       "location": "Magazyn"
     },
     {
-      "location": "Fabryka"
-    },
-    {
       "location": "Biuro"
     },
     {
-      "location": "Dom"
+      "location": "Fabryka"
     },
     {
-      "location": "Mieszkanie"
+      "location": "Plac budowy"
     },
     {
-      "location": "Ogród"
-    },
-    {
-      "location": "Działka"
-    },
-    {
-      "location": "Balkon"
+      "location": "Garaż"
     },
     {
       "location": "Piwnica"
@@ -2902,10 +2878,70 @@ export const DECK = {
       "location": "Łazienka"
     },
     {
-      "location": "Siłownia plenerowa"
+      "location": "Ogród"
+    },
+    {
+      "location": "Działka"
+    },
+    {
+      "location": "Hotel"
+    },
+    {
+      "location": "Hostel"
+    },
+    {
+      "location": "Schronisko górskie"
+    },
+    {
+      "location": "Pole namiotowe"
+    },
+    {
+      "location": "Kemping"
+    },
+    {
+      "location": "Dom weselny"
+    },
+    {
+      "location": "Sala bankietowa"
+    },
+    {
+      "location": "Kościół"
+    },
+    {
+      "location": "Cmentarz"
+    },
+    {
+      "location": "Kaplica"
+    },
+    {
+      "location": "Plaża"
+    },
+    {
+      "location": "Molo"
+    },
+    {
+      "location": "Jezioro"
+    },
+    {
+      "location": "Rzeka"
+    },
+    {
+      "location": "Basen"
+    },
+    {
+      "location": "Aquapark"
+    },
+    {
+      "location": "Sauna"
+    },
+    {
+      "location": "Siłownia"
     },
     {
       "location": "Kort tenisowy"
+    },
+    {
+      "location": "Stadion"
     },
     {
       "location": "Hala sportowa"
@@ -2920,318 +2956,198 @@ export const DECK = {
       "location": "Pole golfowe"
     },
     {
-      "location": "Tor wyścigowy"
+      "location": "Tor kartingowy"
     },
     {
       "location": "Stok narciarski"
     },
     {
-      "location": "Schronisko"
+      "location": "Park"
     },
     {
-      "location": "Plaża miejska"
+      "location": "Zoo"
     },
     {
-      "location": "Molo"
+      "location": "Ogród botaniczny"
     },
     {
-      "location": "Port"
+      "location": "Plac zabaw"
     },
     {
-      "location": "Marina"
+      "location": "Las"
     },
     {
-      "location": "Prom"
+      "location": "Góry"
     },
     {
-      "location": "Statek"
+      "location": "Jaskinia"
     },
     {
-      "location": "Pociąg"
+      "location": "Latarnia morska"
     },
     {
-      "location": "Autobus"
+      "location": "Zamek"
     },
     {
-      "location": "Tramwaj"
+      "location": "Pałac"
     },
     {
-      "location": "Metro"
+      "location": "Rynek miejski"
     },
     {
-      "location": "Taksówka"
+      "location": "Dworek"
     },
     {
-      "location": "Stacja kolejowa"
+      "location": "Skansen"
     },
     {
-      "location": "Przystanek"
-    },
-    {
-      "location": "Targ"
-    },
-    {
-      "location": "Bazar"
-    },
-    {
-      "location": "Galeria sztuki"
-    },
-    {
-      "location": "Sala koncertowa"
-    },
-    {
-      "location": "Klub nocny"
-    },
-    {
-      "location": "Dyskoteka"
+      "location": "Ruiny zamku"
     },
     {
       "location": "Wesele"
     },
     {
-      "location": "Impreza"
+      "location": "Festiwal muzyczny"
     },
     {
-      "location": "Festiwal"
+      "location": "Koncert plenerowy"
     },
     {
-      "location": "Kemping"
+      "location": "Dyskoteka"
     },
     {
-      "location": "Grill"
+      "location": "Escape room"
     },
     {
-      "location": "Restauracja fast food"
+      "location": "Kasyno"
     },
     {
-      "location": "Kebab"
+      "location": "Salon gier"
     },
     {
-      "location": "Lodziarnia"
+      "location": "Warsztat rowerowy"
     },
     {
-      "location": "Sklep zoologiczny"
-    },
-    {
-      "location": "Weterynarz"
-    },
-    {
-      "location": "Przychodnia"
-    },
-    {
-      "location": "Dentysta"
-    },
-    {
-      "location": "Salon kosmetyczny"
-    },
-    {
-      "location": "Spa"
-    },
-    {
-      "location": "Sauna"
+      "location": "Salon fryzjerski"
     }
   ],
   "spyQuestions": [
-    "Co można tam najczęściej usłyszeć?",
-    "Czy poszedłbyś tam w eleganckich ubraniach?",
-    "Czy można tam spotkać dzieci?",
-    "Czy bywają tam zwierzęta?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem?",
-    "Czy chciałbyś spędzić tam cały dzień?",
-    "Co może być tam najbardziej irytujące?",
-    "Czy trzeba tam czekać w kolejce?",
-    "Czy wypada tam jeść?",
-    "Czy można tam zasnąć?",
-    "Jakie zapachy mogą się tam pojawić?",
-    "Czy zabrałbyś tam telefon?",
-    "Czy można tam być głośno?",
-    "Czy to dobre miejsce na randkę?",
-    "Czy można tam spotkać obcych ludzi?",
-    "Czy trzeba mieć tam specjalny strój?",
-    "Co byłoby tam największym zaskoczeniem?",
-    "Czy można tam wejść z jedzeniem?",
-    "Czy chciałbyś tam pracować?",
-    "Czy łatwo się tam zgubić?",
-    "Czy można tam robić zdjęcia?",
-    "Czy przydałaby się tam gotówka?",
-    "Czy można tam spotkać celebrytę?",
-    "Co byłoby tam nie na miejscu?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą?",
-    "Czy można tam poznać kogoś nowego?",
-    "Czy zabrałbyś tam babcię?",
-    "Czy można tam się ubrudzić?",
-    "Czy wypada tam rozmawiać przez telefon?",
-    "Czy można tam coś zepsuć?",
-    "Czy trzeba tam zachowywać ciszę?",
-    "Co mogłoby cię tam rozśmieszyć?",
-    "Czy można tam spotkać kogoś po alkoholu?",
-    "Czy nadaje się na imprezę?",
-    "Czy chciałbyś tam wrócić?",
-    "Czy można tam coś wygrać?",
-    "Czy można tam płakać bez zwracania uwagi?",
-    "Czy to miejsce jest raczej drogie?",
-    "Czy można tam spotkać pracowników w uniformach?",
-    "Co zrobiłbyś tam jako pierwsze?",
-    "Co można tam najczęściej usłyszeć z przyjaciółmi?",
-    "Co można tam najczęściej usłyszeć samemu?",
-    "Co można tam najczęściej usłyszeć w środku nocy?",
-    "Co można tam najczęściej usłyszeć podczas wakacji?",
-    "Co można tam najczęściej usłyszeć w poniedziałek rano?",
-    "Co można tam najczęściej usłyszeć na pierwszej wizycie?",
-    "Czy poszedłbyś tam w eleganckich ubraniach z przyjaciółmi?",
-    "Czy poszedłbyś tam w eleganckich ubraniach samemu?",
-    "Czy poszedłbyś tam w eleganckich ubraniach w środku nocy?",
-    "Czy poszedłbyś tam w eleganckich ubraniach podczas wakacji?",
-    "Czy poszedłbyś tam w eleganckich ubraniach w poniedziałek rano?",
-    "Czy poszedłbyś tam w eleganckich ubraniach na pierwszej wizycie?",
-    "Czy można tam spotkać dzieci z przyjaciółmi?",
-    "Czy można tam spotkać dzieci samemu?",
-    "Czy można tam spotkać dzieci w środku nocy?",
-    "Czy można tam spotkać dzieci podczas wakacji?",
-    "Czy można tam spotkać dzieci w poniedziałek rano?",
-    "Czy można tam spotkać dzieci na pierwszej wizycie?",
-    "Czy bywają tam zwierzęta z przyjaciółmi?",
-    "Czy bywają tam zwierzęta samemu?",
-    "Czy bywają tam zwierzęta w środku nocy?",
-    "Czy bywają tam zwierzęta podczas wakacji?",
-    "Czy bywają tam zwierzęta w poniedziałek rano?",
-    "Czy bywają tam zwierzęta na pierwszej wizycie?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem z przyjaciółmi?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem samemu?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem w środku nocy?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem podczas wakacji?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem w poniedziałek rano?",
-    "Jakie dwie rzeczy kojarzą ci się z tym miejscem na pierwszej wizycie?",
-    "Czy chciałbyś spędzić tam cały dzień z przyjaciółmi?",
-    "Czy chciałbyś spędzić tam cały dzień samemu?",
-    "Czy chciałbyś spędzić tam cały dzień w środku nocy?",
-    "Czy chciałbyś spędzić tam cały dzień podczas wakacji?",
-    "Czy chciałbyś spędzić tam cały dzień w poniedziałek rano?",
-    "Czy chciałbyś spędzić tam cały dzień na pierwszej wizycie?",
-    "Co może być tam najbardziej irytujące z przyjaciółmi?",
-    "Co może być tam najbardziej irytujące samemu?",
-    "Co może być tam najbardziej irytujące w środku nocy?",
-    "Co może być tam najbardziej irytujące podczas wakacji?",
-    "Co może być tam najbardziej irytujące w poniedziałek rano?",
-    "Co może być tam najbardziej irytujące na pierwszej wizycie?",
-    "Czy trzeba tam czekać w kolejce z przyjaciółmi?",
-    "Czy trzeba tam czekać w kolejce samemu?",
-    "Czy trzeba tam czekać w kolejce w środku nocy?",
-    "Czy trzeba tam czekać w kolejce podczas wakacji?",
-    "Czy trzeba tam czekać w kolejce w poniedziałek rano?",
-    "Czy trzeba tam czekać w kolejce na pierwszej wizycie?",
-    "Czy wypada tam jeść z przyjaciółmi?",
-    "Czy wypada tam jeść samemu?",
-    "Czy wypada tam jeść w środku nocy?",
-    "Czy wypada tam jeść podczas wakacji?",
-    "Czy wypada tam jeść w poniedziałek rano?",
-    "Czy wypada tam jeść na pierwszej wizycie?",
-    "Czy można tam zasnąć z przyjaciółmi?",
-    "Czy można tam zasnąć samemu?",
-    "Czy można tam zasnąć w środku nocy?",
-    "Czy można tam zasnąć podczas wakacji?",
-    "Czy można tam zasnąć w poniedziałek rano?",
-    "Czy można tam zasnąć na pierwszej wizycie?",
-    "Jakie zapachy mogą się tam pojawić z przyjaciółmi?",
-    "Jakie zapachy mogą się tam pojawić samemu?",
-    "Jakie zapachy mogą się tam pojawić w środku nocy?",
-    "Jakie zapachy mogą się tam pojawić podczas wakacji?",
-    "Jakie zapachy mogą się tam pojawić w poniedziałek rano?",
-    "Jakie zapachy mogą się tam pojawić na pierwszej wizycie?",
-    "Czy zabrałbyś tam telefon z przyjaciółmi?",
-    "Czy zabrałbyś tam telefon samemu?",
-    "Czy zabrałbyś tam telefon w środku nocy?",
-    "Czy zabrałbyś tam telefon podczas wakacji?",
-    "Czy zabrałbyś tam telefon w poniedziałek rano?",
-    "Czy zabrałbyś tam telefon na pierwszej wizycie?",
-    "Czy można tam być głośno z przyjaciółmi?",
-    "Czy można tam być głośno samemu?",
-    "Czy można tam być głośno w środku nocy?",
-    "Czy można tam być głośno podczas wakacji?",
-    "Czy można tam być głośno w poniedziałek rano?",
-    "Czy można tam być głośno na pierwszej wizycie?",
-    "Czy to dobre miejsce na randkę z przyjaciółmi?",
-    "Czy to dobre miejsce na randkę samemu?",
-    "Czy to dobre miejsce na randkę w środku nocy?",
-    "Czy to dobre miejsce na randkę podczas wakacji?",
-    "Czy to dobre miejsce na randkę w poniedziałek rano?",
-    "Czy to dobre miejsce na randkę na pierwszej wizycie?",
-    "Czy można tam spotkać obcych ludzi z przyjaciółmi?",
-    "Czy można tam spotkać obcych ludzi samemu?",
-    "Czy można tam spotkać obcych ludzi w środku nocy?",
-    "Czy można tam spotkać obcych ludzi podczas wakacji?",
-    "Czy można tam spotkać obcych ludzi w poniedziałek rano?",
-    "Czy można tam spotkać obcych ludzi na pierwszej wizycie?",
-    "Czy trzeba mieć tam specjalny strój z przyjaciółmi?",
-    "Czy trzeba mieć tam specjalny strój samemu?",
-    "Czy trzeba mieć tam specjalny strój w środku nocy?",
-    "Czy trzeba mieć tam specjalny strój podczas wakacji?",
-    "Czy trzeba mieć tam specjalny strój w poniedziałek rano?",
-    "Czy trzeba mieć tam specjalny strój na pierwszej wizycie?",
-    "Co byłoby tam największym zaskoczeniem z przyjaciółmi?",
-    "Co byłoby tam największym zaskoczeniem samemu?",
-    "Co byłoby tam największym zaskoczeniem w środku nocy?",
-    "Co byłoby tam największym zaskoczeniem podczas wakacji?",
-    "Co byłoby tam największym zaskoczeniem w poniedziałek rano?",
-    "Co byłoby tam największym zaskoczeniem na pierwszej wizycie?",
-    "Czy można tam wejść z jedzeniem z przyjaciółmi?",
-    "Czy można tam wejść z jedzeniem samemu?",
-    "Czy można tam wejść z jedzeniem w środku nocy?",
-    "Czy można tam wejść z jedzeniem podczas wakacji?",
-    "Czy można tam wejść z jedzeniem w poniedziałek rano?",
-    "Czy można tam wejść z jedzeniem na pierwszej wizycie?",
-    "Czy chciałbyś tam pracować z przyjaciółmi?",
-    "Czy chciałbyś tam pracować samemu?",
-    "Czy chciałbyś tam pracować w środku nocy?",
-    "Czy chciałbyś tam pracować podczas wakacji?",
-    "Czy chciałbyś tam pracować w poniedziałek rano?",
-    "Czy chciałbyś tam pracować na pierwszej wizycie?",
-    "Czy łatwo się tam zgubić z przyjaciółmi?",
-    "Czy łatwo się tam zgubić samemu?",
-    "Czy łatwo się tam zgubić w środku nocy?",
-    "Czy łatwo się tam zgubić podczas wakacji?",
-    "Czy łatwo się tam zgubić w poniedziałek rano?",
-    "Czy łatwo się tam zgubić na pierwszej wizycie?",
-    "Czy można tam robić zdjęcia z przyjaciółmi?",
-    "Czy można tam robić zdjęcia samemu?",
-    "Czy można tam robić zdjęcia w środku nocy?",
-    "Czy można tam robić zdjęcia podczas wakacji?",
-    "Czy można tam robić zdjęcia w poniedziałek rano?",
-    "Czy można tam robić zdjęcia na pierwszej wizycie?",
-    "Czy przydałaby się tam gotówka z przyjaciółmi?",
-    "Czy przydałaby się tam gotówka samemu?",
-    "Czy przydałaby się tam gotówka w środku nocy?",
-    "Czy przydałaby się tam gotówka podczas wakacji?",
-    "Czy przydałaby się tam gotówka w poniedziałek rano?",
-    "Czy przydałaby się tam gotówka na pierwszej wizycie?",
-    "Czy można tam spotkać celebrytę z przyjaciółmi?",
-    "Czy można tam spotkać celebrytę samemu?",
-    "Czy można tam spotkać celebrytę w środku nocy?",
-    "Czy można tam spotkać celebrytę podczas wakacji?",
-    "Czy można tam spotkać celebrytę w poniedziałek rano?",
-    "Czy można tam spotkać celebrytę na pierwszej wizycie?",
-    "Co byłoby tam nie na miejscu z przyjaciółmi?",
-    "Co byłoby tam nie na miejscu samemu?",
-    "Co byłoby tam nie na miejscu w środku nocy?",
-    "Co byłoby tam nie na miejscu podczas wakacji?",
-    "Co byłoby tam nie na miejscu w poniedziałek rano?",
-    "Co byłoby tam nie na miejscu na pierwszej wizycie?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą z przyjaciółmi?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą samemu?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą w środku nocy?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą podczas wakacji?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą w poniedziałek rano?",
-    "Czy to miejsce kojarzy się bardziej z dniem czy nocą na pierwszej wizycie?",
-    "Czy można tam poznać kogoś nowego z przyjaciółmi?",
-    "Czy można tam poznać kogoś nowego samemu?",
-    "Czy można tam poznać kogoś nowego w środku nocy?",
-    "Czy można tam poznać kogoś nowego podczas wakacji?",
-    "Czy można tam poznać kogoś nowego w poniedziałek rano?",
-    "Czy można tam poznać kogoś nowego na pierwszej wizycie?",
-    "Czy zabrałbyś tam babcię z przyjaciółmi?",
-    "Czy zabrałbyś tam babcię samemu?",
-    "Czy zabrałbyś tam babcię w środku nocy?",
-    "Czy zabrałbyś tam babcię podczas wakacji?"
+    "Co robisz jako pierwsze po wejściu do tego miejsca?",
+    "Jaki dźwięk najbardziej pasuje do tego miejsca?",
+    "Co może sprawić, że trzeba będzie stąd szybko wyjść?",
+    "Jakiego przedmiotu raczej nie powinno tu zabraknąć?",
+    "Co byłoby tu najbardziej nie na miejscu?",
+    "Z kim najchętniej wybrałbyś się tutaj?",
+    "Jaki ubiór byłby tu najbardziej praktyczny?",
+    "Co może tu zająć najwięcej czasu?",
+    "Jaki zapach mógłby się tu unosić?",
+    "Co najłatwiej można tu zgubić?",
+    "Jakie zachowanie mogłoby tu zirytować innych?",
+    "Czy trzeba tu przestrzegać jakichś zasad? Jakich?",
+    "Co mogłoby cię tutaj zaskoczyć?",
+    "Jaki przedmiot najczęściej trzymałbyś tu w ręku?",
+    "Co byłoby najgorszą rzeczą, którą można tu zrobić?",
+    "Jak można tu najłatwiej narobić sobie kłopotów?",
+    "Co może być tutaj droższe, niż się spodziewasz?",
+    "Jakiego rodzaju osoba czułaby się tu najlepiej?",
+    "Co mogłoby zepsuć wizytę w tym miejscu?",
+    "Czy trzeba się tu wcześniej przygotować? W jaki sposób?",
+    "Co można tu robić, nie wydając pieniędzy?",
+    "Jaki dźwięk byłby tu sygnałem, że coś się dzieje?",
+    "Co najczęściej ludzie mają tu przy sobie?",
+    "Jakie obuwie sprawdziłoby się tu najlepiej?",
+    "Co mogłoby być tu powodem do reklamacji?",
+    "Jak długo przeciętnie można tu zostać?",
+    "Co byłoby tu oznaką, że ktoś się spieszy?",
+    "Jak można tu poznać, że ktoś jest pierwszy raz?",
+    "Co najłatwiej mogłoby tu wywołać kłótnię?",
+    "Jaki zawód najbardziej kojarzy ci się z tym miejscem?",
+    "Co warto mieć przy sobie, zanim się tu wejdzie?",
+    "Co może tu wymagać okazania dokumentu?",
+    "Jakiego pytania nie chciałbyś tu usłyszeć?",
+    "Co mogłoby tu być zamknięte albo niedostępne?",
+    "Jaki widok byłby tutaj zupełnie normalny?",
+    "Co mogłoby tu przestraszyć dziecko?",
+    "Jak można tu poznać, że ktoś jest niezadowolony?",
+    "Co najczęściej wymaga tu naprawy?",
+    "Jaki przedmiot byłby tu zupełnie zbędny?",
+    "Co mogłoby tu wymagać rezerwacji?",
+    "Jaką usługę można by tu dodatkowo zaoferować?",
+    "Co byłoby tu powodem do pośpiechu?",
+    "Jakie miejsce w środku byłoby najważniejsze?",
+    "Co może tu najbardziej przeszkadzać w skupieniu?",
+    "Jak można tu spędzić czas, gdy trzeba na kogoś czekać?",
+    "Co mogłoby świadczyć o tym, że miejsce jest zatłoczone?",
+    "Jaki przedmiot najłatwiej zostawić tu przez roztargnienie?",
+    "Co może tu wymagać specjalnego pozwolenia?",
+    "Jakie zachowanie od razu zwróciłoby uwagę obsługi?",
+    "Co byłoby tu dobrym powodem do świętowania?",
+    "Co może tu pójść niezgodnie z planem?",
+    "Jakiego rodzaju hałas byłby tu najbardziej typowy?",
+    "Co może tu być ograniczone do określonych osób?",
+    "Co zrobiłbyś, gdyby nagle zabrakło prądu?",
+    "Jaki element wyposażenia jest tu szczególnie ważny?",
+    "Co mogłoby tu być śliskie albo niebezpieczne?",
+    "Jak można tu rozpoznać pracownika?",
+    "Co najczęściej trzeba tu podpisać?",
+    "Jakie pytanie zadałbyś osobie, która tu pracuje?",
+    "Co mogłoby tu wymagać cierpliwości?",
+    "Jaki błąd najłatwiej popełnić w tym miejscu?",
+    "Co byłoby tu najbardziej nietypowym prezentem?",
+    "Jak można tu komuś niechcący przeszkodzić?",
+    "Co powinno się tu robić ostrożnie?",
+    "Jaki element tego miejsca mógłby być bardzo stary?",
+    "Co mogłoby tu być jednorazowego użytku?",
+    "Jakie urządzenie byłoby tu najbardziej przydatne?",
+    "Co może tu wydawać nieprzyjemny dźwięk?",
+    "Co byłoby tu oznaką luksusu?",
+    "Jak można tu rozpoznać osobę, która zna to miejsce?",
+    "Co mogłoby tu być niespodziewanie zimne?",
+    "Co mogłoby tu być niespodziewanie gorące?",
+    "Jakiego rodzaju zapomnienie mogłoby tu sprawić problem?",
+    "Co zrobiłbyś, gdybyś zauważył coś podejrzanego?",
+    "Jaki przedmiot mógłby tu być objęty zakazem?",
+    "Co mogłoby tu wymagać ochrony?",
+    "Jakie zwierzę byłoby tu najmniej mile widziane?",
+    "Co można tu łatwo pomylić?",
+    "Co byłoby tu oznaką dobrego przygotowania?",
+    "Jaki szczegół zdradza, że ktoś się tu zna na rzeczy?",
+    "Co mogłoby tu być źródłem nieporozumienia?",
+    "Co można tu zrobić szybciej, niż się wydaje?",
+    "Co najtrudniej byłoby tu zorganizować?",
+    "Jakie zadanie powierzyłbyś tu nowej osobie?",
+    "Co mogłoby tu wymagać pomocy drugiej osoby?",
+    "Co byłoby tu najbardziej niewygodne?",
+    "Jakie miejsce wolałbyś tu omijać?",
+    "Co może tu świadczyć o wysokim standardzie?",
+    "Jaki przedmiot byłby tu najcenniejszy?",
+    "Co można tu usłyszeć, zanim jeszcze zobaczy się to miejsce?",
+    "Co mogłoby tu wywołać alarm?",
+    "Jak można tu najłatwiej stracić orientację?",
+    "Co byłoby tu oznaką awarii?",
+    "Jaką rzecz najchętniej zabrałbyś stąd ze sobą?",
+    "Co mogłoby tu być dostępne tylko dla personelu?",
+    "Jaki element tego miejsca wymaga regularnego sprzątania?",
+    "Co może tu być powodem do dumy?",
+    "Jakie zachowanie uznałbyś tu za niebezpieczne?",
+    "Co najłatwiej mogłoby tu przyciągnąć uwagę?",
+    "Jakie pytanie zadałbyś komuś, kto właśnie stąd wychodzi?",
+    "Co byłoby tu najtrudniejsze dla osoby nieśmiałej?",
+    "Jaki przedmiot mógłby tu uratować sytuację?",
+    "Co mogłoby tu być zupełnie inne, niż wygląda z zewnątrz?",
+    "Jak można tu rozpoznać, że coś jest nieczynne?",
+    "Co byłoby tu powodem, żeby wezwać pomoc?",
+    "Co może tu wymagać precyzji?",
+    "Jaką jedną rzecz zmieniłbyś w tym miejscu?",
+    "Co mogłoby tu być najbardziej męczące?",
+    "Co może tu zająć więcej miejsca, niż powinno?",
+    "Jakie zadanie byłoby tu najnudniejsze?",
+    "Co najczęściej trzeba tu sprawdzać?",
+    "Co byłoby tu dobrym tematem do rozmowy?",
+    "Jak można tu poznać, że ktoś jest zdenerwowany?",
+    "Co mogłoby tu być powodem do dumy dla pracownika?",
+    "Jaka rzecz byłaby tu najbardziej niepraktyczna?",
+    "Co powinno się tu zrobić przed wyjściem?"
   ],
   "gra_na_p": [
     {
@@ -16604,5 +16520,5 @@ export const DECK = {
   ]
 };
 
-const EXPECTED_COUNTS = { marilyn: 300, spy: 109, spyQuestions: 200, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
+const EXPECTED_COUNTS = { marilyn: 300, spy: 109, spyQuestions: 116, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
 for (const [poolName, expected] of Object.entries(EXPECTED_COUNTS)) { if (!Array.isArray(DECK[poolName]) || DECK[poolName].length !== expected) throw new Error(`Nieprawidłowa pula ${poolName}: oczekiwano ${expected}, otrzymano ${DECK[poolName]?.length ?? 0}`); }

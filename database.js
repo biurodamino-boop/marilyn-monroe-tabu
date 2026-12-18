@@ -1,73 +1,50 @@
-// Zero Presji Show — rozbudowana zewnętrzna baza treści gry
-// Zachowano nazwy pul i strukturę pól używaną przez index.html.
-// Pula spyQuestions zawiera pełne 200 pytań; pole question w spy
-// zapewnia zgodność ze starszą logiką losowania lokalizacji.
-
+// Zero Presji Show — osobna baza haseł i pytań.
 export const DECK = {
   "marilyn": [
     {
       "word": "Robert Lewandowski",
       "forbidden": [
-        "Bayern",
+        "piłka nożna",
         "Barcelona",
-        "napastnik"
-      ]
+        "Bayern"
+      ],
+      "category": "pl"
     },
     {
       "word": "Iga Świątek",
       "forbidden": [
-        "Raszyn",
+        "tenis",
         "Roland Garros",
-        "kort"
-      ]
-    },
-    {
-      "word": "Kylian Mbappé",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Cristiano Ronaldo",
-      "forbidden": [
-        "Al-Nassr",
-        "Siuuu",
-        "Portugalczyk"
-      ]
-    },
-    {
-      "word": "Lionel Messi",
-      "forbidden": [
-        "Argentyna",
-        "Inter Miami",
-        "Złota Piłka"
-      ]
-    },
-    {
-      "word": "Robert Kubica",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
+        "Raszyn"
+      ],
+      "category": "pl"
     },
     {
       "word": "Adam Małysz",
       "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
+        "skoki narciarskie",
+        "Orzeł z Wisły",
+        "Dakar"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Robert Kubica",
+      "forbidden": [
+        "Formuła 1",
+        "wypadek",
+        "rajdy"
+      ],
+      "category": "pl"
     },
     {
       "word": "Kamil Stoch",
       "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
+        "skoki narciarskie",
+        "Ząb",
+        "olimpiada"
+      ],
+      "category": "pl"
     },
     {
       "word": "Dawid Kubacki",
@@ -75,7 +52,161 @@ export const DECK = {
         "stadion",
         "medal",
         "rekord"
-      ]
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Mariusz Pudzianowski",
+      "forbidden": [
+        "strongman",
+        "Pudzian",
+        "MMA"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Andrzej Gołota",
+      "forbidden": [
+        "boks",
+        "nokaut",
+        "waga ciężka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Joanna Jędrzejczyk",
+      "forbidden": [
+        "UFC",
+        "MMA",
+        "boks"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jan Błachowicz",
+      "forbidden": [
+        "UFC",
+        "MMA",
+        "polskie siły"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Justyna Kowalczyk",
+      "forbidden": [
+        "biegi narciarskie",
+        "narty",
+        "olimpiada"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Agnieszka Radwańska",
+      "forbidden": [
+        "tenis",
+        "Wimbledon",
+        "krakowianka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Bartosz Kurek",
+      "forbidden": [
+        "siatkówka",
+        "atakujący",
+        "reprezentacja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Wilfredo León",
+      "forbidden": [
+        "siatkówka",
+        "Kuba",
+        "zagrywka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Zbigniew Boniek",
+      "forbidden": [
+        "piłka nożna",
+        "PZPN",
+        "Juventus"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Grzegorz Krychowiak",
+      "forbidden": [
+        "piłka nożna",
+        "Sevilla",
+        "moda"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Wojciech Szczęsny",
+      "forbidden": [
+        "bramkarz",
+        "Juventus",
+        "Arsenal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jakub Błaszczykowski",
+      "forbidden": [
+        "Błaszczykowski",
+        "Borussia Dortmund",
+        "reprezentacja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Kamil Glik",
+      "forbidden": [
+        "obrońca",
+        "Monaco",
+        "piłka nożna"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Piotr Żyła",
+      "forbidden": [
+        "skoki narciarskie",
+        "Wewiór",
+        "Wisła"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Otylia Jędrzejczak",
+      "forbidden": [
+        "pływanie",
+        "motylkowy",
+        "olimpijka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Marcin Gortat",
+      "forbidden": [
+        "NBA",
+        "koszykówka",
+        "Washington Wizards"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Szymon Marciniak",
+      "forbidden": [
+        "sędzia",
+        "finał mundialu",
+        "piłka nożna"
+      ],
+      "category": "pl"
     },
     {
       "word": "Ewa Swoboda",
@@ -83,591 +214,62 @@ export const DECK = {
         "trening",
         "drużyna",
         "boisko"
-      ]
+      ],
+      "category": "pl"
     },
     {
-      "word": "Aryna Sabalenka",
+      "word": "Anita Włodarczyk",
       "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Rafael Nadal",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Novak Djoković",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Carlos Alcaraz",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Serena Williams",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Naomi Osaka",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "LeBron James",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Michael Jordan",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Stephen Curry",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Shaquille O’Neal",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Mike Tyson",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Muhammad Ali",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Conor McGregor",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Floyd Mayweather",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Usain Bolt",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Michael Phelps",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Lewis Hamilton",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Max Verstappen",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Fernando Alonso",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Lando Norris",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Tiger Woods",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "David Beckham",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Zlatan Ibrahimović",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Erling Haaland",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Jude Bellingham",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Harry Kane",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Neymar",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Vinícius Júnior",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Wayne Rooney",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Marta",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Alexia Putellas",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Agnieszka Radwańska",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Justyna Kowalczyk",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Andrzej Gołota",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Mariusz Pudzianowski",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Joanna Jędrzejczyk",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Jan Błachowicz",
-      "forbidden": [
-        "kibice",
-        "zawody",
-        "sezon"
-      ]
-    },
-    {
-      "word": "Israel Adesanya",
-      "forbidden": [
-        "puchar",
-        "zwycięstwo",
-        "mecz"
-      ]
-    },
-    {
-      "word": "Tyson Fury",
-      "forbidden": [
-        "stadion",
-        "medal",
-        "rekord"
-      ]
-    },
-    {
-      "word": "Anthony Joshua",
-      "forbidden": [
-        "trening",
-        "drużyna",
-        "boisko"
-      ]
-    },
-    {
-      "word": "Taylor Swift",
-      "forbidden": [
-        "Eras Tour",
-        "Swifties",
-        "Shake It Off"
-      ]
-    },
-    {
-      "word": "Beyoncé",
-      "forbidden": [
-        "Destiny’s Child",
-        "Single Ladies",
-        "BeyHive"
-      ]
-    },
-    {
-      "word": "Rihanna",
-      "forbidden": [
-        "Fenty",
-        "Umbrella",
-        "Barbados"
-      ]
-    },
-    {
-      "word": "Shakira",
-      "forbidden": [
-        "Waka Waka",
-        "Kolumbia",
-        "biodra"
-      ]
-    },
-    {
-      "word": "Adele",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Lady Gaga",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Dua Lipa",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Billie Eilish",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Ariana Grande",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Miley Cyrus",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Madonna",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Britney Spears",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Justin Bieber",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Ed Sheeran",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Harry Styles",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "The Weeknd",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Drake",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Eminem",
-      "forbidden": [
-        "Slim Shady",
-        "Detroit",
-        "Lose Yourself"
-      ]
-    },
-    {
-      "word": "Snoop Dogg",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Jay-Z",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Kendrick Lamar",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Kanye West",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Post Malone",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Bruno Mars",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Bad Bunny",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Jennifer Lopez",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Selena Gomez",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Ryszard Riedel",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
+        "młot",
+        "lekkoatletyka",
+        "olimpijka"
+      ],
+      "category": "pl"
     },
     {
       "word": "Dawid Podsiadło",
       "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
+        "muzyka",
+        "Małomiasteczkowy",
+        "koncert"
+      ],
+      "category": "pl"
     },
     {
       "word": "Sanah",
       "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
+        "Szampan",
+        "muzyka",
+        "skrzydła"
+      ],
+      "category": "pl"
     },
     {
       "word": "Doda",
       "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
+        "Virgin",
+        "Dorota",
+        "koncert"
+      ],
+      "category": "pl"
     },
     {
       "word": "Maryla Rodowicz",
       "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
+        "Sylwester",
+        "Małgośka",
+        "estrada"
+      ],
+      "category": "pl"
     },
     {
       "word": "Michał Wiśniewski",
       "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
+        "Ich Troje",
+        "czerwone włosy",
+        "Powiedz"
+      ],
+      "category": "pl"
     },
     {
       "word": "Krzysztof Zalewski",
@@ -675,39 +277,44 @@ export const DECK = {
         "teledysk",
         "płyta",
         "album"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Quebonafide",
       "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
+        "rap",
+        "Tamagotchi",
+        "Egzotyka"
+      ],
+      "category": "pl"
     },
     {
       "word": "Taco Hemingway",
       "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
+        "rap",
+        "Trójkąt warszawski",
+        "Marmur"
+      ],
+      "category": "pl"
     },
     {
       "word": "Mata",
       "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
+        "Patointeligencja",
+        "rap",
+        "MC Donald"
+      ],
+      "category": "pl"
     },
     {
       "word": "Bedoes",
       "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
+        "rap",
+        "SBM",
+        "05:05"
+      ],
+      "category": "pl"
     },
     {
       "word": "Young Leosia",
@@ -715,7 +322,8 @@ export const DECK = {
         "koncert",
         "piosenka",
         "mikrofon"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Kizo",
@@ -723,7 +331,8 @@ export const DECK = {
         "scena",
         "trasa",
         "wokal"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Bambi",
@@ -731,15 +340,17 @@ export const DECK = {
         "refren",
         "hit",
         "festiwal"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Mrozu",
       "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
+        "Złoto",
+        "muzyka",
+        "wiatr"
+      ],
+      "category": "pl"
     },
     {
       "word": "Andrzej Piaseczny",
@@ -747,7 +358,8 @@ export const DECK = {
         "koncert",
         "piosenka",
         "mikrofon"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Margaret",
@@ -755,7 +367,8 @@ export const DECK = {
         "scena",
         "trasa",
         "wokal"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Sylwia Grzeszczak",
@@ -763,7 +376,8 @@ export const DECK = {
         "refren",
         "hit",
         "festiwal"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Kasia Nosowska",
@@ -771,351 +385,44 @@ export const DECK = {
         "teledysk",
         "płyta",
         "album"
-      ]
-    },
-    {
-      "word": "Freddie Mercury",
-      "forbidden": [
-        "Queen",
-        "Zanzibar",
-        "Live Aid"
-      ]
-    },
-    {
-      "word": "Michael Jackson",
-      "forbidden": [
-        "Moonwalk",
-        "Thriller",
-        "Neverland"
-      ]
-    },
-    {
-      "word": "Prince",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "David Bowie",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Elvis Presley",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Whitney Houston",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Amy Winehouse",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Tina Turner",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Kurt Cobain",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Chester Bennington",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Avicii",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Tupac Shakur",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "The Notorious B.I.G.",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Ozzy Osbourne",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Bono",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Sting",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Mick Jagger",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Paul McCartney",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "John Lennon",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "George Michael",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Andrea Bocelli",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Celine Dion",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Enrique Iglesias",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Pitbull",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Ricky Martin",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Chris Brown",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Usher",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "50 Cent",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Lil Wayne",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Travis Scott",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Doja Cat",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Lana Del Rey",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "Olivia Rodrigo",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Rosalía",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Karol G",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
-    },
-    {
-      "word": "Anitta",
-      "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
-    },
-    {
-      "word": "J Balvin",
-      "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
-    },
-    {
-      "word": "Daddy Yankee",
-      "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
-    },
-    {
-      "word": "Luis Fonsi",
-      "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
+      ],
+      "category": "pl"
     },
     {
       "word": "Agnieszka Chylińska",
       "forbidden": [
-        "teledysk",
-        "płyta",
-        "album"
-      ]
+        "O.N.A.",
+        "Mam zły dzień",
+        "rock"
+      ],
+      "category": "pl"
     },
     {
       "word": "Edyta Górniak",
       "forbidden": [
-        "koncert",
-        "piosenka",
-        "mikrofon"
-      ]
+        "Eurowizja",
+        "To nie ja",
+        "diva"
+      ],
+      "category": "pl"
     },
     {
       "word": "Kora",
       "forbidden": [
-        "scena",
-        "trasa",
-        "wokal"
-      ]
+        "Maanam",
+        "Boskie Buenos",
+        "rock"
+      ],
+      "category": "pl"
     },
     {
       "word": "Zbigniew Wodecki",
       "forbidden": [
-        "refren",
-        "hit",
-        "festiwal"
-      ]
+        "Pszczółka Maja",
+        "trąbka",
+        "Chałupy"
+      ],
+      "category": "pl"
     },
     {
       "word": "Czesław Niemen",
@@ -1123,7 +430,1169 @@ export const DECK = {
         "teledysk",
         "płyta",
         "album"
-      ]
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Krzysztof Krawczyk",
+      "forbidden": [
+        "Parostatek",
+        "młodość",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ryszard Riedel",
+      "forbidden": [
+        "Dżem",
+        "Whisky",
+        "Rysiek"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ralph Kaminski",
+      "forbidden": [
+        "Bal u Rafała",
+        "makijaż",
+        "muzyka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Vito Bambino",
+      "forbidden": [
+        "Bitamina",
+        "Podróż",
+        "muzyka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Edyta Bartosiewicz",
+      "forbidden": [
+        "Sen",
+        "Jenny",
+        "rock"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Kayah",
+      "forbidden": [
+        "Testosteron",
+        "Bregović",
+        "Fleciki"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Natalia Kukulska",
+      "forbidden": [
+        "Puszek Okruszek",
+        "Anna Jantar",
+        "muzyka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ewelina Lisowska",
+      "forbidden": [
+        "W stronę słońca",
+        "X Factor",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Roksana Węgiel",
+      "forbidden": [
+        "Eurowizja Junior",
+        "Anyone I Want to Be",
+        "Roxie"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Viki Gabor",
+      "forbidden": [
+        "Superhero",
+        "Eurowizja Junior",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Dawid Kwiatkowski",
+      "forbidden": [
+        "Taniec z gwiazdami",
+        "muzyka",
+        "Idol"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Edyta Herbuś",
+      "forbidden": [
+        "taniec",
+        "aktorstwo",
+        "telewizja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Małgorzata Rozenek",
+      "forbidden": [
+        "Perfekcyjna Pani Domu",
+        "Majdan",
+        "TVN"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Magda Gessler",
+      "forbidden": [
+        "kuchnia",
+        "Kuchenne rewolucje",
+        "restauracja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Kuba Wojewódzki",
+      "forbidden": [
+        "talk-show",
+        "kanapa",
+        "TVN"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Szymon Majewski",
+      "forbidden": [
+        "Szymon Majewski Show",
+        "radio",
+        "kabaret"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Marcin Prokop",
+      "forbidden": [
+        "Dzień Dobry TVN",
+        "wzrost",
+        "telewizja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Dorota Wellman",
+      "forbidden": [
+        "Dzień Dobry TVN",
+        "prowadząca",
+        "Marcin Prokop"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Katarzyna Cichopek",
+      "forbidden": [
+        "M jak miłość",
+        "Maciej Kurzajewski",
+        "aktorstwo"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Maciej Kurzajewski",
+      "forbidden": [
+        "Pytanie na śniadanie",
+        "Katarzyna Cichopek",
+        "dziennikarz"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Krzysztof Ibisz",
+      "forbidden": [
+        "teleturniej",
+        "Polsat",
+        "młody wygląd"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Filip Chajzer",
+      "forbidden": [
+        "telewizja",
+        "Dzień Dobry TVN",
+        "reporter"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Karol Strasburger",
+      "forbidden": [
+        "Familiada",
+        "suchar",
+        "prowadzący"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Tomasz Kammel",
+      "forbidden": [
+        "teleturniej",
+        "Pytanie na śniadanie",
+        "prezenter"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Robert Makłowicz",
+      "forbidden": [
+        "kuchnia",
+        "podróże",
+        "kucharz"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Wojciech Mann",
+      "forbidden": [
+        "Trójka",
+        "Szansa na sukces",
+        "radio"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Tadeusz Sznuk",
+      "forbidden": [
+        "Jeden z dziesięciu",
+        "teleturniej",
+        "prowadzący"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jerzy Owsiak",
+      "forbidden": [
+        "WOŚP",
+        "wielka orkiestra",
+        "finał"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Wielki Bu",
+      "forbidden": [
+        "FAME MMA",
+        "konflikt",
+        "internet"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Friz",
+      "forbidden": [
+        "Ekipa",
+        "YouTube",
+        "Wersow"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Wersow",
+      "forbidden": [
+        "Friz",
+        "Ekipa",
+        "YouTube"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ekipa",
+      "forbidden": [
+        "Friz",
+        "YouTube",
+        "lody"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Blowek",
+      "forbidden": [
+        "YouTube",
+        "Minecraft",
+        "wideo"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Rezi",
+      "forbidden": [
+        "YouTube",
+        "challenge",
+        "internet"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Stuu",
+      "forbidden": [
+        "Team X",
+        "YouTube",
+        "Pandora Gate"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Książulo",
+      "forbidden": [
+        "jedzenie",
+        "testy",
+        "restauracje"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Łatwogang",
+      "forbidden": [
+        "internet",
+        "stream",
+        "challenge"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Gimper",
+      "forbidden": [
+        "YouTube",
+        "Twitch",
+        "internet"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Maffashion",
+      "forbidden": [
+        "moda",
+        "blogerka",
+        "stylizacje"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jessica Mercedes",
+      "forbidden": [
+        "moda",
+        "blog",
+        "influencerka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Julia Wieniawa",
+      "forbidden": [
+        "aktorstwo",
+        "piosenki",
+        "serial"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Michał Szpak",
+      "forbidden": [
+        "X Factor",
+        "wokal",
+        "włosy"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Michał Żebrowski",
+      "forbidden": [
+        "Ogniem i mieczem",
+        "aktor",
+        "Teatr 6. piętro"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Cezary Pazura",
+      "forbidden": [
+        "13 posterunek",
+        "aktor",
+        "komedia"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Tomasz Karolak",
+      "forbidden": [
+        "Rodzinka.pl",
+        "aktor",
+        "Viva La Vida"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Piotr Adamczyk",
+      "forbidden": [
+        "Karol Wojtyła",
+        "aktor",
+        "Listy do M."
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Maciej Stuhr",
+      "forbidden": [
+        "aktor",
+        "komedia",
+        "film"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Borys Szyc",
+      "forbidden": [
+        "aktor",
+        "serial",
+        "film"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Andrzej Grabowski",
+      "forbidden": [
+        "Ferdek",
+        "Świat według Kiepskich",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Artur Żmijewski",
+      "forbidden": [
+        "Ojciec Mateusz",
+        "ksiądz",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Marcin Dorociński",
+      "forbidden": [
+        "Pitbull",
+        "aktor",
+        "film"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Bogusław Linda",
+      "forbidden": [
+        "Psy",
+        "Franz Maurer",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Janusz Gajos",
+      "forbidden": [
+        "Czterej pancerni",
+        "aktor",
+        "Janek"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Robert Więckiewicz",
+      "forbidden": [
+        "Wałęsa",
+        "Vinci",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Tomasz Kot",
+      "forbidden": [
+        "Bogowie",
+        "aktor",
+        "film"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Dawid Ogrodnik",
+      "forbidden": [
+        "Chce się żyć",
+        "aktor",
+        "Ostatnia rodzina"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Bartosz Bielenia",
+      "forbidden": [
+        "Boże Ciało",
+        "aktor",
+        "Oscar"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Agata Kulesza",
+      "forbidden": [
+        "Ida",
+        "aktor",
+        "Oscar"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Joanna Kulig",
+      "forbidden": [
+        "Zimna wojna",
+        "aktor",
+        "Hollywood"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Agnieszka Dygant",
+      "forbidden": [
+        "Niania",
+        "Prawo Agaty",
+        "aktorka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Małgorzata Kożuchowska",
+      "forbidden": [
+        "Hanka Mostowiak",
+        "M jak miłość",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Katarzyna Figura",
+      "forbidden": [
+        "Pociąg do Hollywood",
+        "aktor",
+        "film"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Danuta Stenka",
+      "forbidden": [
+        "Nigdy w życiu",
+        "aktor",
+        "teatr"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Krystyna Janda",
+      "forbidden": [
+        "aktor",
+        "teatr",
+        "Kobieta samotna"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Grażyna Torbicka",
+      "forbidden": [
+        "Kocham kino",
+        "festiwal w Cannes",
+        "prezenterka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Anna Mucha",
+      "forbidden": [
+        "M jak miłość",
+        "aktor",
+        "Julek"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Barbara Kurdej-Szatan",
+      "forbidden": [
+        "M jak miłość",
+        "reklama",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Maja Ostaszewska",
+      "forbidden": [
+        "Kasia",
+        "aktor",
+        "teatr"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Magdalena Cielecka",
+      "forbidden": [
+        "Belfer",
+        "aktor",
+        "teatr"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Olga Tokarczuk",
+      "forbidden": [
+        "Nobel",
+        "pisarka",
+        "Księgi Jakubowe"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Andrzej Sapkowski",
+      "forbidden": [
+        "Wiedźmin",
+        "pisarz",
+        "Geralt"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Remigiusz Mróz",
+      "forbidden": [
+        "kryminał",
+        "pisarz",
+        "Chyłka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Rafał Trzaskowski",
+      "forbidden": [
+        "Warszawa",
+        "prezydent miasta",
+        "polityka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Andrzej Duda",
+      "forbidden": [
+        "prezydent",
+        "Pałac Prezydencki",
+        "kadencja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Donald Tusk",
+      "forbidden": [
+        "premier",
+        "PO",
+        "Bruksela"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jarosław Kaczyński",
+      "forbidden": [
+        "PiS",
+        "kot",
+        "Nowogrodzka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Sławomir Mentzen",
+      "forbidden": [
+        "Konfederacja",
+        "piwo",
+        "polityka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Robert Biedroń",
+      "forbidden": [
+        "polityka",
+        "Wiosna",
+        "Słupsk"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Szymon Hołownia",
+      "forbidden": [
+        "Sejm",
+        "marszałek",
+        "Polska 2050"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Włodzimierz Czarzasty",
+      "forbidden": [
+        "Lewica",
+        "Sejm",
+        "polityka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Lech Wałęsa",
+      "forbidden": [
+        "Solidarność",
+        "Nobel",
+        "wąsy"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Mateusz Morawiecki",
+      "forbidden": [
+        "premier",
+        "PiS",
+        "bank"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Jurek Owsiak",
+      "forbidden": [
+        "WOŚP",
+        "Przystanek Woodstock",
+        "finał"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Katarzyna Nosowska",
+      "forbidden": [
+        "Hey",
+        "A ja żem jej powiedziała",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Cezary Żak",
+      "forbidden": [
+        "Ranczo",
+        "Kusy",
+        "aktor"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Kabaret Ani Mru-Mru",
+      "forbidden": [
+        "kabaret",
+        "skecze",
+        "Lublin"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Kabaret Moralnego Niepokoju",
+      "forbidden": [
+        "kabaret",
+        "Robert Górski",
+        "skecze"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Abstrachuje",
+      "forbidden": [
+        "YouTube",
+        "skecze",
+        "internet"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Karol Wiśniewski",
+      "forbidden": [
+        "Friz",
+        "YouTube",
+        "Ekipa"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Sylwester Wardęga",
+      "forbidden": [
+        "S.A. Wardega",
+        "pies-pająk",
+        "YouTube"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Łukasz Jakóbiak",
+      "forbidden": [
+        "20m2",
+        "wywiad",
+        "internet"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Natalia Siwiec",
+      "forbidden": [
+        "Euro 2012",
+        "modelka",
+        "celebrytka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Anna Lewandowska",
+      "forbidden": [
+        "fitness",
+        "dieta",
+        "Robert"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ewa Chodakowska",
+      "forbidden": [
+        "fitness",
+        "trening",
+        "skalpel"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Robert Burneika",
+      "forbidden": [
+        "Hardkorowy Koksu",
+        "kulturystyka",
+        "siłownia"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Agnieszka Woźniak-Starak",
+      "forbidden": [
+        "prezenterka",
+        "TVN",
+        "telewizja"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Katarzyna Dowbor",
+      "forbidden": [
+        "Nasz nowy dom",
+        "Polsat",
+        "prowadząca"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Ewa Drzyzga",
+      "forbidden": [
+        "Rozmowy w toku",
+        "Dzień Dobry TVN",
+        "dziennikarka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Monika Olejnik",
+      "forbidden": [
+        "Kropka nad i",
+        "wywiady",
+        "dziennikarka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Justyna Steczkowska",
+      "forbidden": [
+        "Dziewczyna szamana",
+        "Eurowizja",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Beata Kozidrak",
+      "forbidden": [
+        "Bajm",
+        "Biała armia",
+        "wokal"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Paweł Domagała",
+      "forbidden": [
+        "Weź nie pytaj",
+        "aktor",
+        "muzyka"
+      ],
+      "category": "pl"
+    },
+    {
+      "word": "Taylor Swift",
+      "forbidden": [
+        "Eras Tour",
+        "Shake It Off",
+        "Swifties"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Beyoncé",
+      "forbidden": [
+        "Destiny’s Child",
+        "Single Ladies",
+        "Queen B"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Rihanna",
+      "forbidden": [
+        "Umbrella",
+        "Fenty",
+        "Barbados"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Shakira",
+      "forbidden": [
+        "Waka Waka",
+        "taniec brzucha",
+        "Kolumbia"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Adele",
+      "forbidden": [
+        "Hello",
+        "Skyfall",
+        "głos"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Lady Gaga",
+      "forbidden": [
+        "Poker Face",
+        "Born This Way",
+        "dziwne stroje"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Dua Lipa",
+      "forbidden": [
+        "Levitating",
+        "dance",
+        "kosowo"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Billie Eilish",
+      "forbidden": [
+        "Bad Guy",
+        "zielone włosy",
+        "Grammy"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Ariana Grande",
+      "forbidden": [
+        "7 Rings",
+        "kucyk",
+        "Nickelodeon"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Madonna",
+      "forbidden": [
+        "Królowa Popu",
+        "Like a Virgin",
+        "Vogue"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Britney Spears",
+      "forbidden": [
+        "scena",
+        "trasa",
+        "wokal"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Justin Bieber",
+      "forbidden": [
+        "Baby",
+        "Beliebers",
+        "Kanada"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Ed Sheeran",
+      "forbidden": [
+        "Shape of You",
+        "gitara",
+        "Perfect"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Harry Styles",
+      "forbidden": [
+        "One Direction",
+        "Watermelon Sugar",
+        "wokal"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "The Weeknd",
+      "forbidden": [
+        "Blinding Lights",
+        "XO",
+        "kanadyjski wokalista"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Drake",
+      "forbidden": [
+        "rap",
+        "Toronto",
+        "Hotline Bling"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Eminem",
+      "forbidden": [
+        "Slim Shady",
+        "Lose Yourself",
+        "rap"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Snoop Dogg",
+      "forbidden": [
+        "rap",
+        "Dre",
+        "pies"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Jay-Z",
+      "forbidden": [
+        "scena",
+        "trasa",
+        "wokal"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Kendrick Lamar",
+      "forbidden": [
+        "refren",
+        "hit",
+        "festiwal"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Kanye West",
+      "forbidden": [
+        "teledysk",
+        "płyta",
+        "album"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Bruno Mars",
+      "forbidden": [
+        "scena",
+        "trasa",
+        "wokal"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Jennifer Lopez",
+      "forbidden": [
+        "teledysk",
+        "płyta",
+        "album"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Selena Gomez",
+      "forbidden": [
+        "koncert",
+        "piosenka",
+        "mikrofon"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Freddie Mercury",
+      "forbidden": [
+        "Queen",
+        "Zanzibar",
+        "Live Aid"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Michael Jackson",
+      "forbidden": [
+        "Thriller",
+        "moonwalk",
+        "Jackson 5"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Elvis Presley",
+      "forbidden": [
+        "rock and roll",
+        "król rocka",
+        "Graceland"
+      ],
+      "category": "world"
     },
     {
       "word": "Leonardo DiCaprio",
@@ -1131,39 +1600,44 @@ export const DECK = {
         "Titanic",
         "Oscar",
         "Wilk z Wall Street"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Brad Pitt",
       "forbidden": [
+        "Hollywood",
         "Fight Club",
-        "Angelina",
-        "Ocean’s Eleven"
-      ]
+        "Angelina"
+      ],
+      "category": "world"
     },
     {
       "word": "Angelina Jolie",
       "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
+        "Maleficent",
+        "Tomb Raider",
+        "Brad Pitt"
+      ],
+      "category": "world"
     },
     {
       "word": "Tom Cruise",
       "forbidden": [
         "Mission Impossible",
-        "Scientologia",
-        "kaskader"
-      ]
+        "kaskader",
+        "Top Gun"
+      ],
+      "category": "world"
     },
     {
       "word": "Johnny Depp",
       "forbidden": [
+        "Piraci z Karaibów",
         "Jack Sparrow",
-        "Piraci",
         "Amber Heard"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Keanu Reeves",
@@ -1171,159 +1645,386 @@ export const DECK = {
         "Matrix",
         "John Wick",
         "Neo"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Dwayne Johnson",
       "forbidden": [
         "The Rock",
         "WWE",
-        "zapaśnik"
-      ]
+        "Jumanji"
+      ],
+      "category": "world"
     },
     {
       "word": "Ryan Reynolds",
       "forbidden": [
         "Deadpool",
         "Blake Lively",
-        "Mint Mobile"
-      ]
-    },
-    {
-      "word": "Ryan Gosling",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+        "humor"
+      ],
+      "category": "world"
     },
     {
       "word": "Margot Robbie",
       "forbidden": [
         "Barbie",
         "Harley Quinn",
-        "Australia"
-      ]
+        "Australijka"
+      ],
+      "category": "world"
     },
     {
       "word": "Scarlett Johansson",
       "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
+        "Black Widow",
+        "Avengers",
+        "aktorka"
+      ],
+      "category": "world"
     },
     {
       "word": "Zendaya",
       "forbidden": [
-        "Euphoria",
-        "MJ",
-        "Tom Holland"
-      ]
-    },
-    {
-      "word": "Timothée Chalamet",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+        "Euforia",
+        "Spider-Man",
+        "Dune"
+      ],
+      "category": "world"
     },
     {
       "word": "Tom Holland",
       "forbidden": [
         "Spider-Man",
-        "MJ",
-        "Londyn"
-      ]
+        "Marvel",
+        "Zendaya"
+      ],
+      "category": "world"
     },
     {
       "word": "Robert Downey Jr.",
       "forbidden": [
         "Iron Man",
         "Marvel",
-        "Tony Stark"
-      ]
+        "Avengers"
+      ],
+      "category": "world"
     },
     {
       "word": "Chris Hemsworth",
       "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
+        "Thor",
+        "Avengers",
+        "Australia"
+      ],
+      "category": "world"
     },
     {
-      "word": "Chris Evans",
+      "word": "Arnold Schwarzenegger",
       "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+        "Terminator",
+        "kulturystyka",
+        "gubernator"
+      ],
+      "category": "world"
     },
     {
-      "word": "Benedict Cumberbatch",
+      "word": "Jim Carrey",
       "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
+        "Maska",
+        "Ace Ventura",
+        "komedia"
+      ],
+      "category": "world"
     },
     {
-      "word": "Joaquin Phoenix",
+      "word": "Rowan Atkinson",
       "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
+        "Jaś Fasola",
+        "czarna teczka",
+        "komedia"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Jackie Chan",
+      "forbidden": [
+        "kung-fu",
+        "kaskader",
+        "Hongkong"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Will Smith",
+      "forbidden": [
+        "Fresh Prince",
+        "Men in Black",
+        "Oscar"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Morgan Freeman",
+      "forbidden": [
+        "głos",
+        "Skazani na Shawshank",
+        "aktor"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Cristiano Ronaldo",
+      "forbidden": [
+        "Siuuu",
+        "Portugalia",
+        "Al-Nassr"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Lionel Messi",
+      "forbidden": [
+        "Argentyna",
+        "Inter Miami",
+        "Złota Piłka"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Kylian Mbappé",
+      "forbidden": [
+        "Francja",
+        "Real Madryt",
+        "szybkość"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Neymar",
+      "forbidden": [
+        "Brazylia",
+        "drybling",
+        "PSG"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Erling Haaland",
+      "forbidden": [
+        "Manchester City",
+        "Norwegia",
+        "bramki"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "David Beckham",
+      "forbidden": [
+        "Manchester United",
+        "Anglia",
+        "Victoria"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Lewis Hamilton",
+      "forbidden": [
+        "Formuła 1",
+        "Mercedes",
+        "siedem tytułów"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Max Verstappen",
+      "forbidden": [
+        "Formuła 1",
+        "Red Bull",
+        "Holandia"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Usain Bolt",
+      "forbidden": [
+        "sprint",
+        "Jamajka",
+        "rekord świata"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Michael Jordan",
+      "forbidden": [
+        "koszykówka",
+        "Chicago Bulls",
+        "Air Jordan"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "LeBron James",
+      "forbidden": [
+        "NBA",
+        "Los Angeles Lakers",
+        "koszykówka"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Mike Tyson",
+      "forbidden": [
+        "boks",
+        "ucho",
+        "nokaut"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Conor McGregor",
+      "forbidden": [
+        "UFC",
+        "Irlandia",
+        "whisky"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Serena Williams",
+      "forbidden": [
+        "tenis",
+        "Wimbledon",
+        "siostra Venus"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Novak Djoković",
+      "forbidden": [
+        "tenis",
+        "Serbia",
+        "Australian Open"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Rafael Nadal",
+      "forbidden": [
+        "tenis",
+        "Roland Garros",
+        "ceglany kort"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Barack Obama",
+      "forbidden": [
+        "prezydent USA",
+        "Biały Dom",
+        "Michelle"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Donald Trump",
+      "forbidden": [
+        "USA",
+        "prezydent",
+        "MAGA"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Vladimir Putin",
+      "forbidden": [
+        "Kreml",
+        "Rosja",
+        "prezydent"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Elon Musk",
+      "forbidden": [
+        "Tesla",
+        "SpaceX",
+        "X"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Kim Kardashian",
+      "forbidden": [
+        "reality show",
+        "SKIMS",
+        "Kardashianowie"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Kylie Jenner",
+      "forbidden": [
+        "kosmetyki",
+        "Kardashianowie",
+        "makijaż"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "MrBeast",
+      "forbidden": [
+        "YouTube",
+        "wyzwania",
+        "filantropia"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Gordon Ramsay",
+      "forbidden": [
+        "kucharz",
+        "Hell’s Kitchen",
+        "bluzgi"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Oprah Winfrey",
+      "forbidden": [
+        "talk-show",
+        "telewizja",
+        "USA"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Ryan Gosling",
+      "forbidden": [
+        "Barbie",
+        "La La Land",
+        "Drive"
+      ],
+      "category": "world"
     },
     {
       "word": "Meryl Streep",
       "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
+        "Diabeł ubiera się u Prady",
+        "Oscar",
+        "aktorka"
+      ],
+      "category": "world"
     },
     {
       "word": "Jennifer Aniston",
       "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
-    },
-    {
-      "word": "Jennifer Lawrence",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Emma Stone",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Anne Hathaway",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Natalie Portman",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+        "Przyjaciele",
+        "Rachel",
+        "serial"
+      ],
+      "category": "world"
     },
     {
       "word": "Julia Roberts",
@@ -1331,191 +2032,8 @@ export const DECK = {
         "rola",
         "aktor",
         "scenariusz"
-      ]
-    },
-    {
-      "word": "George Clooney",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Will Smith",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Morgan Freeman",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
-    },
-    {
-      "word": "Samuel L. Jackson",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Jackie Chan",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Michelle Yeoh",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Arnold Schwarzenegger",
-      "forbidden": [
-        "Terminator",
-        "Kalifornia",
-        "kulturystyka"
-      ]
-    },
-    {
-      "word": "Sylvester Stallone",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Jim Carrey",
-      "forbidden": [
-        "Maska",
-        "Ace Ventura",
-        "Grinch"
-      ]
-    },
-    {
-      "word": "Adam Sandler",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Rowan Atkinson",
-      "forbidden": [
-        "Jaś Fasola",
-        "Blackadder",
-        "Mr Bean"
-      ]
-    },
-    {
-      "word": "Jason Statham",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Jason Momoa",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Gal Gadot",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Pedro Pascal",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
-    },
-    {
-      "word": "Cillian Murphy",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Florence Pugh",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Anya Taylor-Joy",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Jenna Ortega",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
-    },
-    {
-      "word": "Millie Bobby Brown",
-      "forbidden": [
-        "rola",
-        "aktor",
-        "scenariusz"
-      ]
-    },
-    {
-      "word": "Daniel Radcliffe",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Emma Watson",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Rupert Grint",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Hugh Jackman",
@@ -1523,7 +2041,8 @@ export const DECK = {
         "rola",
         "aktor",
         "scenariusz"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Harrison Ford",
@@ -1531,23 +2050,26 @@ export const DECK = {
         "premiera",
         "Oscar",
         "Hollywood"
-      ]
+      ],
+      "category": "world"
     },
     {
       "word": "Denzel Washington",
       "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
+        "Dzień próby",
+        "aktor",
+        "Hollywood"
+      ],
+      "category": "world"
     },
     {
       "word": "Al Pacino",
       "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
+        "Ojciec chrzestny",
+        "Scarface",
+        "aktor"
+      ],
+      "category": "world"
     },
     {
       "word": "Robert De Niro",
@@ -1555,487 +2077,287 @@ export const DECK = {
         "rola",
         "aktor",
         "scenariusz"
-      ]
+      ],
+      "category": "world"
     },
     {
-      "word": "Christian Bale",
-      "forbidden": [
-        "premiera",
-        "Oscar",
-        "Hollywood"
-      ]
-    },
-    {
-      "word": "Heath Ledger",
-      "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
-    },
-    {
-      "word": "Robin Williams",
-      "forbidden": [
-        "film",
-        "kamera",
-        "reżyser"
-      ]
-    },
-    {
-      "word": "Bruce Willis",
+      "word": "Cillian Murphy",
       "forbidden": [
         "rola",
         "aktor",
         "scenariusz"
-      ]
+      ],
+      "category": "world"
     },
     {
-      "word": "Clint Eastwood",
+      "word": "Pedro Pascal",
+      "forbidden": [
+        "The Last of Us",
+        "Mandalorian",
+        "Joel"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Jenna Ortega",
+      "forbidden": [
+        "Wednesday",
+        "Taniec",
+        "Netflix"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Emma Watson",
+      "forbidden": [
+        "Hermiona",
+        "Harry Potter",
+        "Belle"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Daniel Radcliffe",
       "forbidden": [
         "premiera",
         "Oscar",
         "Hollywood"
-      ]
+      ],
+      "category": "world"
     },
     {
-      "word": "Nicole Kidman",
+      "word": "Benedict Cumberbatch",
       "forbidden": [
-        "serial",
-        "ekran",
-        "plan"
-      ]
+        "rola",
+        "aktor",
+        "scenariusz"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Jason Momoa",
+      "forbidden": [
+        "premiera",
+        "Oscar",
+        "Hollywood"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Gal Gadot",
+      "forbidden": [
+        "Wonder Woman",
+        "Izrael",
+        "Fast and Furious"
+      ],
+      "category": "world"
+    },
+    {
+      "word": "Miley Cyrus",
+      "forbidden": [
+        "teledysk",
+        "płyta",
+        "album"
+      ],
+      "category": "world"
     },
     {
       "word": "Shrek",
       "forbidden": [
+        "zielony ogr",
         "bagno",
-        "cebula",
         "Osioł"
-      ]
+      ],
+      "category": "fiction"
     },
     {
       "word": "Osioł",
       "forbidden": [
-        "ogre",
-        "osioł",
-        "Zasiedmiogórogód"
-      ]
+        "Shrek",
+        "gadający",
+        "smok"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Fiona",
       "forbidden": [
-        "bagno",
-        "baśń",
-        "cebula"
-      ]
+        "ogrzyca",
+        "Shrek",
+        "księżniczka"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Kot w Butach",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Lord Farquaad",
-      "forbidden": [
-        "bagno",
-        "baśń",
-        "cebula"
-      ]
-    },
-    {
-      "word": "Smoczyca",
-      "forbidden": [
-        "ogre",
-        "osioł",
-        "Zasiedmiogórogód"
-      ]
+        "kapelusz",
+        "szpada",
+        "wielkie oczy"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Czkawka",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Wiking",
+        "smok",
+        "Szczerbatek"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Szczerbatek",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "smok",
+        "Czkawka",
+        "Berk"
+      ],
+      "category": "fiction"
     },
     {
-      "word": "Astrid",
+      "word": "Elsa",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "Kraina Lodu",
+        "Lód",
+        "Mam tę moc"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Olaf",
       "forbidden": [
         "bałwan",
-        "królowa",
-        "śnieg"
-      ]
-    },
-    {
-      "word": "Elsa",
-      "forbidden": [
-        "lód",
-        "Arendelle",
-        "Disney"
-      ]
-    },
-    {
-      "word": "Anna",
-      "forbidden": [
-        "bałwan",
-        "królowa",
-        "śnieg"
-      ]
-    },
-    {
-      "word": "Kristoff",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Sven",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "marchewka",
+        "Kraina Lodu"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Myszka Miki",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Minnie Mouse",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "Disney",
+        "uszy",
+        "Minnie"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Kaczor Donald",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Goofy",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Disney",
+        "kaczka",
+        "wkurzony"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Simba",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Nala",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Skaza",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Timon",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Pumba",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Król Lew",
+        "lew",
+        "Hakuna Matata"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Ariel",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Urszula",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "syrenka",
+        "mała syrenka",
+        "Sebastian"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Kubuś Puchatek",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Tygrysek",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Prosiaczek",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "miodek",
+        "Prosiaczek",
+        "Stumilowy Las"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Król Julian",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Marty",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Alex",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Melman",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Gloria",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "Madagaskar",
+        "lemur",
+        "wyginam śmiało ciało"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Po",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Mistrz Shifu",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Tygrysica",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "Kung Fu Panda",
+        "panda",
+        "makaron"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Gru",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Lucy Wilde",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Minionki",
+        "złoczyńca",
+        "trzy córki"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Minionek Kevin",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Minionek Stuart",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Minionek Bob",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Megamind",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Ralph Demolka",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Vanellope",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "żółty",
+        "ogrodniczki",
+        "Gru"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Buzz Astral",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "Toy Story",
+        "kosmos",
+        "Do nieskończoności"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Chudy",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Jessie",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Toy Story",
+        "kowboj",
+        "Andy"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Nemo",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "błazenek",
+        "ocean",
+        "Dory"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Dory",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Marlin",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Remy",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Wall-E",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "EVE",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "pamięć",
+        "Nemo",
+        "niebieska rybka"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Mike Wazowski",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "potwory",
+        "jedno oko",
+        "Sulley"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Sulley",
@@ -2043,1649 +2365,670 @@ export const DECK = {
         "maska",
         "fabuła",
         "gra"
-      ]
-    },
-    {
-      "word": "Boo",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Kopciuszek",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Bella",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Bestia",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Dzwoneczek",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Piotruś Pan",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Dumbo",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Mulan",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Herkules",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Hades",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Maui",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Moana",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Vaiana",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Mirabel Madrigal",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Bruno Madrigal",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+      ],
+      "category": "fiction"
     },
     {
       "word": "Stitch",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Lilo",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Pocahontas",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Pszczółka Maja",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Lilo",
+        "niebieski kosmita",
+        "Eksperyment 626"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Reksio",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Bolek",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Lolek",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "pies",
+        "Bolek i Lolek",
+        "kreskówka"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Miś Uszatek",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Gumisie",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Smerfetka",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Papa Smerf",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Gargamel",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "klapnięte uszko",
+        "dobranocka",
+        "miś"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Asteriks",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Obeliks",
+        "Galowie",
+        "menhir"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Obeliks",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Lucky Luke",
-      "forbidden": [
-        "Moc",
-        "miecz świetlny",
-        "Sith"
-      ]
-    },
-    {
-      "word": "Garfield",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Asteriks",
+        "menhir",
+        "magiczny napój"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Scooby-Doo",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "pies",
+        "Scooby snack",
+        "tajemnica"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Shaggy",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Fred Flintstone",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Wilma Flintstone",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Scooby-Doo",
+        "zielona koszulka",
+        "głód"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Homer Simpson",
       "forbidden": [
-        "Springfield",
-        "Donut",
-        "rodzina"
-      ]
-    },
-    {
-      "word": "Marge Simpson",
-      "forbidden": [
-        "Moe",
-        "telewizja",
-        "żółty"
-      ]
+        "Simpsonowie",
+        "Marge",
+        "D’oh"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Bart Simpson",
       "forbidden": [
-        "Springfield",
-        "Donut",
-        "rodzina"
-      ]
-    },
-    {
-      "word": "Lisa Simpson",
-      "forbidden": [
-        "Moe",
-        "telewizja",
-        "żółty"
-      ]
-    },
-    {
-      "word": "Stewie Griffin",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Peter Griffin",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Brian Griffin",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "Simpsonowie",
+        "deskorolka",
+        "Krusty"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Spider-Man",
       "forbidden": [
         "pajęczyna",
-        "Peter Parker",
-        "Marvel"
-      ]
-    },
-    {
-      "word": "Peter Parker",
-      "forbidden": [
-        "pajęczyna",
-        "maska",
-        "superbohater"
-      ]
-    },
-    {
-      "word": "Miles Morales",
-      "forbidden": [
         "Marvel",
-        "symbiont",
-        "Nowy Jork"
-      ]
-    },
-    {
-      "word": "Mary Jane Watson",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Gwen Stacy",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Venom",
-      "forbidden": [
-        "pajęczyna",
-        "maska",
-        "superbohater"
-      ]
-    },
-    {
-      "word": "Carnage",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Green Goblin",
-      "forbidden": [
-        "pajęczyna",
-        "maska",
-        "superbohater"
-      ]
-    },
-    {
-      "word": "Doctor Octopus",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Peter Parker"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Iron Man",
       "forbidden": [
-        "różdżka",
-        "Hogwart",
-        "Quidditch"
-      ]
-    },
-    {
-      "word": "Tony Stark",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Captain America",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Steve Rogers",
-      "forbidden": [
-        "crafting",
-        "sześcian",
-        "kopanie"
-      ]
-    },
-    {
-      "word": "Thor",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Loki",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "Tony Stark",
+        "zbroja",
+        "Avengers"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Hulk",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "zielony",
+        "Avengers",
+        "silny"
+      ],
+      "category": "fiction"
     },
     {
-      "word": "Bruce Banner",
+      "word": "Thor",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "młot",
+        "Asgard",
+        "Avengers"
+      ],
+      "category": "fiction"
     },
     {
-      "word": "Black Widow",
+      "word": "Loki",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Natasha Romanoff",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Hawkeye",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Clint Barton",
-      "forbidden": [
-        "Moe",
-        "telewizja",
-        "żółty"
-      ]
-    },
-    {
-      "word": "Black Panther",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "T’Challa",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Doctor Strange",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Wanda Maximoff",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Vision",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Thanos",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "bóg kłamstw",
+        "Thor",
+        "Marvel"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Deadpool",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
+        "czerwony kostium",
+        "regeneracja",
+        "czwarta ściana"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Wolverine",
       "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Logan",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Professor X",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Magneto",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Storm",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Mystique",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "pazury",
+        "X-Men",
+        "Logan"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Batman",
       "forbidden": [
-        "maska",
-        "Arkham",
-        "nietoperz"
-      ]
-    },
-    {
-      "word": "Bruce Wayne",
-      "forbidden": [
         "Gotham",
-        "DC",
-        "komisarz Gordon"
-      ]
+        "nietoperz",
+        "Bruce Wayne"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Joker",
       "forbidden": [
         "Gotham",
-        "Batman",
-        "klaun"
-      ]
-    },
-    {
-      "word": "Harley Quinn",
-      "forbidden": [
-        "Gotham",
-        "DC",
-        "komisarz Gordon"
-      ]
-    },
-    {
-      "word": "Catwoman",
-      "forbidden": [
-        "maska",
-        "Arkham",
-        "nietoperz"
-      ]
+        "klaun",
+        "Batman"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Superman",
       "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Clark Kent",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Lois Lane",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "kryptonit",
+        "Metropolis",
+        "peleryna"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Wonder Woman",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Aquaman",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Flash",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Green Lantern",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Lex Luthor",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "The Riddler",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Penguin",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Bane",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Robin",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Nightwing",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Daredevil",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Punisher",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Blade",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Hellboy",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Spawn",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Tintin",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Kapitan Żbik",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "Amazonka",
+        "lasso prawdy",
+        "DC"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Harry Potter",
       "forbidden": [
         "Hogwart",
-        "różdżka",
-        "Quidditch"
-      ]
+        "blizna",
+        "czarodziej"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Hermiona Granger",
       "forbidden": [
-        "czarodziej",
-        "zaklęcie",
-        "magia"
-      ]
+        "Hogwart",
+        "magia",
+        "Ron"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Ron Weasley",
       "forbidden": [
-        "różdżka",
         "Hogwart",
-        "Quidditch"
-      ]
+        "rude włosy",
+        "Hermiona"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Albus Dumbledore",
       "forbidden": [
-        "czarodziej",
-        "zaklęcie",
-        "magia"
-      ]
+        "Hogwart",
+        "broda",
+        "dyrektor"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Lord Voldemort",
       "forbidden": [
-        "różdżka",
-        "Hogwart",
-        "Quidditch"
-      ]
-    },
-    {
-      "word": "Severus Snape",
-      "forbidden": [
-        "czarodziej",
-        "zaklęcie",
-        "magia"
-      ]
-    },
-    {
-      "word": "Draco Malfoy",
-      "forbidden": [
-        "różdżka",
-        "Hogwart",
-        "Quidditch"
-      ]
-    },
-    {
-      "word": "Rubeus Hagrid",
-      "forbidden": [
-        "czarodziej",
-        "zaklęcie",
-        "magia"
-      ]
-    },
-    {
-      "word": "Siriusz Black",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Luna Lovegood",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "czarnoksiężnik",
+        "nosem",
+        "Harry Potter"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Gandalf",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "czarodziej",
+        "Moria",
+        "Władca Pierścieni"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Frodo Baggins",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Samwise Gamgee",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Aragorn",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Legolas",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Gimli",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Sauron",
-      "forbidden": [
-        "różdżka",
-        "Hogwart",
-        "Quidditch"
-      ]
-    },
-    {
-      "word": "Gollum",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Galadriela",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Bilbo Baggins",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "pierścień",
+        "Shire",
+        "Mordor"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Geralt z Rivii",
       "forbidden": [
         "Wiedźmin",
-        "srebrny miecz",
-        "potwory"
-      ]
+        "dwa miecze",
+        "Yennefer"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Yennefer",
       "forbidden": [
-        "srebrny miecz",
-        "mutant",
-        "potwór"
-      ]
+        "Wiedźmin",
+        "magia",
+        "Geralt"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Ciri",
       "forbidden": [
         "Wiedźmin",
-        "eliksir",
-        "Kontynent"
-      ]
-    },
-    {
-      "word": "Jaskier",
-      "forbidden": [
-        "srebrny miecz",
-        "mutant",
-        "potwór"
-      ]
-    },
-    {
-      "word": "Vesemir",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Triss Merigold",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "popielate włosy",
+        "przeznaczenie"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Darth Vader",
       "forbidden": [
-        "Moc",
-        "Jedi",
-        "Gwiazda Śmierci"
-      ]
+        "Gwiezdne wojny",
+        "maska",
+        "Luke"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Luke Skywalker",
       "forbidden": [
-        "galaktyka",
-        "Tatooine",
-        "Jedi"
-      ]
-    },
-    {
-      "word": "Leia Organa",
-      "forbidden": [
-        "Moc",
-        "miecz świetlny",
-        "Sith"
-      ]
-    },
-    {
-      "word": "Han Solo",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Chewbacca",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Gwiezdne wojny",
+        "Jedi",
+        "Tatooine"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Yoda",
       "forbidden": [
-        "galaktyka",
-        "Tatooine",
-        "Jedi"
-      ]
-    },
-    {
-      "word": "Obi-Wan Kenobi",
-      "forbidden": [
-        "Moc",
-        "miecz świetlny",
-        "Sith"
-      ]
-    },
-    {
-      "word": "Anakin Skywalker",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Rey",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Kylo Ren",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "Grogu",
-      "forbidden": [
-        "Moc",
-        "miecz świetlny",
-        "Sith"
-      ]
-    },
-    {
-      "word": "Mandalorianin",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
-    },
-    {
-      "word": "Indiana Jones",
-      "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
-    },
-    {
-      "word": "Lara Croft",
-      "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
-    },
-    {
-      "word": "James Bond",
-      "forbidden": [
-        "bohater",
-        "film",
-        "przygoda"
-      ]
-    },
-    {
-      "word": "Ethan Hunt",
-      "forbidden": [
-        "serial",
-        "świat",
-        "ekran"
-      ]
+        "Jedi",
+        "zielony",
+        "Moc"
+      ],
+      "category": "fiction"
     },
     {
       "word": "Jack Sparrow",
       "forbidden": [
-        "maska",
-        "fabuła",
-        "gra"
-      ]
+        "Piraci z Karaibów",
+        "rum",
+        "kompas"
+      ],
+      "category": "fiction"
     },
     {
-      "word": "Elizabeth Swann",
+      "word": "Indiana Jones",
       "forbidden": [
-        "komiks",
-        "historia",
-        "postać"
-      ]
+        "archeolog",
+        "kapelusz",
+        "bicz"
+      ],
+      "category": "fiction"
+    },
+    {
+      "word": "Lara Croft",
+      "forbidden": [
+        "Tomb Raider",
+        "archeologia",
+        "dwa pistolety"
+      ],
+      "category": "fiction"
+    },
+    {
+      "word": "James Bond",
+      "forbidden": [
+        "007",
+        "martini",
+        "agent"
+      ],
+      "category": "fiction"
     }
   ],
   "spy": [
     {
-      "location": "Lotnisko",
-      "question": "Co można tam najczęściej usłyszeć?"
+      "location": "Market"
     },
     {
-      "location": "Szpital",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach?"
+      "location": "Parking"
     },
     {
-      "location": "Apteka",
-      "question": "Czy można tam spotkać dzieci?"
+      "location": "Las"
     },
     {
-      "location": "Szkoła",
-      "question": "Czy bywają tam zwierzęta?"
+      "location": "Park"
     },
     {
-      "location": "Przedszkole",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem?"
+      "location": "Centrum handlowe"
     },
     {
-      "location": "Uniwersytet",
-      "question": "Czy chciałbyś spędzić tam cały dzień?"
+      "location": "Plaża"
     },
     {
-      "location": "Biblioteka",
-      "question": "Co może być tam najbardziej irytujące?"
+      "location": "Muzeum"
     },
     {
-      "location": "Kino",
-      "question": "Czy trzeba tam czekać w kolejce?"
+      "location": "Boisko"
     },
     {
-      "location": "Teatr",
-      "question": "Czy wypada tam jeść?"
+      "location": "Szkoła"
     },
     {
-      "location": "Opera",
-      "question": "Czy można tam zasnąć?"
+      "location": "Przedszkole"
     },
     {
-      "location": "Muzeum",
-      "question": "Jakie zapachy mogą się tam pojawić?"
+      "location": "Szpital"
     },
     {
-      "location": "Galeria",
-      "question": "Czy zabrałbyś tam telefon?"
+      "location": "Apteka"
     },
     {
-      "location": "Restauracja",
-      "question": "Czy można tam być głośno?"
+      "location": "Lotnisko"
     },
     {
-      "location": "Pizzeria",
-      "question": "Czy to dobre miejsce na randkę?"
+      "location": "Dworzec"
     },
     {
-      "location": "Kawiarnia",
-      "question": "Czy można tam spotkać obcych ludzi?"
+      "location": "Stacja benzynowa"
     },
     {
-      "location": "Bar",
-      "question": "Czy trzeba mieć tam specjalny strój?"
+      "location": "Restauracja"
     },
     {
-      "location": "Pub",
-      "question": "Co byłoby tam największym zaskoczeniem?"
+      "location": "Pizzeria"
     },
     {
-      "location": "Kasyno",
-      "question": "Czy można tam wejść z jedzeniem?"
+      "location": "Kawiarnia"
     },
     {
-      "location": "Hotel",
-      "question": "Czy chciałbyś tam pracować?"
+      "location": "Bar"
     },
     {
-      "location": "Hostel",
-      "question": "Czy łatwo się tam zgubić?"
+      "location": "Pub"
     },
     {
-      "location": "Motel",
-      "question": "Czy można tam robić zdjęcia?"
+      "location": "Kino"
     },
     {
-      "location": "Więzienie",
-      "question": "Czy przydałaby się tam gotówka?"
+      "location": "Teatr"
     },
     {
-      "location": "Komisariat",
-      "question": "Czy można tam spotkać celebrytę?"
+      "location": "Biblioteka"
     },
     {
-      "location": "Sąd",
-      "question": "Co byłoby tam nie na miejscu?"
+      "location": "Siłownia"
     },
     {
-      "location": "Urząd",
-      "question": "Czy to miejsce kojarzy się bardziej z dniem czy nocą?"
+      "location": "Basen"
     },
     {
-      "location": "Kościół",
-      "question": "Czy można tam poznać kogoś nowego?"
+      "location": "Stadion"
     },
     {
-      "location": "Cmentarz",
-      "question": "Czy zabrałbyś tam babcię?"
+      "location": "Plac zabaw"
     },
     {
-      "location": "Stadion",
-      "question": "Czy można tam się ubrudzić?"
+      "location": "Zoo"
     },
     {
-      "location": "Siłownia",
-      "question": "Czy wypada tam rozmawiać przez telefon?"
+      "location": "Aquapark"
     },
     {
-      "location": "Basen",
-      "question": "Czy można tam coś zepsuć?"
+      "location": "Hotel"
     },
     {
-      "location": "Plaża",
-      "question": "Czy trzeba tam zachowywać ciszę?"
+      "location": "Pensjonat"
     },
     {
-      "location": "Sauna",
-      "question": "Co mogłoby cię tam rozśmieszyć?"
+      "location": "Camping"
     },
     {
-      "location": "Spa",
-      "question": "Czy można tam spotkać kogoś po alkoholu?"
+      "location": "Góry"
     },
     {
-      "location": "Salon",
-      "question": "Czy nadaje się na imprezę?"
+      "location": "Jezioro"
     },
     {
-      "location": "Fryzjer",
-      "question": "Czy chciałbyś tam wrócić?"
+      "location": "Rzeka"
     },
     {
-      "location": "Barber",
-      "question": "Czy można tam coś wygrać?"
+      "location": "Wieś"
     },
     {
-      "location": "Warsztat",
-      "question": "Czy można tam płakać bez zwracania uwagi?"
+      "location": "Miasto"
     },
     {
-      "location": "Garaż",
-      "question": "Czy to miejsce jest raczej drogie?"
+      "location": "Rynek"
     },
     {
-      "location": "Myjnia",
-      "question": "Czy można tam spotkać pracowników w uniformach?"
+      "location": "Kościół"
     },
     {
-      "location": "Stacja",
-      "question": "Co zrobiłbyś tam jako pierwsze?"
+      "location": "Cmentarz"
     },
     {
-      "location": "Dworzec",
-      "question": "Co można tam najczęściej usłyszeć z przyjaciółmi?"
+      "location": "Komisariat"
     },
     {
-      "location": "Metro",
-      "question": "Co można tam najczęściej usłyszeć samemu?"
+      "location": "Więzienie"
     },
     {
-      "location": "Tramwaj",
-      "question": "Co można tam najczęściej usłyszeć w środku nocy?"
+      "location": "Sąd"
     },
     {
-      "location": "Autobus",
-      "question": "Co można tam najczęściej usłyszeć podczas wakacji?"
+      "location": "Urząd"
     },
     {
-      "location": "Pociąg",
-      "question": "Co można tam najczęściej usłyszeć w poniedziałek rano?"
+      "location": "Bank"
     },
     {
-      "location": "Prom",
-      "question": "Co można tam najczęściej usłyszeć na pierwszej wizycie?"
+      "location": "Poczta"
     },
     {
-      "location": "Statek",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach z przyjaciółmi?"
+      "location": "Sklep"
     },
     {
-      "location": "Samolot",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach samemu?"
+      "location": "Supermarket"
     },
     {
-      "location": "Port",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach w środku nocy?"
+      "location": "Piekarnia"
     },
     {
-      "location": "Marina",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach podczas wakacji?"
+      "location": "Cukiernia"
     },
     {
-      "location": "Farma",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach w poniedziałek rano?"
+      "location": "Salon fryzjerski"
     },
     {
-      "location": "Stodoła",
-      "question": "Czy poszedłbyś tam w eleganckich ubraniach na pierwszej wizycie?"
+      "location": "Warsztat"
     },
     {
-      "location": "Obora",
-      "question": "Czy można tam spotkać dzieci z przyjaciółmi?"
+      "location": "Myjnia"
     },
     {
-      "location": "Stajnia",
-      "question": "Czy można tam spotkać dzieci samemu?"
+      "location": "Garaż"
     },
     {
-      "location": "Zoo",
-      "question": "Czy można tam spotkać dzieci w środku nocy?"
+      "location": "Magazyn"
     },
     {
-      "location": "Akwarium",
-      "question": "Czy można tam spotkać dzieci podczas wakacji?"
+      "location": "Fabryka"
     },
     {
-      "location": "Oceanarium",
-      "question": "Czy można tam spotkać dzieci w poniedziałek rano?"
+      "location": "Biuro"
     },
     {
-      "location": "Cyrk",
-      "question": "Czy można tam spotkać dzieci na pierwszej wizycie?"
+      "location": "Dom"
     },
     {
-      "location": "Lunapark",
-      "question": "Czy bywają tam zwierzęta z przyjaciółmi?"
+      "location": "Mieszkanie"
     },
     {
-      "location": "Wesołe miasteczko",
-      "question": "Czy bywają tam zwierzęta samemu?"
+      "location": "Ogród"
     },
     {
-      "location": "Park",
-      "question": "Czy bywają tam zwierzęta w środku nocy?"
+      "location": "Działka"
     },
     {
-      "location": "Las",
-      "question": "Czy bywają tam zwierzęta podczas wakacji?"
+      "location": "Balkon"
     },
     {
-      "location": "Ogród",
-      "question": "Czy bywają tam zwierzęta w poniedziałek rano?"
+      "location": "Piwnica"
     },
     {
-      "location": "Działka",
-      "question": "Czy bywają tam zwierzęta na pierwszej wizycie?"
+      "location": "Strych"
     },
     {
-      "location": "Domek letniskowy",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem z przyjaciółmi?"
+      "location": "Kuchnia"
     },
     {
-      "location": "Schronisko",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem samemu?"
+      "location": "Łazienka"
     },
     {
-      "location": "Schron",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem w środku nocy?"
+      "location": "Siłownia plenerowa"
     },
     {
-      "location": "Jaskinia",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem podczas wakacji?"
+      "location": "Kort tenisowy"
     },
     {
-      "location": "Kopalnia",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem w poniedziałek rano?"
+      "location": "Hala sportowa"
     },
     {
-      "location": "Huta",
-      "question": "Jakie dwie rzeczy kojarzą ci się z tym miejscem na pierwszej wizycie?"
+      "location": "Lodowisko"
     },
     {
-      "location": "Fabryka",
-      "question": "Czy chciałbyś spędzić tam cały dzień z przyjaciółmi?"
+      "location": "Kręgielnia"
     },
     {
-      "location": "Magazyn",
-      "question": "Czy chciałbyś spędzić tam cały dzień samemu?"
+      "location": "Pole golfowe"
     },
     {
-      "location": "Hala",
-      "question": "Czy chciałbyś spędzić tam cały dzień w środku nocy?"
+      "location": "Tor wyścigowy"
     },
     {
-      "location": "Biuro",
-      "question": "Czy chciałbyś spędzić tam cały dzień podczas wakacji?"
+      "location": "Stok narciarski"
     },
     {
-      "location": "Open space",
-      "question": "Czy chciałbyś spędzić tam cały dzień w poniedziałek rano?"
+      "location": "Schronisko"
     },
     {
-      "location": "Studio",
-      "question": "Czy chciałbyś spędzić tam cały dzień na pierwszej wizycie?"
+      "location": "Plaża miejska"
     },
     {
-      "location": "Serwerownia",
-      "question": "Co może być tam najbardziej irytujące z przyjaciółmi?"
+      "location": "Molo"
     },
     {
-      "location": "Laboratorium",
-      "question": "Co może być tam najbardziej irytujące samemu?"
+      "location": "Port"
     },
     {
-      "location": "Piekarnia",
-      "question": "Co może być tam najbardziej irytujące w środku nocy?"
+      "location": "Marina"
     },
     {
-      "location": "Cukiernia",
-      "question": "Co może być tam najbardziej irytujące podczas wakacji?"
+      "location": "Prom"
     },
     {
-      "location": "Sklep",
-      "question": "Co może być tam najbardziej irytujące w poniedziałek rano?"
+      "location": "Statek"
     },
     {
-      "location": "Market",
-      "question": "Co może być tam najbardziej irytujące na pierwszej wizycie?"
+      "location": "Pociąg"
     },
     {
-      "location": "Bazar",
-      "question": "Czy trzeba tam czekać w kolejce z przyjaciółmi?"
+      "location": "Autobus"
     },
     {
-      "location": "Targowisko",
-      "question": "Czy trzeba tam czekać w kolejce samemu?"
+      "location": "Tramwaj"
     },
     {
-      "location": "Księgarnia",
-      "question": "Czy trzeba tam czekać w kolejce w środku nocy?"
+      "location": "Metro"
     },
     {
-      "location": "Drogeria",
-      "question": "Czy trzeba tam czekać w kolejce podczas wakacji?"
+      "location": "Taksówka"
     },
     {
-      "location": "Kwiaciarnia",
-      "question": "Czy trzeba tam czekać w kolejce w poniedziałek rano?"
+      "location": "Stacja kolejowa"
     },
     {
-      "location": "Lombard",
-      "question": "Czy trzeba tam czekać w kolejce na pierwszej wizycie?"
+      "location": "Przystanek"
     },
     {
-      "location": "Bank",
-      "question": "Czy wypada tam jeść z przyjaciółmi?"
+      "location": "Targ"
     },
     {
-      "location": "Kantor",
-      "question": "Czy wypada tam jeść samemu?"
+      "location": "Bazar"
     },
     {
-      "location": "Poczta",
-      "question": "Czy wypada tam jeść w środku nocy?"
+      "location": "Galeria sztuki"
     },
     {
-      "location": "Sortownia",
-      "question": "Czy wypada tam jeść podczas wakacji?"
+      "location": "Sala koncertowa"
     },
     {
-      "location": "Pralnia",
-      "question": "Czy wypada tam jeść w poniedziałek rano?"
+      "location": "Klub nocny"
     },
     {
-      "location": "Szatnia",
-      "question": "Czy wypada tam jeść na pierwszej wizycie?"
+      "location": "Dyskoteka"
     },
     {
-      "location": "Toaleta",
-      "question": "Czy można tam zasnąć z przyjaciółmi?"
+      "location": "Wesele"
     },
     {
-      "location": "Łazienka",
-      "question": "Czy można tam zasnąć samemu?"
+      "location": "Impreza"
     },
     {
-      "location": "Kuchnia",
-      "question": "Czy można tam zasnąć w środku nocy?"
+      "location": "Festiwal"
     },
     {
-      "location": "Piwnica",
-      "question": "Czy można tam zasnąć podczas wakacji?"
+      "location": "Kemping"
     },
     {
-      "location": "Strych",
-      "question": "Czy można tam zasnąć w poniedziałek rano?"
+      "location": "Grill"
     },
     {
-      "location": "Balkon",
-      "question": "Czy można tam zasnąć na pierwszej wizycie?"
+      "location": "Restauracja fast food"
     },
     {
-      "location": "Taras",
-      "question": "Jakie zapachy mogą się tam pojawić z przyjaciółmi?"
+      "location": "Kebab"
     },
     {
-      "location": "Winda",
-      "question": "Jakie zapachy mogą się tam pojawić samemu?"
+      "location": "Lodziarnia"
     },
     {
-      "location": "Klatka schodowa",
-      "question": "Jakie zapachy mogą się tam pojawić w środku nocy?"
+      "location": "Sklep zoologiczny"
     },
     {
-      "location": "Poczekalnia",
-      "question": "Jakie zapachy mogą się tam pojawić podczas wakacji?"
+      "location": "Weterynarz"
     },
     {
-      "location": "Recepcja",
-      "question": "Jakie zapachy mogą się tam pojawić w poniedziałek rano?"
+      "location": "Przychodnia"
     },
     {
-      "location": "Sala weselna",
-      "question": "Jakie zapachy mogą się tam pojawić na pierwszej wizycie?"
+      "location": "Dentysta"
     },
     {
-      "location": "Klub",
-      "question": "Czy zabrałbyś tam telefon z przyjaciółmi?"
+      "location": "Salon kosmetyczny"
     },
     {
-      "location": "Dyskoteka",
-      "question": "Czy zabrałbyś tam telefon samemu?"
+      "location": "Spa"
     },
     {
-      "location": "Plaża nudystów",
-      "question": "Czy zabrałbyś tam telefon w środku nocy?"
-    },
-    {
-      "location": "Camping",
-      "question": "Czy zabrałbyś tam telefon podczas wakacji?"
-    },
-    {
-      "location": "Pole namiotowe",
-      "question": "Czy zabrałbyś tam telefon w poniedziałek rano?"
-    },
-    {
-      "location": "Ranczo",
-      "question": "Czy zabrałbyś tam telefon na pierwszej wizycie?"
-    },
-    {
-      "location": "Stacja benzynowa",
-      "question": "Czy można tam być głośno z przyjaciółmi?"
-    },
-    {
-      "location": "Parking",
-      "question": "Czy można tam być głośno samemu?"
-    },
-    {
-      "location": "Myjnia samochodowa",
-      "question": "Czy można tam być głośno w środku nocy?"
-    },
-    {
-      "location": "Salon gier",
-      "question": "Czy można tam być głośno podczas wakacji?"
-    },
-    {
-      "location": "Kręgielnia",
-      "question": "Czy można tam być głośno w poniedziałek rano?"
-    },
-    {
-      "location": "Bilard",
-      "question": "Czy można tam być głośno na pierwszej wizycie?"
-    },
-    {
-      "location": "Escape room",
-      "question": "Czy to dobre miejsce na randkę z przyjaciółmi?"
-    },
-    {
-      "location": "Planetarium",
-      "question": "Czy to dobre miejsce na randkę samemu?"
+      "location": "Sauna"
     }
   ],
   "spyQuestions": [
@@ -6904,28 +6247,54 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Kawa",
           "pts": 4,
           "aliases": [
-            "kawa"
+            "kawa",
+            "Kawa",
+            "kawau",
+            "kawaem",
+            "kawy",
+            "kawę",
+            "kawą",
+            "kawusia"
           ]
         },
         {
           "label": "Toaleta",
           "pts": 2,
           "aliases": [
-            "toaleta"
+            "toaleta",
+            "Toaleta",
+            "toaletau",
+            "toaletaem",
+            "toalety",
+            "łazienka",
+            "łazienki",
+            "wc",
+            "ubikacja"
           ]
         },
         {
           "label": "Prysznic",
           "pts": 1,
           "aliases": [
-            "prysznic"
+            "prysznic",
+            "Prysznic",
+            "prysznicu",
+            "prysznicem",
+            "prysznica",
+            "kąpiel",
+            "mycie"
           ]
         }
       ]
@@ -6937,28 +6306,45 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Krem",
           "pts": 4,
           "aliases": [
-            "krem"
+            "krem",
+            "Krem",
+            "kremu",
+            "kremem",
+            "olejek",
+            "balsam"
           ]
         },
         {
           "label": "Klapki",
           "pts": 2,
           "aliases": [
-            "klapki"
+            "klapki",
+            "Klapki",
+            "klapkiu",
+            "klapkiem"
           ]
         },
         {
           "label": "Parasol",
           "pts": 1,
           "aliases": [
-            "parasol"
+            "parasol",
+            "Parasol",
+            "parasolu",
+            "parasolem"
           ]
         }
       ]
@@ -6970,28 +6356,44 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 4,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Portfel",
           "pts": 2,
           "aliases": [
-            "portfel"
+            "portfel",
+            "Portfel",
+            "portfelu",
+            "portfelem"
           ]
         },
         {
           "label": "Okulary",
           "pts": 1,
           "aliases": [
-            "okulary"
+            "okulary",
+            "Okulary",
+            "okularyu",
+            "okularyem",
+            "okularów",
+            "okularami"
           ]
         }
       ]
@@ -7003,28 +6405,40 @@ export const DECK = {
           "label": "Mleko",
           "pts": 6,
           "aliases": [
-            "mleko"
+            "mleko",
+            "Mleko",
+            "mlekou",
+            "mlekoem"
           ]
         },
         {
           "label": "Ser",
           "pts": 4,
           "aliases": [
-            "ser"
+            "ser",
+            "Ser",
+            "seru",
+            "serem"
           ]
         },
         {
           "label": "Jajka",
           "pts": 2,
           "aliases": [
-            "jajka"
+            "jajka",
+            "Jajka",
+            "jajkau",
+            "jajkaem"
           ]
         },
         {
           "label": "Masło",
           "pts": 1,
           "aliases": [
-            "masło"
+            "masło",
+            "Masło",
+            "masłou",
+            "masłoem"
           ]
         }
       ]
@@ -7036,28 +6450,40 @@ export const DECK = {
           "label": "Kanapki",
           "pts": 6,
           "aliases": [
-            "kanapki"
+            "kanapki",
+            "Kanapki",
+            "kanapkiu",
+            "kanapkiem"
           ]
         },
         {
           "label": "Jajka",
           "pts": 4,
           "aliases": [
-            "jajka"
+            "jajka",
+            "Jajka",
+            "jajkau",
+            "jajkaem"
           ]
         },
         {
           "label": "Płatki",
           "pts": 2,
           "aliases": [
-            "płatki"
+            "płatki",
+            "Płatki",
+            "płatkiu",
+            "płatkiem"
           ]
         },
         {
           "label": "Parówki",
           "pts": 1,
           "aliases": [
-            "parówki"
+            "parówki",
+            "Parówki",
+            "parówkiu",
+            "parówkiem"
           ]
         }
       ]
@@ -7069,28 +6495,40 @@ export const DECK = {
           "label": "Śnieg",
           "pts": 6,
           "aliases": [
-            "śnieg"
+            "śnieg",
+            "Śnieg",
+            "śniegu",
+            "śniegem"
           ]
         },
         {
           "label": "Mróz",
           "pts": 4,
           "aliases": [
-            "mróz"
+            "mróz",
+            "Mróz",
+            "mrózu",
+            "mrózem"
           ]
         },
         {
           "label": "Sanki",
           "pts": 2,
           "aliases": [
-            "sanki"
+            "sanki",
+            "Sanki",
+            "sankiu",
+            "sankiem"
           ]
         },
         {
           "label": "Choinka",
           "pts": 1,
           "aliases": [
-            "choinka"
+            "choinka",
+            "Choinka",
+            "choinkau",
+            "choinkaem"
           ]
         }
       ]
@@ -7102,28 +6540,43 @@ export const DECK = {
           "label": "Plaża",
           "pts": 6,
           "aliases": [
-            "plaża"
+            "plaża",
+            "Plaża",
+            "plażau",
+            "plażaem"
           ]
         },
         {
           "label": "Słońce",
           "pts": 4,
           "aliases": [
-            "słońce"
+            "słońce",
+            "Słońce",
+            "słońceu",
+            "słońceem"
           ]
         },
         {
           "label": "Lody",
           "pts": 2,
           "aliases": [
-            "lody"
+            "lody",
+            "Lody",
+            "lodyu",
+            "lodyem",
+            "lodów",
+            "lód",
+            "deser"
           ]
         },
         {
           "label": "Wakacje",
           "pts": 1,
           "aliases": [
-            "wakacje"
+            "wakacje",
+            "Wakacje",
+            "wakacjeu",
+            "wakacjeem"
           ]
         }
       ]
@@ -7135,28 +6588,40 @@ export const DECK = {
           "label": "Śpię",
           "pts": 6,
           "aliases": [
-            "śpię"
+            "śpię",
+            "Śpię",
+            "śpięu",
+            "śpięem"
           ]
         },
         {
           "label": "Czytam",
           "pts": 4,
           "aliases": [
-            "czytam"
+            "czytam",
+            "Czytam",
+            "czytamu",
+            "czytamem"
           ]
         },
         {
           "label": "Oglądam",
           "pts": 2,
           "aliases": [
-            "oglądam"
+            "oglądam",
+            "Oglądam",
+            "oglądamu",
+            "oglądamem"
           ]
         },
         {
           "label": "Gotuję",
           "pts": 1,
           "aliases": [
-            "gotuję"
+            "gotuję",
+            "Gotuję",
+            "gotujęu",
+            "gotujęem"
           ]
         }
       ]
@@ -7168,28 +6633,48 @@ export const DECK = {
           "label": "Paliwo",
           "pts": 6,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Hotdog",
           "pts": 4,
           "aliases": [
-            "hotdog"
+            "hotdog",
+            "Hotdog",
+            "hotdogu",
+            "hotdogem"
           ]
         },
         {
           "label": "Kawa",
           "pts": 2,
           "aliases": [
-            "kawa"
+            "kawa",
+            "Kawa",
+            "kawau",
+            "kawaem",
+            "kawy",
+            "kawę",
+            "kawą",
+            "kawusia"
           ]
         },
         {
           "label": "Woda",
           "pts": 1,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         }
       ]
@@ -7201,28 +6686,40 @@ export const DECK = {
           "label": "Czekają",
           "pts": 6,
           "aliases": [
-            "czekają"
+            "czekają",
+            "Czekają",
+            "czekająu",
+            "czekająem"
           ]
         },
         {
           "label": "Narzekają",
           "pts": 4,
           "aliases": [
-            "narzekają"
+            "narzekają",
+            "Narzekają",
+            "narzekająu",
+            "narzekająem"
           ]
         },
         {
           "label": "Czytają",
           "pts": 2,
           "aliases": [
-            "czytają"
+            "czytają",
+            "Czytają",
+            "czytająu",
+            "czytająem"
           ]
         },
         {
           "label": "Scrollują",
           "pts": 1,
           "aliases": [
-            "scrollują"
+            "scrollują",
+            "Scrollują",
+            "scrollująu",
+            "scrollująem"
           ]
         }
       ]
@@ -7234,28 +6731,45 @@ export const DECK = {
           "label": "Walizka",
           "pts": 6,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 4,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Dokumenty",
           "pts": 2,
           "aliases": [
-            "dokumenty"
+            "dokumenty",
+            "Dokumenty",
+            "dokumentyu",
+            "dokumentyem"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 1,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         }
       ]
@@ -7267,28 +6781,40 @@ export const DECK = {
           "label": "Margherita",
           "pts": 6,
           "aliases": [
-            "margherita"
+            "margherita",
+            "Margherita",
+            "margheritau",
+            "margheritaem"
           ]
         },
         {
           "label": "Pepperoni",
           "pts": 4,
           "aliases": [
-            "pepperoni"
+            "pepperoni",
+            "Pepperoni",
+            "pepperoniu",
+            "pepperoniem"
           ]
         },
         {
           "label": "Hawajska",
           "pts": 2,
           "aliases": [
-            "hawajska"
+            "hawajska",
+            "Hawajska",
+            "hawajskau",
+            "hawajskaem"
           ]
         },
         {
           "label": "Capricciosa",
           "pts": 1,
           "aliases": [
-            "capricciosa"
+            "capricciosa",
+            "Capricciosa",
+            "capricciosau",
+            "capricciosaem"
           ]
         }
       ]
@@ -7300,28 +6826,42 @@ export const DECK = {
           "label": "Pomadka",
           "pts": 6,
           "aliases": [
-            "pomadka"
+            "pomadka",
+            "Pomadka",
+            "pomadkau",
+            "pomadkaem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 4,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Portfel",
           "pts": 2,
           "aliases": [
-            "portfel"
+            "portfel",
+            "Portfel",
+            "portfelu",
+            "portfelem"
           ]
         },
         {
           "label": "Chusteczki",
           "pts": 1,
           "aliases": [
-            "chusteczki"
+            "chusteczki",
+            "Chusteczki",
+            "chusteczkiu",
+            "chusteczkiem"
           ]
         }
       ]
@@ -7333,28 +6873,45 @@ export const DECK = {
           "label": "Samochód",
           "pts": 6,
           "aliases": [
-            "samochód"
+            "samochód",
+            "Samochód",
+            "samochódu",
+            "samochódem",
+            "samochodu",
+            "samochodem",
+            "auto",
+            "auta",
+            "autem"
           ]
         },
         {
           "label": "Rower",
           "pts": 4,
           "aliases": [
-            "rower"
+            "rower",
+            "Rower",
+            "roweru",
+            "rowerem"
           ]
         },
         {
           "label": "Narzędzia",
           "pts": 2,
           "aliases": [
-            "narzędzia"
+            "narzędzia",
+            "Narzędzia",
+            "narzędziau",
+            "narzędziaem"
           ]
         },
         {
           "label": "Opony",
           "pts": 1,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         }
       ]
@@ -7366,28 +6923,46 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Czytam",
           "pts": 4,
           "aliases": [
-            "czytam"
+            "czytam",
+            "Czytam",
+            "czytamu",
+            "czytamem"
           ]
         },
         {
           "label": "Muzyka",
           "pts": 2,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Liczę",
           "pts": 1,
           "aliases": [
-            "liczę"
+            "liczę",
+            "Liczę",
+            "liczęu",
+            "liczęem"
           ]
         }
       ]
@@ -7399,28 +6974,40 @@ export const DECK = {
           "label": "Tańczą",
           "pts": 6,
           "aliases": [
-            "tańczą"
+            "tańczą",
+            "Tańczą",
+            "tańcząu",
+            "tańcząem"
           ]
         },
         {
           "label": "Jedzą",
           "pts": 4,
           "aliases": [
-            "jedzą"
+            "jedzą",
+            "Jedzą",
+            "jedząu",
+            "jedząem"
           ]
         },
         {
           "label": "Piją",
           "pts": 2,
           "aliases": [
-            "piją"
+            "piją",
+            "Piją",
+            "pijąu",
+            "pijąem"
           ]
         },
         {
           "label": "Śpiewają",
           "pts": 1,
           "aliases": [
-            "śpiewają"
+            "śpiewają",
+            "Śpiewają",
+            "śpiewająu",
+            "śpiewająem"
           ]
         }
       ]
@@ -7432,28 +7019,40 @@ export const DECK = {
           "label": "Tort",
           "pts": 6,
           "aliases": [
-            "tort"
+            "tort",
+            "Tort",
+            "tortu",
+            "tortem"
           ]
         },
         {
           "label": "Świeczki",
           "pts": 4,
           "aliases": [
-            "świeczki"
+            "świeczki",
+            "Świeczki",
+            "świeczkiu",
+            "świeczkiem"
           ]
         },
         {
           "label": "Prezenty",
           "pts": 2,
           "aliases": [
-            "prezenty"
+            "prezenty",
+            "Prezenty",
+            "prezentyu",
+            "prezentyem"
           ]
         },
         {
           "label": "Balony",
           "pts": 1,
           "aliases": [
-            "balony"
+            "balony",
+            "Balony",
+            "balonyu",
+            "balonyem"
           ]
         }
       ]
@@ -7465,28 +7064,43 @@ export const DECK = {
           "label": "Pieniądze",
           "pts": 6,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Rower",
           "pts": 4,
           "aliases": [
-            "rower"
+            "rower",
+            "Rower",
+            "roweru",
+            "rowerem"
           ]
         },
         {
           "label": "Zegarek",
           "pts": 2,
           "aliases": [
-            "zegarek"
+            "zegarek",
+            "Zegarek",
+            "zegareku",
+            "zegarekem"
           ]
         },
         {
           "label": "Biżuteria",
           "pts": 1,
           "aliases": [
-            "biżuteria"
+            "biżuteria",
+            "Biżuteria",
+            "biżuteriau",
+            "biżuteriaem"
           ]
         }
       ]
@@ -7498,28 +7112,40 @@ export const DECK = {
           "label": "Laptop",
           "pts": 6,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Monitor",
           "pts": 4,
           "aliases": [
-            "monitor"
+            "monitor",
+            "Monitor",
+            "monitoru",
+            "monitorem"
           ]
         },
         {
           "label": "Kubek",
           "pts": 2,
           "aliases": [
-            "kubek"
+            "kubek",
+            "Kubek",
+            "kubeku",
+            "kubekem"
           ]
         },
         {
           "label": "Lampka",
           "pts": 1,
           "aliases": [
-            "lampka"
+            "lampka",
+            "Lampka",
+            "lampkau",
+            "lampkaem"
           ]
         }
       ]
@@ -7531,28 +7157,43 @@ export const DECK = {
           "label": "Zeszyt",
           "pts": 6,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Książka",
           "pts": 4,
           "aliases": [
-            "książka"
+            "książka",
+            "Książka",
+            "książkau",
+            "książkaem",
+            "książki",
+            "książkę",
+            "lektura"
           ]
         },
         {
           "label": "Piórnik",
           "pts": 2,
           "aliases": [
-            "piórnik"
+            "piórnik",
+            "Piórnik",
+            "piórniku",
+            "piórnikem"
           ]
         },
         {
           "label": "Kanapka",
           "pts": 1,
           "aliases": [
-            "kanapka"
+            "kanapka",
+            "Kanapka",
+            "kanapkau",
+            "kanapkaem"
           ]
         }
       ]
@@ -7564,28 +7205,40 @@ export const DECK = {
           "label": "Odpoczywają",
           "pts": 6,
           "aliases": [
-            "odpoczywają"
+            "odpoczywają",
+            "Odpoczywają",
+            "odpoczywająu",
+            "odpoczywająem"
           ]
         },
         {
           "label": "Jedzą",
           "pts": 4,
           "aliases": [
-            "jedzą"
+            "jedzą",
+            "Jedzą",
+            "jedząu",
+            "jedząem"
           ]
         },
         {
           "label": "Spacerują",
           "pts": 2,
           "aliases": [
-            "spacerują"
+            "spacerują",
+            "Spacerują",
+            "spacerująu",
+            "spacerująem"
           ]
         },
         {
           "label": "Sprzątają",
           "pts": 1,
           "aliases": [
-            "sprzątają"
+            "sprzątają",
+            "Sprzątają",
+            "sprzątająu",
+            "sprzątająem"
           ]
         }
       ]
@@ -7597,28 +7250,40 @@ export const DECK = {
           "label": "Chleb",
           "pts": 6,
           "aliases": [
-            "chleb"
+            "chleb",
+            "Chleb",
+            "chlebu",
+            "chlebem"
           ]
         },
         {
           "label": "Bułki",
           "pts": 4,
           "aliases": [
-            "bułki"
+            "bułki",
+            "Bułki",
+            "bułkiu",
+            "bułkiem"
           ]
         },
         {
           "label": "Pączek",
           "pts": 2,
           "aliases": [
-            "pączek"
+            "pączek",
+            "Pączek",
+            "pączeku",
+            "pączekem"
           ]
         },
         {
           "label": "Drożdżówka",
           "pts": 1,
           "aliases": [
-            "drożdżówka"
+            "drożdżówka",
+            "Drożdżówka",
+            "drożdżówkau",
+            "drożdżówkaem"
           ]
         }
       ]
@@ -7630,28 +7295,40 @@ export const DECK = {
           "label": "Popcorn",
           "pts": 6,
           "aliases": [
-            "popcorn"
+            "popcorn",
+            "Popcorn",
+            "popcornu",
+            "popcornem"
           ]
         },
         {
           "label": "Nachosy",
           "pts": 4,
           "aliases": [
-            "nachosy"
+            "nachosy",
+            "Nachosy",
+            "nachosyu",
+            "nachosyem"
           ]
         },
         {
           "label": "Żelki",
           "pts": 2,
           "aliases": [
-            "żelki"
+            "żelki",
+            "Żelki",
+            "żelkiu",
+            "żelkiem"
           ]
         },
         {
           "label": "Chipsy",
           "pts": 1,
           "aliases": [
-            "chipsy"
+            "chipsy",
+            "Chipsy",
+            "chipsyu",
+            "chipsyem"
           ]
         }
       ]
@@ -7663,28 +7340,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Buty",
           "pts": 2,
           "aliases": [
-            "buty"
+            "buty",
+            "Buty",
+            "butyu",
+            "butyem"
           ]
         },
         {
           "label": "Słuchawki",
           "pts": 1,
           "aliases": [
-            "słuchawki"
+            "słuchawki",
+            "Słuchawki",
+            "słuchawkiu",
+            "słuchawkiem"
           ]
         }
       ]
@@ -7696,28 +7392,45 @@ export const DECK = {
           "label": "Jem",
           "pts": 6,
           "aliases": [
-            "jem"
+            "jem",
+            "Jem",
+            "jemu",
+            "jemem"
           ]
         },
         {
           "label": "Odpoczywam",
           "pts": 4,
           "aliases": [
-            "odpoczywam"
+            "odpoczywam",
+            "Odpoczywam",
+            "odpoczywamu",
+            "odpoczywamem"
           ]
         },
         {
           "label": "Prysznic",
           "pts": 2,
           "aliases": [
-            "prysznic"
+            "prysznic",
+            "Prysznic",
+            "prysznicu",
+            "prysznicem",
+            "prysznica",
+            "kąpiel",
+            "mycie"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -7729,28 +7442,43 @@ export const DECK = {
           "label": "Mydło",
           "pts": 6,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Pasta",
           "pts": 2,
           "aliases": [
-            "pasta"
+            "pasta",
+            "Pasta",
+            "pastau",
+            "pastaem"
           ]
         },
         {
           "label": "Szampon",
           "pts": 1,
           "aliases": [
-            "szampon"
+            "szampon",
+            "Szampon",
+            "szamponu",
+            "szamponem"
           ]
         }
       ]
@@ -7762,28 +7490,40 @@ export const DECK = {
           "label": "Jedzą",
           "pts": 6,
           "aliases": [
-            "jedzą"
+            "jedzą",
+            "Jedzą",
+            "jedząu",
+            "jedząem"
           ]
         },
         {
           "label": "Rozmawiają",
           "pts": 4,
           "aliases": [
-            "rozmawiają"
+            "rozmawiają",
+            "Rozmawiają",
+            "rozmawiająu",
+            "rozmawiająem"
           ]
         },
         {
           "label": "Piją",
           "pts": 2,
           "aliases": [
-            "piją"
+            "piją",
+            "Piją",
+            "pijąu",
+            "pijąem"
           ]
         },
         {
           "label": "Grillują",
           "pts": 1,
           "aliases": [
-            "grillują"
+            "grillują",
+            "Grillują",
+            "grillująu",
+            "grillująem"
           ]
         }
       ]
@@ -7795,28 +7535,40 @@ export const DECK = {
           "label": "Jajka",
           "pts": 6,
           "aliases": [
-            "jajka"
+            "jajka",
+            "Jajka",
+            "jajkau",
+            "jajkaem"
           ]
         },
         {
           "label": "Zając",
           "pts": 4,
           "aliases": [
-            "zając"
+            "zając",
+            "Zając",
+            "zającu",
+            "zającem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 2,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Mazurek",
           "pts": 1,
           "aliases": [
-            "mazurek"
+            "mazurek",
+            "Mazurek",
+            "mazureku",
+            "mazurekem"
           ]
         }
       ]
@@ -7828,28 +7580,40 @@ export const DECK = {
           "label": "Choinka",
           "pts": 6,
           "aliases": [
-            "choinka"
+            "choinka",
+            "Choinka",
+            "choinkau",
+            "choinkaem"
           ]
         },
         {
           "label": "Prezenty",
           "pts": 4,
           "aliases": [
-            "prezenty"
+            "prezenty",
+            "Prezenty",
+            "prezentyu",
+            "prezentyem"
           ]
         },
         {
           "label": "Opłatek",
           "pts": 2,
           "aliases": [
-            "opłatek"
+            "opłatek",
+            "Opłatek",
+            "opłateku",
+            "opłatekem"
           ]
         },
         {
           "label": "Pierogi",
           "pts": 1,
           "aliases": [
-            "pierogi"
+            "pierogi",
+            "Pierogi",
+            "pierogiu",
+            "pierogiem"
           ]
         }
       ]
@@ -7861,28 +7625,40 @@ export const DECK = {
           "label": "Ser",
           "pts": 6,
           "aliases": [
-            "ser"
+            "ser",
+            "Ser",
+            "seru",
+            "serem"
           ]
         },
         {
           "label": "Szynka",
           "pts": 4,
           "aliases": [
-            "szynka"
+            "szynka",
+            "Szynka",
+            "szynkau",
+            "szynkaem"
           ]
         },
         {
           "label": "Pomidor",
           "pts": 2,
           "aliases": [
-            "pomidor"
+            "pomidor",
+            "Pomidor",
+            "pomidoru",
+            "pomidorem"
           ]
         },
         {
           "label": "Sałata",
           "pts": 1,
           "aliases": [
-            "sałata"
+            "sałata",
+            "Sałata",
+            "sałatau",
+            "sałataem"
           ]
         }
       ]
@@ -7894,28 +7670,48 @@ export const DECK = {
           "label": "Kawa",
           "pts": 6,
           "aliases": [
-            "kawa"
+            "kawa",
+            "Kawa",
+            "kawau",
+            "kawaem",
+            "kawy",
+            "kawę",
+            "kawą",
+            "kawusia"
           ]
         },
         {
           "label": "Herbata",
           "pts": 4,
           "aliases": [
-            "herbata"
+            "herbata",
+            "Herbata",
+            "herbatau",
+            "herbataem"
           ]
         },
         {
           "label": "Woda",
           "pts": 2,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Sok",
           "pts": 1,
           "aliases": [
-            "sok"
+            "sok",
+            "Sok",
+            "soku",
+            "sokem"
           ]
         }
       ]
@@ -7927,28 +7723,40 @@ export const DECK = {
           "label": "Deszcz",
           "pts": 6,
           "aliases": [
-            "deszcz"
+            "deszcz",
+            "Deszcz",
+            "deszczu",
+            "deszczem"
           ]
         },
         {
           "label": "Choroba",
           "pts": 4,
           "aliases": [
-            "choroba"
+            "choroba",
+            "Choroba",
+            "chorobau",
+            "chorobaem"
           ]
         },
         {
           "label": "Awaria",
           "pts": 2,
           "aliases": [
-            "awaria"
+            "awaria",
+            "Awaria",
+            "awariau",
+            "awariaem"
           ]
         },
         {
           "label": "Kłótnia",
           "pts": 1,
           "aliases": [
-            "kłótnia"
+            "kłótnia",
+            "Kłótnia",
+            "kłótniau",
+            "kłótniaem"
           ]
         }
       ]
@@ -7960,28 +7768,44 @@ export const DECK = {
           "label": "Tabletka",
           "pts": 6,
           "aliases": [
-            "tabletka"
+            "tabletka",
+            "Tabletka",
+            "tabletkau",
+            "tabletkaem"
           ]
         },
         {
           "label": "Sen",
           "pts": 4,
           "aliases": [
-            "sen"
+            "sen",
+            "Sen",
+            "senu",
+            "senem"
           ]
         },
         {
           "label": "Woda",
           "pts": 2,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Odpoczynek",
           "pts": 1,
           "aliases": [
-            "odpoczynek"
+            "odpoczynek",
+            "Odpoczynek",
+            "odpoczyneku",
+            "odpoczynekem"
           ]
         }
       ]
@@ -7993,28 +7817,40 @@ export const DECK = {
           "label": "Grzyby",
           "pts": 6,
           "aliases": [
-            "grzyby"
+            "grzyby",
+            "Grzyby",
+            "grzybyu",
+            "grzybyem"
           ]
         },
         {
           "label": "Drzewa",
           "pts": 4,
           "aliases": [
-            "drzewa"
+            "drzewa",
+            "Drzewa",
+            "drzewau",
+            "drzewaem"
           ]
         },
         {
           "label": "Jagody",
           "pts": 2,
           "aliases": [
-            "jagody"
+            "jagody",
+            "Jagody",
+            "jagodyu",
+            "jagodyem"
           ]
         },
         {
           "label": "Zwierzęta",
           "pts": 1,
           "aliases": [
-            "zwierzęta"
+            "zwierzęta",
+            "Zwierzęta",
+            "zwierzętau",
+            "zwierzętaem"
           ]
         }
       ]
@@ -8026,28 +7862,40 @@ export const DECK = {
           "label": "Opalają",
           "pts": 6,
           "aliases": [
-            "opalają"
+            "opalają",
+            "Opalają",
+            "opalająu",
+            "opalająem"
           ]
         },
         {
           "label": "Pływają",
           "pts": 4,
           "aliases": [
-            "pływają"
+            "pływają",
+            "Pływają",
+            "pływająu",
+            "pływająem"
           ]
         },
         {
           "label": "Czytają",
           "pts": 2,
           "aliases": [
-            "czytają"
+            "czytają",
+            "Czytają",
+            "czytająu",
+            "czytająem"
           ]
         },
         {
           "label": "Budują",
           "pts": 1,
           "aliases": [
-            "budują"
+            "budują",
+            "Budują",
+            "budująu",
+            "budująem"
           ]
         }
       ]
@@ -8059,28 +7907,40 @@ export const DECK = {
           "label": "Kanapa",
           "pts": 6,
           "aliases": [
-            "kanapa"
+            "kanapa",
+            "Kanapa",
+            "kanapau",
+            "kanapaem"
           ]
         },
         {
           "label": "Telewizor",
           "pts": 4,
           "aliases": [
-            "telewizor"
+            "telewizor",
+            "Telewizor",
+            "telewizoru",
+            "telewizorem"
           ]
         },
         {
           "label": "Stół",
           "pts": 2,
           "aliases": [
-            "stół"
+            "stół",
+            "Stół",
+            "stółu",
+            "stółem"
           ]
         },
         {
           "label": "Fotel",
           "pts": 1,
           "aliases": [
-            "fotel"
+            "fotel",
+            "Fotel",
+            "fotelu",
+            "fotelem"
           ]
         }
       ]
@@ -8092,28 +7952,40 @@ export const DECK = {
           "label": "Bawić",
           "pts": 6,
           "aliases": [
-            "bawić"
+            "bawić",
+            "Bawić",
+            "bawiću",
+            "bawićem"
           ]
         },
         {
           "label": "Czytać",
           "pts": 4,
           "aliases": [
-            "czytać"
+            "czytać",
+            "Czytać",
+            "czytaću",
+            "czytaćem"
           ]
         },
         {
           "label": "Rysować",
           "pts": 2,
           "aliases": [
-            "rysować"
+            "rysować",
+            "Rysować",
+            "rysowaću",
+            "rysowaćem"
           ]
         },
         {
           "label": "Spacerować",
           "pts": 1,
           "aliases": [
-            "spacerować"
+            "spacerować",
+            "Spacerować",
+            "spacerowaću",
+            "spacerowaćem"
           ]
         }
       ]
@@ -8125,28 +7997,40 @@ export const DECK = {
           "label": "Podróżują",
           "pts": 6,
           "aliases": [
-            "podróżują"
+            "podróżują",
+            "Podróżują",
+            "podróżująu",
+            "podróżująem"
           ]
         },
         {
           "label": "Kupują",
           "pts": 4,
           "aliases": [
-            "kupują"
+            "kupują",
+            "Kupują",
+            "kupująu",
+            "kupująem"
           ]
         },
         {
           "label": "Oszczędzają",
           "pts": 2,
           "aliases": [
-            "oszczędzają"
+            "oszczędzają",
+            "Oszczędzają",
+            "oszczędzająu",
+            "oszczędzająem"
           ]
         },
         {
           "label": "Świętują",
           "pts": 1,
           "aliases": [
-            "świętują"
+            "świętują",
+            "Świętują",
+            "świętująu",
+            "świętująem"
           ]
         }
       ]
@@ -8158,28 +8042,40 @@ export const DECK = {
           "label": "Gotówka",
           "pts": 6,
           "aliases": [
-            "gotówka"
+            "gotówka",
+            "Gotówka",
+            "gotówkau",
+            "gotówkaem"
           ]
         },
         {
           "label": "Karta",
           "pts": 4,
           "aliases": [
-            "karta"
+            "karta",
+            "Karta",
+            "kartau",
+            "kartaem"
           ]
         },
         {
           "label": "Dowód",
           "pts": 2,
           "aliases": [
-            "dowód"
+            "dowód",
+            "Dowód",
+            "dowódu",
+            "dowódem"
           ]
         },
         {
           "label": "Paragon",
           "pts": 1,
           "aliases": [
-            "paragon"
+            "paragon",
+            "Paragon",
+            "paragonu",
+            "paragonem"
           ]
         }
       ]
@@ -8191,28 +8087,40 @@ export const DECK = {
           "label": "Ubierają",
           "pts": 6,
           "aliases": [
-            "ubierają"
+            "ubierają",
+            "Ubierają",
+            "ubierająu",
+            "ubierająem"
           ]
         },
         {
           "label": "Myją",
           "pts": 4,
           "aliases": [
-            "myją"
+            "myją",
+            "Myją",
+            "myjąu",
+            "myjąem"
           ]
         },
         {
           "label": "Sprawdzają",
           "pts": 2,
           "aliases": [
-            "sprawdzają"
+            "sprawdzają",
+            "Sprawdzają",
+            "sprawdzająu",
+            "sprawdzająem"
           ]
         },
         {
           "label": "Zamykają",
           "pts": 1,
           "aliases": [
-            "zamykają"
+            "zamykają",
+            "Zamykają",
+            "zamykająu",
+            "zamykająem"
           ]
         }
       ]
@@ -8224,28 +8132,40 @@ export const DECK = {
           "label": "Leki",
           "pts": 6,
           "aliases": [
-            "leki"
+            "leki",
+            "Leki",
+            "lekiu",
+            "lekiem"
           ]
         },
         {
           "label": "Witaminy",
           "pts": 4,
           "aliases": [
-            "witaminy"
+            "witaminy",
+            "Witaminy",
+            "witaminyu",
+            "witaminyem"
           ]
         },
         {
           "label": "Plastry",
           "pts": 2,
           "aliases": [
-            "plastry"
+            "plastry",
+            "Plastry",
+            "plastryu",
+            "plastryem"
           ]
         },
         {
           "label": "Syrop",
           "pts": 1,
           "aliases": [
-            "syrop"
+            "syrop",
+            "Syrop",
+            "syropu",
+            "syropem"
           ]
         }
       ]
@@ -8257,28 +8177,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -8290,28 +8225,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -8323,28 +8273,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -8356,28 +8321,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -8389,28 +8369,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -8422,28 +8417,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -8455,28 +8469,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -8488,28 +8521,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -8521,28 +8573,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -8554,28 +8625,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -8587,28 +8677,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -8620,28 +8724,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -8653,28 +8771,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -8686,28 +8818,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -8719,28 +8865,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -8752,28 +8912,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -8785,28 +8959,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -8818,28 +9006,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -8851,28 +9053,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -8884,28 +9100,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -8917,28 +9147,40 @@ export const DECK = {
           "label": "Kasa",
           "pts": 6,
           "aliases": [
-            "kasa"
+            "kasa",
+            "Kasa",
+            "kasau",
+            "kasaem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 4,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Klient",
           "pts": 2,
           "aliases": [
-            "klient"
+            "klient",
+            "Klient",
+            "klientu",
+            "klientem"
           ]
         },
         {
           "label": "Towar",
           "pts": 1,
           "aliases": [
-            "towar"
+            "towar",
+            "Towar",
+            "towaru",
+            "towarem"
           ]
         }
       ]
@@ -8950,28 +9192,40 @@ export const DECK = {
           "label": "Kasa",
           "pts": 6,
           "aliases": [
-            "kasa"
+            "kasa",
+            "Kasa",
+            "kasau",
+            "kasaem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 4,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Klient",
           "pts": 2,
           "aliases": [
-            "klient"
+            "klient",
+            "Klient",
+            "klientu",
+            "klientem"
           ]
         },
         {
           "label": "Towar",
           "pts": 1,
           "aliases": [
-            "towar"
+            "towar",
+            "Towar",
+            "towaru",
+            "towarem"
           ]
         }
       ]
@@ -8983,28 +9237,40 @@ export const DECK = {
           "label": "Kasa",
           "pts": 6,
           "aliases": [
-            "kasa"
+            "kasa",
+            "Kasa",
+            "kasau",
+            "kasaem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 4,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Klient",
           "pts": 2,
           "aliases": [
-            "klient"
+            "klient",
+            "Klient",
+            "klientu",
+            "klientem"
           ]
         },
         {
           "label": "Towar",
           "pts": 1,
           "aliases": [
-            "towar"
+            "towar",
+            "Towar",
+            "towaru",
+            "towarem"
           ]
         }
       ]
@@ -9016,28 +9282,40 @@ export const DECK = {
           "label": "Kasa",
           "pts": 6,
           "aliases": [
-            "kasa"
+            "kasa",
+            "Kasa",
+            "kasau",
+            "kasaem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 4,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Klient",
           "pts": 2,
           "aliases": [
-            "klient"
+            "klient",
+            "Klient",
+            "klientu",
+            "klientem"
           ]
         },
         {
           "label": "Towar",
           "pts": 1,
           "aliases": [
-            "towar"
+            "towar",
+            "Towar",
+            "towaru",
+            "towarem"
           ]
         }
       ]
@@ -9049,28 +9327,40 @@ export const DECK = {
           "label": "Kasa",
           "pts": 6,
           "aliases": [
-            "kasa"
+            "kasa",
+            "Kasa",
+            "kasau",
+            "kasaem"
           ]
         },
         {
           "label": "Koszyk",
           "pts": 4,
           "aliases": [
-            "koszyk"
+            "koszyk",
+            "Koszyk",
+            "koszyku",
+            "koszykem"
           ]
         },
         {
           "label": "Klient",
           "pts": 2,
           "aliases": [
-            "klient"
+            "klient",
+            "Klient",
+            "klientu",
+            "klientem"
           ]
         },
         {
           "label": "Towar",
           "pts": 1,
           "aliases": [
-            "towar"
+            "towar",
+            "Towar",
+            "towaru",
+            "towarem"
           ]
         }
       ]
@@ -9082,28 +9372,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -9115,28 +9424,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -9148,28 +9476,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -9181,28 +9528,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -9214,28 +9580,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -9247,28 +9632,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -9280,28 +9685,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -9313,28 +9738,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -9346,28 +9791,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -9379,28 +9844,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -9412,28 +9897,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -9445,28 +9944,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -9478,28 +9991,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -9511,28 +10038,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -9544,28 +10085,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -9577,28 +10132,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -9610,28 +10177,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -9643,28 +10222,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -9676,28 +10267,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -9709,28 +10312,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -9742,28 +10357,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9775,28 +10409,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9808,28 +10461,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9841,28 +10513,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9874,28 +10565,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9907,28 +10617,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9940,28 +10669,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -9973,28 +10721,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -10006,28 +10773,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -10039,28 +10825,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -10072,28 +10877,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -10105,28 +10930,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -10138,28 +10983,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -10171,28 +11036,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -10204,28 +11089,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -10237,28 +11142,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -10270,28 +11190,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -10303,28 +11238,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -10336,28 +11286,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -10369,28 +11334,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -10402,28 +11382,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -10435,28 +11429,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -10468,28 +11476,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -10501,28 +11523,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -10534,28 +11570,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -10567,28 +11617,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10600,28 +11664,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10633,28 +11711,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10666,28 +11758,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10699,28 +11805,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10732,28 +11852,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10765,28 +11899,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10798,28 +11946,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10831,28 +11993,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10864,28 +12040,42 @@ export const DECK = {
           "label": "Bagaż",
           "pts": 6,
           "aliases": [
-            "bagaż"
+            "bagaż",
+            "Bagaż",
+            "bagażu",
+            "bagażem"
           ]
         },
         {
           "label": "Bilet",
           "pts": 4,
           "aliases": [
-            "bilet"
+            "bilet",
+            "Bilet",
+            "biletu",
+            "biletem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Walizka",
           "pts": 1,
           "aliases": [
-            "walizka"
+            "walizka",
+            "Walizka",
+            "walizkau",
+            "walizkaem"
           ]
         }
       ]
@@ -10897,28 +12087,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -10930,28 +12135,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -10963,28 +12183,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -10996,28 +12231,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11029,28 +12279,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11062,28 +12327,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -11095,28 +12380,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -11128,28 +12433,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -11161,28 +12486,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -11194,28 +12539,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -11227,28 +12592,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -11260,28 +12637,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -11293,28 +12682,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -11326,28 +12727,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -11359,28 +12772,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -11392,28 +12817,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11425,28 +12869,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11458,28 +12921,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11491,28 +12973,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11524,28 +13025,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11557,28 +13077,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11590,28 +13125,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11623,28 +13173,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11656,28 +13221,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11689,28 +13269,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11722,28 +13317,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11755,28 +13365,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11788,28 +13413,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11821,28 +13461,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -11854,28 +13509,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11887,28 +13561,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11920,28 +13613,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11953,28 +13665,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -11986,28 +13717,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12019,28 +13769,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12052,28 +13821,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12085,28 +13873,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12118,28 +13925,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12151,28 +13977,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12184,28 +14029,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12217,28 +14081,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12250,28 +14133,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12283,28 +14185,47 @@ export const DECK = {
           "label": "Woda",
           "pts": 6,
           "aliases": [
-            "woda"
+            "woda",
+            "Woda",
+            "wodau",
+            "wodaem",
+            "wody",
+            "wodę",
+            "wodą",
+            "napój"
           ]
         },
         {
           "label": "Ręcznik",
           "pts": 4,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Drzewo",
           "pts": 2,
           "aliases": [
-            "drzewo"
+            "drzewo",
+            "Drzewo",
+            "drzewou",
+            "drzewoem"
           ]
         },
         {
           "label": "Piasek",
           "pts": 1,
           "aliases": [
-            "piasek"
+            "piasek",
+            "Piasek",
+            "piaseku",
+            "piasekem"
           ]
         }
       ]
@@ -12316,28 +14237,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -12349,28 +14289,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -12382,28 +14341,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -12415,28 +14393,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -12448,28 +14445,47 @@ export const DECK = {
           "label": "Muzyka",
           "pts": 6,
           "aliases": [
-            "muzyka"
+            "muzyka",
+            "Muzyka",
+            "muzykau",
+            "muzykaem",
+            "muzyki",
+            "piosenka",
+            "utwór",
+            "melodia"
           ]
         },
         {
           "label": "Ludzie",
           "pts": 4,
           "aliases": [
-            "ludzie"
+            "ludzie",
+            "Ludzie",
+            "ludzieu",
+            "ludzieem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Zabawa",
           "pts": 1,
           "aliases": [
-            "zabawa"
+            "zabawa",
+            "Zabawa",
+            "zabawau",
+            "zabawaem"
           ]
         }
       ]
@@ -12481,28 +14497,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -12514,28 +14542,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -12547,28 +14587,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -12580,28 +14632,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -12613,28 +14677,40 @@ export const DECK = {
           "label": "Długopis",
           "pts": 6,
           "aliases": [
-            "długopis"
+            "długopis",
+            "Długopis",
+            "długopisu",
+            "długopisem"
           ]
         },
         {
           "label": "Zeszyt",
           "pts": 4,
           "aliases": [
-            "zeszyt"
+            "zeszyt",
+            "Zeszyt",
+            "zeszytu",
+            "zeszytem"
           ]
         },
         {
           "label": "Laptop",
           "pts": 2,
           "aliases": [
-            "laptop"
+            "laptop",
+            "Laptop",
+            "laptopu",
+            "laptopem"
           ]
         },
         {
           "label": "Krzesło",
           "pts": 1,
           "aliases": [
-            "krzesło"
+            "krzesło",
+            "Krzesło",
+            "krzesłou",
+            "krzesłoem"
           ]
         }
       ]
@@ -12646,28 +14722,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12679,28 +14775,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12712,28 +14828,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12745,28 +14881,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12778,28 +14934,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12811,28 +14987,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12844,28 +15040,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12877,28 +15093,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12910,28 +15146,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12943,28 +15199,48 @@ export const DECK = {
           "label": "Telefon",
           "pts": 6,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Pieniądze",
           "pts": 4,
           "aliases": [
-            "pieniądze"
+            "pieniądze",
+            "Pieniądze",
+            "pieniądzeu",
+            "pieniądzeem",
+            "gotówka",
+            "kasa",
+            "banknoty"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 2,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         },
         {
           "label": "Klucze",
           "pts": 1,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         }
       ]
@@ -12976,28 +15252,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -13009,28 +15299,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -13042,28 +15346,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -13075,28 +15393,42 @@ export const DECK = {
           "label": "Klucze",
           "pts": 6,
           "aliases": [
-            "klucze"
+            "klucze",
+            "Klucze",
+            "kluczeu",
+            "kluczeem"
           ]
         },
         {
           "label": "Opony",
           "pts": 4,
           "aliases": [
-            "opony"
+            "opony",
+            "Opony",
+            "oponyu",
+            "oponyem"
           ]
         },
         {
           "label": "Paliwo",
           "pts": 2,
           "aliases": [
-            "paliwo"
+            "paliwo",
+            "Paliwo",
+            "paliwou",
+            "paliwoem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 1,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         }
       ]
@@ -13108,28 +15440,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -13141,28 +15488,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -13174,28 +15536,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -13207,28 +15584,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -13240,28 +15632,43 @@ export const DECK = {
           "label": "Ręcznik",
           "pts": 6,
           "aliases": [
-            "ręcznik"
+            "ręcznik",
+            "Ręcznik",
+            "ręczniku",
+            "ręcznikem",
+            "ręcznika",
+            "ręcznikiem",
+            "ręczniki"
           ]
         },
         {
           "label": "Poduszka",
           "pts": 4,
           "aliases": [
-            "poduszka"
+            "poduszka",
+            "Poduszka",
+            "poduszkau",
+            "poduszkaem"
           ]
         },
         {
           "label": "Mydło",
           "pts": 2,
           "aliases": [
-            "mydło"
+            "mydło",
+            "Mydło",
+            "mydłou",
+            "mydłoem"
           ]
         },
         {
           "label": "Ubrania",
           "pts": 1,
           "aliases": [
-            "ubrania"
+            "ubrania",
+            "Ubrania",
+            "ubraniau",
+            "ubraniaem"
           ]
         }
       ]
@@ -13273,28 +15680,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -13306,28 +15728,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -13339,28 +15776,43 @@ export const DECK = {
           "label": "Garnek",
           "pts": 6,
           "aliases": [
-            "garnek"
+            "garnek",
+            "Garnek",
+            "garneku",
+            "garnekem"
           ]
         },
         {
           "label": "Nóż",
           "pts": 4,
           "aliases": [
-            "nóż"
+            "nóż",
+            "Nóż",
+            "nóżu",
+            "nóżem"
           ]
         },
         {
           "label": "Talerz",
           "pts": 2,
           "aliases": [
-            "talerz"
+            "talerz",
+            "Talerz",
+            "talerzu",
+            "talerzem"
           ]
         },
         {
           "label": "Jedzenie",
           "pts": 1,
           "aliases": [
-            "jedzenie"
+            "jedzenie",
+            "Jedzenie",
+            "jedzenieu",
+            "jedzenieem",
+            "posiłek",
+            "kanapka",
+            "przekąska"
           ]
         }
       ]
@@ -13372,28 +15824,40 @@ export const DECK = {
           "label": "Impreza",
           "pts": 6,
           "aliases": [
-            "impreza"
+            "impreza",
+            "Impreza",
+            "imprezau",
+            "imprezaem"
           ]
         },
         {
           "label": "Film",
           "pts": 4,
           "aliases": [
-            "film"
+            "film",
+            "Film",
+            "filmu",
+            "filmem"
           ]
         },
         {
           "label": "Kolacja",
           "pts": 2,
           "aliases": [
-            "kolacja"
+            "kolacja",
+            "Kolacja",
+            "kolacjau",
+            "kolacjaem"
           ]
         },
         {
           "label": "Spacer",
           "pts": 1,
           "aliases": [
-            "spacer"
+            "spacer",
+            "Spacer",
+            "spaceru",
+            "spacerem"
           ]
         }
       ]
@@ -13405,28 +15869,40 @@ export const DECK = {
           "label": "Namiot",
           "pts": 6,
           "aliases": [
-            "namiot"
+            "namiot",
+            "Namiot",
+            "namiotu",
+            "namiotem"
           ]
         },
         {
           "label": "Latarka",
           "pts": 4,
           "aliases": [
-            "latarka"
+            "latarka",
+            "Latarka",
+            "latarkau",
+            "latarkaem"
           ]
         },
         {
           "label": "Śpiwór",
           "pts": 2,
           "aliases": [
-            "śpiwór"
+            "śpiwór",
+            "Śpiwór",
+            "śpiwóru",
+            "śpiwórem"
           ]
         },
         {
           "label": "Ognisko",
           "pts": 1,
           "aliases": [
-            "ognisko"
+            "ognisko",
+            "Ognisko",
+            "ogniskou",
+            "ogniskoem"
           ]
         }
       ]
@@ -13438,28 +15914,40 @@ export const DECK = {
           "label": "Kwiaty",
           "pts": 6,
           "aliases": [
-            "kwiaty"
+            "kwiaty",
+            "Kwiaty",
+            "kwiatyu",
+            "kwiatyem"
           ]
         },
         {
           "label": "Czekolada",
           "pts": 4,
           "aliases": [
-            "czekolada"
+            "czekolada",
+            "Czekolada",
+            "czekoladau",
+            "czekoladaem"
           ]
         },
         {
           "label": "Perfumy",
           "pts": 2,
           "aliases": [
-            "perfumy"
+            "perfumy",
+            "Perfumy",
+            "perfumyu",
+            "perfumyem"
           ]
         },
         {
           "label": "Zabawka",
           "pts": 1,
           "aliases": [
-            "zabawka"
+            "zabawka",
+            "Zabawka",
+            "zabawkau",
+            "zabawkaem"
           ]
         }
       ]
@@ -13471,28 +15959,42 @@ export const DECK = {
           "label": "Lampka",
           "pts": 6,
           "aliases": [
-            "lampka"
+            "lampka",
+            "Lampka",
+            "lampkau",
+            "lampkaem"
           ]
         },
         {
           "label": "Szafka",
           "pts": 4,
           "aliases": [
-            "szafka"
+            "szafka",
+            "Szafka",
+            "szafkau",
+            "szafkaem"
           ]
         },
         {
           "label": "Telefon",
           "pts": 2,
           "aliases": [
-            "telefon"
+            "telefon",
+            "Telefon",
+            "telefonu",
+            "telefonem",
+            "komórka",
+            "smartfon"
           ]
         },
         {
           "label": "Budzik",
           "pts": 1,
           "aliases": [
-            "budzik"
+            "budzik",
+            "Budzik",
+            "budziku",
+            "budzikem"
           ]
         }
       ]
@@ -14102,9 +16604,5 @@ export const DECK = {
   ]
 };
 
-const EXPECTED_COUNTS = { marilyn: 400, spy: 120, spyQuestions: 200, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
-for (const [poolName, expected] of Object.entries(EXPECTED_COUNTS)) {
-  if (!Array.isArray(DECK[poolName]) || DECK[poolName].length !== expected) {
-    throw new Error(`Nieprawidłowa pula ${poolName}: oczekiwano ${expected}, otrzymano ${DECK[poolName]?.length ?? 0}`);
-  }
-}
+const EXPECTED_COUNTS = { marilyn: 300, spy: 109, spyQuestions: 200, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
+for (const [poolName, expected] of Object.entries(EXPECTED_COUNTS)) { if (!Array.isArray(DECK[poolName]) || DECK[poolName].length !== expected) throw new Error(`Nieprawidłowa pula ${poolName}: oczekiwano ${expected}, otrzymano ${DECK[poolName]?.length ?? 0}`); }

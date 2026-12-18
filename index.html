@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Zero Presji Show — Gra Imprezowa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -896,6 +896,50 @@
       background: rgba(255, 179, 0, 0.18);
       color: var(--accent-gold-bright);
     }
+
+
+    html, body, button, input { touch-action: manipulation; }
+    .container:has(.host-root) { max-width: 100%; padding: 8px 12px 32px; }
+    .host-dashboard { max-width: 1500px; margin: 0 auto; padding: 18px 22px 40px; }
+    .host-head { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:18px; padding:14px 18px; border:1px solid rgba(255,179,0,.35); border-radius:20px; background:linear-gradient(110deg,rgba(8,8,12,.98),rgba(35,12,20,.96)); box-shadow:0 12px 36px rgba(0,0,0,.35),0 0 25px rgba(229,28,35,.12); }
+    .host-brand { display:flex; align-items:center; gap:16px; min-width:0; }
+    .host-brand img { width:88px; height:88px; object-fit:contain; border-radius:50%; background:#fff; box-shadow:0 0 0 2px #d89b18,0 0 22px rgba(255,179,0,.22); }
+    .host-brand-title { font-family:'Anton','Bebas Neue',sans-serif; font-size:clamp(22px,3vw,36px); letter-spacing:.04em; line-height:1; }
+    .host-kicker { color:var(--accent-gold); font-size:11px; font-weight:900; letter-spacing:.16em; margin-bottom:6px; }
+    .host-live { border:1px solid rgba(34,197,94,.45); color:#86efac; background:rgba(34,197,94,.1); border-radius:999px; padding:10px 14px; font-size:12px; font-weight:900; white-space:nowrap; }
+    .host-grid { display:grid; grid-template-columns:minmax(320px,1.05fr) minmax(270px,.72fr) minmax(360px,1.15fr); gap:16px; align-items:stretch; }
+    .host-panel { background:linear-gradient(145deg,rgba(19,17,28,.97),rgba(12,13,22,.98)); border:1px solid rgba(139,92,246,.48); border-radius:22px; padding:18px; box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04); min-width:0; }
+    .host-panel h2 { margin:0 0 16px; font-size:16px; letter-spacing:.04em; color:#fff; }
+    .host-score-row { margin:13px 0; }
+    .host-score-label { display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:850; margin-bottom:7px; }
+    .host-score-label strong { font-family:'Bebas Neue',sans-serif; font-size:25px; color:#fff; white-space:nowrap; }
+    .host-score-track { height:13px; border-radius:99px; overflow:hidden; background:rgba(148,163,184,.18); }
+    .host-score-fill { height:100%; border-radius:99px; box-shadow:0 0 14px currentColor; }
+    .host-timer-panel { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; min-height:260px; background:radial-gradient(circle,rgba(124,58,237,.25),rgba(10,12,22,.98) 70%); }
+    .host-timer { font-family:'Bebas Neue',sans-serif; font-size:clamp(64px,8vw,108px); line-height:.95; letter-spacing:.04em; color:#ffd166; text-shadow:0 0 24px rgba(255,209,102,.4); }
+    .host-timer-label { color:#b9b5d0; font-size:11px; font-weight:900; letter-spacing:.16em; margin-top:10px; }
+    .host-game-title { font-size:clamp(21px,2.4vw,32px); line-height:1.15; font-weight:950; margin:8px 0 14px; }
+    .host-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+    .host-meta-box { padding:13px; border-radius:14px; background:rgba(255,255,255,.055); border:1px solid rgba(148,163,184,.18); }
+    .host-meta-box small { display:block; color:#aab0c4; font-weight:800; font-size:10px; text-transform:uppercase; margin-bottom:6px; }
+    .host-meta-box strong { font-size:17px; color:#fff; }
+    .host-announcement { grid-column:2 / 4; background:linear-gradient(100deg,rgba(120,53,15,.25),rgba(88,28,135,.22)); border-color:rgba(236,180,67,.48); display:flex; align-items:center; gap:14px; }
+    .host-announcement .announce-icon { font-size:32px; }
+    .host-announcement strong { display:block; color:#ffd166; font-size:12px; letter-spacing:.08em; margin-bottom:5px; }
+    .host-announcement p { margin:0; font-size:clamp(17px,2vw,24px); font-weight:900; }
+    .host-controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; }
+    .host-controls button { min-height:76px; font-size:14px; font-weight:950; border-radius:16px; }
+    .host-controls .btn-gold { background:linear-gradient(135deg,#9a5a00,#e6a51a); }
+    .host-team-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:16px 0; }
+    .host-team-card { padding:12px 14px; border-radius:14px; background:rgba(255,255,255,.045); border:1px solid var(--border); }
+    .host-team-card strong { display:block; margin-bottom:6px; }
+    .host-team-card .slot-pill { margin-top:6px; }
+    .host-stage { margin-top:16px; }
+    .host-stage .secret-box { margin:0; }
+    @media (max-width:1050px) { .host-grid { grid-template-columns:1fr 1fr; } .host-announcement { grid-column:1 / -1; } .host-game-panel { grid-column:1 / -1; } }
+    @media (max-width:680px) { .host-dashboard { padding:10px 10px 28px; } .host-head { padding:10px; } .host-brand img { width:62px;height:62px; } .host-live { font-size:10px;padding:8px; } .host-grid { grid-template-columns:1fr; } .host-announcement { grid-column:auto; } .host-controls { grid-template-columns:1fr 1fr; } .host-timer-panel { min-height:190px; } .host-team-list { grid-template-columns:1fr; } }
+    @media (max-width:390px) { .host-controls { grid-template-columns:1fr; } .host-meta { grid-template-columns:1fr; } }
+
   </style>
 </head>
 <body data-theme="original">
@@ -939,6 +983,9 @@
       cloudAvailable = false;
     }
 
+    document.addEventListener("dblclick", (event) => event.preventDefault(), { passive: false });
+    document.addEventListener("gesturestart", (event) => event.preventDefault(), { passive: false });
+
     const GAMES = [
       { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 4×N tur po 60s", icon: "💋", rules: "4×N tur po 60s (każda osoba 2× podpowiada i 2× zgaduje). +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
       { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "Lokalizacje i pytania • 2–6 par", icon: "🕵️", rules: "1 lub 2 szpiegów. Podejrzyj rolę w tajemnicy, odpowiedz na 2 pytania, wskaż szpiega (2/4 pkt) lub zgadnij lokalizację." },
@@ -964,6 +1011,7 @@
       selectedGameId: "marilyn",
       localMode: "team", // team | loose
       pairCount: 2,
+      localPlayerNames: {},
       mpRoomCode: "",
       mpRoomData: null,
       mpUnsubscribe: null,
@@ -1144,6 +1192,25 @@
       return questions.length ? questions[Math.abs(seedIdx) % questions.length] : "Jakie dwie rzeczy kojarzą ci się z tym miejscem?";
     }
 
+
+    function normalizeAnswerText(value) {
+      return String(value || "").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l").replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+    }
+    function answerStem(value) {
+      let word = normalizeAnswerText(value).replace(/\s+/g, " ");
+      const endings = ["owego","owej","owym","owie","ami","ach","ego","emu","om","owi","ami","em","ie","ów","ą","ę","y","a","u","i","e","o"];
+      for (const ending of endings) { if (word.length > ending.length + 2 && word.endsWith(ending)) { word = word.slice(0, -ending.length); break; } }
+      return word;
+    }
+    function surveyAnswerMatches(answer, rawInput) {
+      const input = normalizeAnswerText(rawInput);
+      if (!input) return false;
+      const accepted = [answer.label, ...(answer.aliases || [])].map(normalizeAnswerText).filter(Boolean);
+      if (accepted.some((candidate) => input === candidate || (candidate.length >= 4 && input.split(" ").includes(candidate)))) return true;
+      const inputWords = input.split(" ");
+      return accepted.some(candidate => candidate.split(" ").some(cw => inputWords.some(iw => iw.length >= 3 && answerStem(iw) === answerStem(cw))));
+    }
+
     function pickRandomDistinct(arr, count) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1210,33 +1277,25 @@
         const totalSlots = n * 2;
         const allSlots = Array.from({ length: totalSlots }, (_, i) => i);
         const spySlots = pickRandomDistinct(allSlots, spyCount);
+        const questionCount = totalSlots * 2;
+        const questionsBySlot = {};
+        for (let q = 0; q < questionCount; q++) questionsBySlot[q] = pickSpyQuestion(roundIdx * questionCount + q);
         return {
           location: item.location,
-          question: pickSpyQuestion(roundIdx),
+          questionsBySlot,
           questionSeed: roundIdx,
           spySlots,
           questionRound: 1,
           questionTurnIdx: 0,
-          phase: "questions", // questions | buzzer | resolved
+          phase: "reveal", // reveal -> questions -> buzzer -> resolved
           firstClicker: null,
           resultSummary: ""
         };
       }
 
       if (gameId === "rewolwer") {
-        // Wszystkim drużynom przypisujemy to samo hasło.
-        // Zamiana A->B na B->A dopiero PO zgadnięciu hasła (solvedCount).
-        const solvedCount = 0;
-        const clueSlot = solvedCount % 2 === 0 ? "A" : "B";
-        return {
-          word: item.word,
-          cardSeed: roundIdx,
-          solvedCount,
-          activeTeamIdx: 0,
-          clueSlot,
-          guessSlot: clueSlot === "A" ? "B" : "A",
-          lastWinnerIdx: null
-        };
+        // Wszystkie drużyny grają równolegle: A podpowiada, B zgaduje.
+        return { word: item.word, cardSeed: roundIdx, solvedCount: 0, roundSolved: false, clueSlot: "A", guessSlot: "B", lastWinnerIdx: null };
       }
 
       if (gameId === "9_5s") {
@@ -1568,6 +1627,10 @@
 
           <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA PAR W ROZGRYWCE:</div>
           <div class="flex-row" style="justify-content:center;">${pairBtns}</div>
+          <div style="margin:16px auto 4px;max-width:760px;text-align:left;">
+            <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px;">IMIONA GRACZY – TRYB JEDNEGO TELEFONU</div>
+            <div class="host-team-list">${Array.from({length:state.pairCount},(_,i)=>`<div class="host-team-card"><strong>${TEAM_COLORS[i].dot} ${TEAM_COLORS[i].name}</strong><div class="flex-row"><input class="input-control" data-local-player="${i}_A" placeholder="Imię osoby A" value="${state.localPlayerNames[`${i}_A`] || ""}" style="min-width:0;flex:1;"><input class="input-control" data-local-player="${i}_B" placeholder="Imię osoby B" value="${state.localPlayerNames[`${i}_B`] || ""}" style="min-width:0;flex:1;"></div></div>`).join("")}</div>
+          </div>
           ${renderPoolBadgeHtml(game.id, false)}
         </div>
 
@@ -1618,6 +1681,9 @@
         </div>
       `;
 
+      document.querySelectorAll("[data-local-player]").forEach((input) => {
+        input.addEventListener("input", () => { state.localPlayerNames[input.getAttribute("data-local-player")] = input.value; });
+      });
       document.querySelectorAll("[data-pair-count]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.pairCount = Number(btn.getAttribute("data-pair-count"));
@@ -1627,7 +1693,9 @@
 
       document.getElementById("startLocalTeamCard").addEventListener("click", () => {
         state.localMode = "team";
-        initLocalGame(game.id, "team", state.pairCount);
+        const names = Object.values(state.localPlayerNames).map(v => String(v || "").trim()).filter(Boolean);
+        if (new Set(names.map(v => v.toLocaleLowerCase("pl-PL"))).size !== names.length) { alert("Każdy gracz musi mieć inne imię."); return; }
+        initLocalGame(game.id, "team", state.pairCount, state.localPlayerNames);
         state.screen = "play_local";
         render();
       });
@@ -1771,7 +1839,7 @@
         return;
       }
       setTopbar("🏠 Wyjdź", `HOST • POKÓJ #${room.code}`, true);
-      root.innerHTML = `<div id="mpHostDynamic"></div>`;
+      root.innerHTML = `<div id="mpHostDynamic" class="host-root"></div>`;
       renderMpHostBody();
       startMpHostTimerLoop();
     }
@@ -1932,31 +2000,26 @@
         `;
       } else if (room.gameId === "spy") {
         const spyCount = (rd.spySlots || []).length;
+        const qIdx = (rd.questionRound - 1) * room.teams.length * 2 + (rd.questionTurnIdx || 0);
+        const qSlot = Math.min(room.teams.length * 2 - 1, rd.questionTurnIdx || 0);
+        const qTeam = room.teams[Math.floor(qSlot / 2)];
+        const qPerson = qSlot % 2 === 0 ? "A" : "B";
+        const qText = rd.questionsBySlot && rd.questionsBySlot[qSlot + ((rd.questionRound || 1) - 1) * room.teams.length * 2];
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🕵️ GRA W SZPIEGA • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA PYTAŃ ${rd.questionRound || 1}/2
-            </div>
-            <div style="font-size:19px;font-weight:800;margin:8px 0;">Pytanie: „${rd.question}”</div>
-            <p style="margin:0;font-size:12.5px;color:var(--muted);">
-              Gracze mają przycisk „Podejrzyj rolę (gdy nikt nie patrzy)” na swoim telefonie. Po 2 turach pytań ktoś musi kliknąć zgłoszenie jako pierwszy!
-            </p>
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA ${rd.questionRound || 1}/2</div>
+            <div class="secret-word" style="font-size:22px;">${rd.phase === "reveal" ? "Etap zapoznania z rolami i lokalizacją" : `${qTeam ? qTeam.name : "Gracz"} • Osoba ${qPerson}`}</div>
+            <div style="font-size:16px;font-weight:800;margin:8px 0;">${rd.phase === "reveal" ? "Najpierw każdy gracz musi podejrzeć swoją rolę." : `Pytanie dla tej osoby: „${qText || "—"}”`}</div>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">Każdy gracz ma własne pytanie z osobnej puli. Pytania nie są powiązane z lokalizacją.</p>
             ${rd.firstClicker ? `<div class="ok-msg">🚨 Pierwsze zgłoszenie kliknął(a): <strong>${rd.firstClicker}</strong>!</div>` : ""}
           </div>
         `;
       } else if (room.gameId === "rewolwer") {
-        const activeTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🔫 REWOLWER • WSPÓLNE HASŁO • BEZ LIMITU CZASU (1 SŁOWO)
-            </div>
-            <div class="secret-word">
-              Teraz podpowiada: ${activeTeam.dot} ${activeTeam.name} (Osoba ${rd.clueSlot} → Osoba ${rd.guessSlot})
-            </div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
-              Zamiana ról A↔B następuje dopiero po odgadnięciu hasła (+2 pkt dla trafiającej drużyny).
-            </p>
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • WSZYSTKIE DRUŻYNY RÓWNOLEGLE</div>
+            <div class="secret-word">Osoba ${rd.clueSlot || "A"} podpowiada • Osoba ${rd.guessSlot || "B"} zgaduje</div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Każdy podpowiadający A widzi wspólne hasło. Zgadujący B widzą przycisk „Zgadł +2 pkt”. Po pierwszym trafieniu role zmieniają się we wszystkich drużynach.</p>${rd.lastWinnerIdx !== null && rd.lastWinnerIdx !== undefined ? `<div class="ok-msg">Ostatnio trafiła: ${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} (+2 pkt)</div>` : ""}
           </div>
         `;
       } else if (room.gameId === "9_5s") {
@@ -1985,7 +2048,7 @@
         const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / room.teams.length) + 1);
         const ansHtml = (rd.answers || []).map((a) => `
           <div class="slot-pill ${a.revealed ? "connected" : ""}">
-            <span>${a.revealed ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
+            <span>${(rd.phase === "summary" || a.revealed) ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
             <strong>${a.pts} pkt</strong>
           </div>
         `).join("");
@@ -2001,41 +2064,54 @@
         `;
       }
 
+      const sortedTeams = [...room.teams].sort((a,b) => (b.score || 0) - (a.score || 0));
+      const maxScore = Math.max(1, ...sortedTeams.map(t => Math.max(0, t.score || 0)));
+      const chartColors = ["#20b8ff", "#ff3eae", "#a855f7", "#ffb020", "#22c55e", "#f43f5e"];
+      const chartHtml = sortedTeams.map((t, i) => `
+        <div class="host-score-row"><div class="host-score-label"><span>${i === 0 ? "👑 " : ""}${t.dot} ${t.name}</span><strong>${t.score || 0} pkt</strong></div>
+          <div class="host-score-track"><div class="host-score-fill" style="width:${Math.max(0,(t.score || 0)/maxScore*100)}%;background:${chartColors[room.teams.indexOf(t) % chartColors.length]};color:${chartColors[room.teams.indexOf(t) % chartColors.length]};"></div></div></div>`).join("");
+      let timerValue = "—";
+      if (["marilyn", "gra_na_p", "9_5s"].includes(room.gameId)) timerValue = `${rd.secondsLeft ?? (room.gameId === "9_5s" ? 10 : 60)}s`;
+      let currentPlayerLabel = "Oczekiwanie na start";
+      let nextPlayerLabel = "—";
+      if (!isLobby && ["marilyn", "gra_na_p", "9_5s"].includes(room.gameId)) {
+        const idx = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
+        const curT = room.teams[idx.teamIdx];
+        currentPlayerLabel = `${curT.name} • ${getPlayerName(curT.players && curT.players[idx.clueSlot]) || `Osoba ${idx.clueSlot}`}`;
+        const nextIdx = getCycleTurnInfo((rd.overallTurnIdx || 0) + 1, room.teams.length);
+        const nextT = room.teams[nextIdx.teamIdx];
+        nextPlayerLabel = `${nextT.name} • ${getPlayerName(nextT.players && nextT.players[nextIdx.clueSlot]) || `Osoba ${nextIdx.clueSlot}`}`;
+      } else if (!isLobby && room.gameId === "rewolwer") {
+        currentPlayerLabel = `Wszyscy gracze ${rd.clueSlot || "A"} podpowiadają`;
+        nextPlayerLabel = `Wszyscy gracze ${rd.guessSlot || "B"} zgadują`;
+      } else if (!isLobby && room.gameId === "spy") {
+        currentPlayerLabel = rd.phase === "reveal" ? "Zapoznanie z rolami" : `Indywidualne pytania • runda ${rd.questionRound || 1}`;
+        nextPlayerLabel = rd.phase === "reveal" ? "Rozpocznij pytania" : "Kolejny etap";
+      } else if (!isLobby && room.gameId === "ankietowani") {
+        const t = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
+        currentPlayerLabel = `${t.name} • kolej na odpowiedź`;
+        nextPlayerLabel = `${room.teams[((rd.activeTeamIdx || 0) + 1) % room.teams.length].name}`;
+      }
+      const teamCards = room.teams.map((t, tIdx) => {
+        const nameA = t.players && getPlayerName(t.players.A); const nameB = t.players && getPlayerName(t.players.B);
+        return `<div class="host-team-card"><strong>${t.dot} ${t.name}</strong><div class="slot-pill ${nameA ? "connected" : ""}"><span>Osoba A</span><strong>${nameA || "Wolne"}</strong></div><div class="slot-pill ${nameB ? "connected" : ""}"><span>Osoba B</span><strong>${nameB || "Wolne"}</strong></div><div class="flex-row" style="margin-top:8px;gap:5px;"><button class="btn-xs" data-host-pts-minus="${tIdx}" type="button">−1</button><button class="btn-xs" data-host-pts-plus="${tIdx}" type="button">+1 pkt</button><button class="btn-xs" data-host-pts-plus2="${tIdx}" type="button">+2 pkt</button></div></div>`;
+      }).join("");
       hostEl.innerHTML = `
-        <div class="card-panel">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-            <div>
-              <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">KOD POKOJU (WPISZ NA TELEFONIE)</div>
-              <div class="room-code-display">${room.code}</div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:12px;font-weight:800;color:var(--accent-gold);">${game.icon} ${game.name}</div>
-              <div style="font-size:12px;color:var(--muted);">${room.pairCount} pary • Host: pełna edycja punktów</div>
-              <div style="margin-top:6px;">${renderPoolBadgeHtml(room.gameId, true)}</div>
-            </div>
-          </div>
-
-          <div class="pairs-grid">${pairsHtml}</div>
-
-          ${stageHtml}
-
-          <div class="flex-row" style="margin-top:12px;">
-            ${isLobby ? `
-              <button class="btn-gold" id="hostStartGameBtn" type="button">
-                ▶ Rozpocznij grę (${joinedCount}/${targetPlayers} graczy)
-              </button>
-              <button class="btn-ghost" id="hostForceStartBtn" type="button">
-                ⚡ Zacznij teraz (min. 2 graczy)
-              </button>
-            ` : `
-              <button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ Następna tura / runda →</button>
-              <button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ Wróć do poczekalni</button>
-            `}
-            <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 Otwórz ekran dołączania</button>
-            <button class="btn-ghost" id="hostBackHubBtn" type="button">← Zmień grę / tryb</button>
-          </div>
+        <div class="host-dashboard">
+          <header class="host-head"><div class="host-brand"><img src="data:image/webp;base64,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" alt="Oryginalne logo Zero Presji Show"><div><div class="host-kicker">MIEJSCE DOWODZENIA</div><div class="host-brand-title">ZERO PRESJI SHOW</div><div style="color:var(--muted);font-size:12px;margin-top:5px;">Prowadź rozgrywkę • kontroluj wyniki • zarządzaj turami</div></div></div><div class="host-live">🟢 ${isLobby ? "POCZEKALNIA" : "POKÓJ AKTYWNY"} • #${room.code}</div></header>
+        <div class="host-grid">
+          <section class="host-panel"><h2>🏆 AKTUALNA TABELA</h2>${chartHtml}<div style="font-size:11px;color:var(--muted);margin-top:12px;">${joinedCount} graczy połączonych • ${readyCount} gotowych</div></section>
+          <section class="host-panel host-timer-panel"><div class="host-timer">${timerValue}</div><div class="host-timer-label">${timerValue === "—" ? "ZEGAR NIEAKTYWNY" : "POZOSTAŁY CZAS"}</div></section>
+          <section class="host-panel host-game-panel"><h2>🎮 AKTUALNA GRA</h2><div class="host-game-title">${game.icon} ${game.name}</div><div class="turn-pill">${isLobby ? "POCZEKALNIA" : `RUNDA / TURA ${room.round || 1}`}</div><div class="host-meta"><div class="host-meta-box"><small>Teraz</small><strong>${currentPlayerLabel}</strong></div><div class="host-meta-box"><small>Następny</small><strong>${nextPlayerLabel}</strong></div></div><div class="host-stage">${stageHtml}</div></section>
+          <section class="host-panel host-announcement"><div class="announce-icon">📣</div><div><strong>KOMUNIKAT HOSTA</strong><p>${isLobby ? `Oczekiwanie na graczy: ${joinedCount}/${targetPlayers}.` : (rd.phase === "reveal" ? "Każdy gracz zapoznaje się ze swoją rolą i lokalizacją." : "Rozgrywka trwa – powodzenia wszystkim drużynom!")}</p></div></section>
         </div>
-      `;
+        <section class="host-team-list">${teamCards}</section>
+        <div class="host-controls">
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ NASTĘPNY ETAP<br><small>${room.gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "buzzer" ? "Nowa rozgrywka" : (rd.questionRound === 1 ? "Druga runda pytań" : "Przejdź do zgłoszeń"))) : "Przejdź dalej"}</small></button><button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button><button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>
+        </div>
+        <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(room.gameId,true)}</div>
+        </div>`;
 
       // Edycja punktów przez Hosta
       document.querySelectorAll("[data-host-pts-minus]").forEach((btn) => {
@@ -2133,16 +2209,15 @@
               }
             });
           } else if (room.gameId === "spy") {
-            const nextSeed = (rd.questionSeed || 0) + 1;
-            if ((rd.questionRound || 1) === 1) {
-              await patchRoomState(room.code, {
-                roundData: { ...rd, questionRound: 2, question: pickSpyQuestion(nextSeed), questionSeed: nextSeed }
-              });
+            if (rd.phase === "reveal") {
+              await patchRoomState(room.code, { roundData: { ...rd, phase: "questions", questionRound: 1, questionTurnIdx: 0 } });
+            } else if ((rd.questionRound || 1) === 1) {
+              await patchRoomState(room.code, { roundData: { ...rd, questionRound: 2, questionTurnIdx: 0 } });
+            } else if (rd.phase === "buzzer") {
+              const nextSeed = (rd.questionSeed || 0) + 1;
+              await patchRoomState(room.code, { round: (room.round || 0) + 1, roundData: buildInitialRoundData("spy", nextSeed, room.pairCount) });
             } else {
-              await patchRoomState(room.code, {
-                round: room.round + 1,
-                roundData: buildInitialRoundData("spy", nextSeed, room.pairCount)
-              });
+              await patchRoomState(room.code, { roundData: { ...rd, phase: "buzzer" } });
             }
           } else if (room.gameId === "rewolwer") {
             const nextSeed = (rd.cardSeed || 0) + 1;
@@ -2288,6 +2363,18 @@
 
         const existingSlot = teams[selectedTeamIdx].players ? teams[selectedTeamIdx].players[selectedSlot] : null;
         const existingName = getPlayerName(existingSlot);
+        const duplicatePlayer = teams.some((team, teamIdx) => ["A", "B"].some((slot) => {
+          if (teamIdx === selectedTeamIdx && slot === selectedSlot) return false;
+          const otherName = getPlayerName(team.players && team.players[slot]);
+          return otherName && otherName.trim().toLocaleLowerCase("pl-PL") === playerName.trim().toLocaleLowerCase("pl-PL");
+        }));
+        if (duplicatePlayer) {
+          state.joinError = `Imię „${playerName}” jest już używane przez inną osobę w tym pokoju. Wybierz inne imię.`;
+          state.mpRoomCode = codeRaw;
+          state.mpRoomData = room;
+          render();
+          return;
+        }
         if (existingName && existingName.toLowerCase() !== playerName.toLowerCase()) {
           state.joinError = `Miejsce Osoba ${selectedSlot} w drużynie ${TEAM_COLORS[selectedTeamIdx].name} jest już zajęte przez: ${existingName}. Wybierz inne miejsce lub drużynę.`;
           state.mpRoomCode = codeRaw;
@@ -2429,67 +2516,40 @@
         const mySlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
         const isSpy = (rd.spySlots || []).includes(mySlotIdx);
         const partner = isSpy ? getSpyPartnerInfo(room, mySlotIdx) : null;
-
+        const myQuestion = rd.questionsBySlot && rd.questionsBySlot[mySlotIdx + ((rd.questionRound || 1) - 1) * room.teams.length * 2];
         rolePanelHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              🕵️ GRA W SZPIEGA • RUNDA PYTAŃ ${rd.questionRound || 1}/2
-            </div>
-            <div style="font-size:17px;font-weight:800;margin:8px 0;">Pytanie: „${rd.question}”</div>
-
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ${rd.phase === "reveal" ? "ZAPOZNAJ SIĘ Z ROLĄ" : `RUNDA PYTAŃ ${rd.questionRound || 1}/2`}</div>
+            ${rd.phase === "reveal" ? `<div class="secret-word" style="font-size:20px;">Najpierw sprawdź swoją rolę</div><p style="font-size:12px;color:var(--muted);">Zapamiętaj lokalizację albo to, że jesteś szpiegiem. Pytania rozpoczną się po decyzji hosta.</p>` : `<div style="font-size:18px;font-weight:850;margin:8px 0;">Twoje pytanie: „${myQuestion || "Poczekaj na przydzielenie pytania"}”</div><p style="font-size:12px;color:var(--muted);">To pytanie jest przeznaczone tylko dla Ciebie.</p>`}
             <div style="margin:12px 0;">
-              <button class="btn-ghost" id="ctrlToggleSpyPeekBtn" type="button" style="width:100%;">
-                ${state.spyPeekOpen ? "🙈 Ukryj moją rolę / lokalizację" : "👁️ Podejrzyj tylko gdy nikt nie patrzy"}
-              </button>
-              ${state.spyPeekOpen ? `
-                <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,0.35);border:1px solid var(--border-strong);">
-                  <div style="font-size:11px;font-weight:800;color:${isSpy ? "#f87171" : "#4ade80"};">
-                    ${isSpy ? "🕵️ JESTEŚ SZPIEGIEM!" : "📍 TWOJA LOKALIZACJA:"}
-                  </div>
-                  <div class="secret-word" style="font-size:24px;">${isSpy ? "SZPIEG" : rd.location}</div>
-                  ${isSpy && partner ? `<div style="font-size:12px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong> (${partner.teamName})</div>` : ""}
-                </div>
-              ` : ""}
+              <button class="btn-ghost" id="ctrlToggleSpyPeekBtn" type="button" style="width:100%;">${state.spyPeekOpen ? "🙈 Ukryj moją rolę / lokalizację" : "👁️ Podejrzyj tylko gdy nikt nie patrzy"}</button>
+              ${state.spyPeekOpen ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);"><div style="font-size:11px;font-weight:800;color:${isSpy ? "#f87171" : "#4ade80"};">${isSpy ? "🕵️ JESTEŚ SZPIEGIEM!" : "📍 TWOJA LOKALIZACJA:"}</div><div class="secret-word" style="font-size:24px;">${isSpy ? "SZPIEG" : rd.location}</div>${isSpy && partner ? `<div style="font-size:12px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong> (${partner.teamName})</div>` : ""}</div>` : ""}
             </div>
           </div>
-
-          <div class="flex-row">
-            <button class="btn-gold" id="ctrlSpyFirstClickBtn" type="button">🚨 Zgłaszam się pierwszy (wskaż szpiega / lokalizację)</button>
-          </div>
+          ${rd.phase === "buzzer" ? `<div class="flex-row"><button class="btn-gold" id="ctrlSpyFirstClickBtn" type="button">🚨 Zgłaszam się pierwszy (wskaż szpiega / lokalizację)</button></div>` : ""}
           ${rd.firstClicker ? `<div class="ok-msg">Pierwszy kliknął(a): <strong>${rd.firstClicker}</strong></div>` : ""}
         `;
       } else if (room.gameId === "rewolwer") {
-        const isClueTeam = ((rd.activeTeamIdx || 0) % room.teams.length) === sess.teamIdx;
-        const isClueSlot = rd.clueSlot === sess.slot;
-        if (isClueTeam && isClueSlot) {
-          rolePanelHtml = `
-            <div class="secret-box">
-              <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">🔫 TWOJA TURA • PODAJ 1 SŁOWO</div>
-              <div class="secret-word">${rd.word}</div>
-              <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">Brak limitu czasu, ale tylko 1 słowo podpowiedzi!</p>
-            </div>
-            <div class="flex-row">
-              <button class="btn-gold" id="ctrlRevHitBtn" type="button">✓ ZGADŁ! (+2 pkt i zmiana A↔B)</button>
-              <button class="btn-ghost" id="ctrlRevMissBtn" type="button">✕ Nie trafił → Kolejna drużyna</button>
-            </div>
-          `;
-        } else {
-          rolePanelHtml = `
-            <div class="secret-box" style="text-align:center;">
-              <div style="font-size:44px;margin:4px 0;">🤠🔫🌵</div>
-              <div class="secret-word" style="font-size:22px;">DZIKI ZACHÓD • HASŁO UKRYTE</div>
-              <p style="font-size:12px;color:var(--muted);margin:6px 0 0;">
-                ${isClueTeam ? "Słuchaj 1-słowowej podpowiedzi swojej pary i zgaduj!" : "Czekasz na swoją kolej w rewolwerze."}
-              </p>
-            </div>
-          `;
-        }
+        const isClueGiver = rd.clueSlot === sess.slot;
+        rolePanelHtml = isClueGiver ? `
+          <div class="secret-box" style="text-align:center;">
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 PODPOWIADASZ SWOJEMU PARTNEROWI</div>
+            <div class="secret-word">${rd.word}</div>
+            <p style="font-size:13px;color:var(--muted);">Podaj tylko jedno słowo. Wszyscy podpowiadający z drużyn A/B/C widzą to samo hasło.</p>
+          </div>` : `
+          <div class="secret-box" style="text-align:center;">
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA KOLEJ – ZGADUJESZ</div>
+            <div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div>
+            <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi osoby A ze swojej drużyny.</p>
+            ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<button class="btn-green" id="ctrlRevHitBtn" type="button" style="width:100%;font-size:18px;">✓ ZGADŁ +2 PKT</button>`}
+          </div>`;
       } else if (room.gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const isSpeaker = info.teamIdx === sess.teamIdx && info.clueSlot === sess.slot;
         rolePanelHtml = `
-          <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">⏱️ 9,5 SEKUNDY (${rd.secondsLeft ?? 10}s)</div>
+          <div class="secret-box" style="text-align:center;padding:22px 14px;">
+            <div style="font-size:14px;font-weight:900;color:var(--accent-gold);">⏱️ 9,5 SEKUNDY • ${isSpeaker ? "ZGADUJESZ!" : "OBSERWUJESZ"} (${rd.secondsLeft ?? 10}s)</div>
+            ${isSpeaker ? `<div style="font-size:clamp(30px,8vw,48px);font-weight:1000;margin:12px 0;color:var(--accent-gold-bright);">ZGADUJESZ!</div>` : ""}
             <div style="font-size:18px;font-weight:800;margin:6px 0;">${rd.prompt}</div>
             <div style="font-size:13px;">Poprawne odpowiedzi: <strong>${rd.claimedCount || 0}</strong> (min. 2 do punktów)</div>
           </div>
@@ -2643,37 +2703,18 @@
       const rhBtn = document.getElementById("ctrlRevHitBtn");
       if (rhBtn) {
         rhBtn.addEventListener("click", async () => {
+          if (rd.roundSolved) return;
           playTone(760, 0.12);
-          const winIdx = (rd.activeTeamIdx || 0) % room.teams.length;
+          const winIdx = sess.teamIdx;
           const teams = room.teams.map((t, i) => i === winIdx ? { ...t, score: (t.score || 0) + 2 } : t);
           const nextSolved = (rd.solvedCount || 0) + 1;
-          const clueSlot = nextSolved % 2 === 0 ? "A" : "B";
+          const clueSlot = rd.clueSlot === "A" ? "B" : "A";
           const nextSeed = (rd.cardSeed || 0) + 1;
           const nextItem = pickItemForRound("rewolwer", nextSeed);
-          await patchRoomState(room.code, {
-            teams,
-            roundData: {
-              ...rd,
-              word: nextItem.word,
-              cardSeed: nextSeed,
-              solvedCount: nextSolved,
-              clueSlot,
-              guessSlot: clueSlot === "A" ? "B" : "A",
-              lastWinnerIdx: winIdx
-            }
-          });
+          await patchRoomState(room.code, { teams, roundData: { ...rd, word: nextItem.word, cardSeed: nextSeed, solvedCount: nextSolved, roundSolved: false, clueSlot, guessSlot: clueSlot === "A" ? "B" : "A", lastWinnerIdx: winIdx } });
         });
       }
 
-      const rmBtn = document.getElementById("ctrlRevMissBtn");
-      if (rmBtn) {
-        rmBtn.addEventListener("click", async () => {
-          const nextTeam = ((rd.activeTeamIdx || 0) + 1) % room.teams.length;
-          await patchRoomState(room.code, {
-            roundData: { ...rd, activeTeamIdx: nextTeam }
-          });
-        });
-      }
 
       const pBtn = document.getElementById("ctrlPlusAnsBtn");
       if (pBtn) {
@@ -2727,8 +2768,7 @@
           if (!qText) return;
           const answers = [...(rd.answers || [])];
           const hit = answers.find((a) => !a.revealed && (
-            a.label.toLowerCase().includes(qText) ||
-            (a.aliases || []).some((al) => qText.includes(al.toLowerCase()) || al.toLowerCase().includes(qText))
+            surveyAnswerMatches(a, qText)
           ));
           const teams = [...room.teams];
           let feedback = `Brak dopasowania dla „${qText}”.`;
@@ -2760,16 +2800,11 @@
     }
 
     // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
-    function initLocalGame(gameId, mode, pairCount) {
+    function initLocalGame(gameId, mode, pairCount, names = state.localPlayerNames) {
       state.spyPeekOpen = false;
-      state.localGame = {
-        gameId,
-        mode,
-        pairCount,
-        round: 0,
-        teams: createInitialTeams(pairCount),
-        roundData: buildInitialRoundData(gameId, 0, pairCount)
-      };
+      const teams = createInitialTeams(pairCount);
+      teams.forEach((team, idx) => { team.players = { A: { name: String(names?.[`${idx}_A`] || `Gracz ${idx + 1}A`), ready: true }, B: { name: String(names?.[`${idx}_B`] || `Gracz ${idx + 1}B`), ready: true } }; });
+      state.localGame = { gameId, mode, pairCount, round: 0, teams, roundData: buildInitialRoundData(gameId, 0, pairCount) };
     }
 
     function startLocalTimerIfRunning() {
@@ -2885,6 +2920,7 @@
               <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${info.overallTurnNum} / ${info.totalTurns}</span>
               <div style="font-size:11px;font-weight:800;color:var(--muted);margin-top:14px;">TERAZ GRA</div>
               <h1 style="margin:4px 0 12px;font-size:32px;font-weight:900;">${curTeam.dot} ${curTeam.name}</h1>
+              <div style="font-size:14px;font-weight:850;color:var(--accent-gold);">${getPlayerName(curTeam.players && curTeam.players[info.clueSlot]) || `Osoba ${info.clueSlot}`} podpowiada → ${getPlayerName(curTeam.players && curTeam.players[info.guessSlot]) || `Osoba ${info.guessSlot}`} zgaduje</div>
 
               <div class="prep-box">
                 <div style="font-size:18px;font-weight:900;color:var(--accent-gold);">
@@ -2919,7 +2955,7 @@
         root.innerHTML = `
           <div class="card-panel" style="text-align:center;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span class="turn-pill">${curTeam.dot} ${curTeam.name}: ${info.clueSlot} → ${info.guessSlot}</span>
+              <span class="turn-pill">${curTeam.dot} ${curTeam.name}: ${getPlayerName(curTeam.players && curTeam.players[info.clueSlot]) || `Osoba ${info.clueSlot}`} → ${getPlayerName(curTeam.players && curTeam.players[info.guessSlot]) || `Osoba ${info.guessSlot}`}</span>
               <span id="localTimerValue" class="timer-big ${rd.secondsLeft <= 10 ? "timer-urgent" : ""}">${rd.secondsLeft}s</span>
             </div>
 
@@ -2986,120 +3022,56 @@
 
       // GRA 2: GRA W SZPIEGA (1 telefon)
       if (lg.gameId === "spy") {
+        const totalPlayers = lg.teams.length * 2;
+        const currentIdx = Math.min(totalPlayers - 1, rd.questionTurnIdx || 0);
+        const currentTeam = lg.teams[Math.floor(currentIdx / 2)];
+        const currentSlot = currentIdx % 2 === 0 ? "A" : "B";
+        const currentName = getPlayerName(currentTeam.players && currentTeam.players[currentSlot]) || `${currentTeam.name} ${currentSlot}`;
+        const isSpy = (rd.spySlots || []).includes(currentIdx);
+        const myQuestion = rd.questionsBySlot && rd.questionsBySlot[currentIdx + ((rd.questionRound || 1) - 1) * totalPlayers];
         root.innerHTML = `
           <div class="card-panel">
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-              <span class="turn-pill">🕵️ GRA W SZPIEGA • ${rd.spySlots.length === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"}</span>
-              <span style="font-size:12px;color:var(--muted);">Runda pytań ${rd.questionRound}/2</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"><span class="turn-pill">🕵️ GRA W SZPIEGA • ${rd.spySlots.length === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"}</span><span style="font-size:12px;color:var(--muted);">${rd.phase === "reveal" ? "Zapoznanie z rolami" : `Runda pytań ${rd.questionRound}/2`}</span></div>
+            <div class="scoreboard">${scoreHtml}</div>${poolBarHtml}
+            <div class="secret-box" style="text-align:center;">
+              <div style="font-size:18px;font-weight:900;margin-bottom:8px;">Teraz: ${currentName}</div>
+              ${rd.phase === "reveal" ? `<div style="font-size:13px;color:var(--muted);">Przekaż telefon tej osobie, aby mogła podejrzeć swoją rolę.</div>` : `<div class="secret-word" style="font-size:24px;">${myQuestion || "Brak pytania"}</div><div style="font-size:12px;color:var(--muted);">To indywidualne pytanie dla ${currentName}.</div>`}
+              <button class="btn-ghost" id="localSpyPeekBtn" type="button" style="width:100%;margin-top:10px;">${state.spyPeekOpen ? "🙈 Ukryj rolę / lokalizację" : "👁️ Podejrzyj rolę / lokalizację"}</button>
+              ${state.spyPeekOpen ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);"><div class="secret-word" style="font-size:24px;color:${isSpy ? "#f87171" : "#4ade80"};">${isSpy ? "JESTEŚ SZPIEGIEM" : rd.location}</div></div>` : ""}
             </div>
-
-            <div class="scoreboard">${scoreHtml}</div>
-            ${poolBarHtml}
-
-            <div class="secret-box">
-              <div style="font-size:18px;font-weight:800;margin-bottom:10px;">Pytanie: „${rd.question}”</div>
-              <button class="btn-ghost" id="localSpyPeekBtn" type="button" style="width:100%;">
-                ${state.spyPeekOpen ? "🙈 Ukryj lokalizację" : "👁️ Podejrzyj lokalizację tylko gdy nikt nie patrzy"}
-              </button>
-              ${state.spyPeekOpen ? `
-                <div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,0.35);">
-                  <div class="secret-word" style="font-size:24px;">📍 ${rd.location}</div>
-                </div>
-              ` : ""}
-            </div>
-
-            <div class="flex-row">
-              <button class="btn-gold" id="localSpyHitBtn" type="button">🎯 Trafiony Szpieg (+${rd.spySlots.length === 2 ? 4 : 2} pkt)</button>
-              <button class="btn-red" id="localSpyWinBtn" type="button">🕵️ Błędne wskazanie — Szpieg wygrywa (+2 pkt)</button>
-              <button class="btn-ghost" id="localSpyNextQBtn" type="button">⏭ Następne pytanie / runda</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById("localSpyPeekBtn").addEventListener("click", () => {
-          state.spyPeekOpen = !state.spyPeekOpen;
+            ${rd.phase === "reveal" ? `<button class="btn-gold" id="localSpyNextQBtn" type="button" style="width:100%;">${currentIdx + 1 >= totalPlayers ? "Zakończ rozdawanie ról →" : "Następny gracz →"}</button>` : `<div class="flex-row"><button class="btn-gold" id="localSpyNextQBtn" type="button">${currentIdx + 1 >= totalPlayers ? (rd.questionRound === 1 ? "Druga runda pytań →" : "Zakończ pytania →") : "Następny gracz →"}</button><button class="btn-green" id="localSpyHitBtn" type="button">🎯 Trafiony szpieg</button><button class="btn-red" id="localSpyWinBtn" type="button">🕵️ Szpieg wygrywa</button></div>`}
+          </div>`;
+        document.getElementById("localSpyPeekBtn").addEventListener("click",()=>{state.spyPeekOpen=!state.spyPeekOpen;render();});
+        const nextBtn=document.getElementById("localSpyNextQBtn");
+        nextBtn.addEventListener("click",()=>{
+          state.spyPeekOpen=false;
+          if(rd.phase === "reveal") { if(currentIdx + 1 >= totalPlayers) lg.roundData={...rd,phase:"questions",questionRound:1,questionTurnIdx:0}; else lg.roundData={...rd,questionTurnIdx:currentIdx+1}; }
+          else if(currentIdx + 1 < totalPlayers) lg.roundData={...rd,questionTurnIdx:currentIdx+1};
+          else if((rd.questionRound||1)===1) lg.roundData={...rd,questionRound:2,questionTurnIdx:0};
+          else lg.roundData={...rd,phase:"buzzer"};
           render();
         });
-        document.getElementById("localSpyHitBtn").addEventListener("click", () => {
-          lg.teams[0].score += rd.spySlots.length === 2 ? 4 : 2;
-          state.spyPeekOpen = false;
-          lg.round += 1;
-          lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
-          render();
-        });
-        document.getElementById("localSpyWinBtn").addEventListener("click", () => {
-          lg.teams[lg.teams.length - 1].score += 2;
-          state.spyPeekOpen = false;
-          lg.round += 1;
-          lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
-          render();
-        });
-        document.getElementById("localSpyNextQBtn").addEventListener("click", () => {
-          state.spyPeekOpen = false;
-          if ((rd.questionRound || 1) === 1) {
-            const nextSeed = (rd.questionSeed || 0) + 1;
-            lg.roundData = {
-              ...rd,
-              questionRound: 2,
-              question: pickSpyQuestion(nextSeed),
-              questionSeed: nextSeed
-            };
-          } else {
-            lg.round += 1;
-            lg.roundData = buildInitialRoundData("spy", lg.round, lg.pairCount);
-          }
-          render();
-        });
+        const hit=document.getElementById("localSpyHitBtn"); if(hit) hit.addEventListener("click",()=>{lg.teams[0].score+=rd.spySlots.length===2?4:2;state.spyPeekOpen=false;lg.round++;lg.roundData=buildInitialRoundData("spy",lg.round,lg.pairCount);render();});
+        const win=document.getElementById("localSpyWinBtn"); if(win) win.addEventListener("click",()=>{lg.teams[lg.teams.length-1].score+=2;state.spyPeekOpen=false;lg.round++;lg.roundData=buildInitialRoundData("spy",lg.round,lg.pairCount);render();});
         return;
       }
 
-      // GRA 4: REWOLWER (1 telefon)
+      // GRA 4: REWOLWER (1 telefon) – wspólne hasło, role A/B dla wszystkich drużyn
       if (lg.gameId === "rewolwer") {
-        const curTeam = lg.teams[(rd.activeTeamIdx || 0) % lg.teams.length];
+        const roleText = rd.clueSlot === "A" ? "Osoby A podpowiadają • Osoby B zgadują" : "Osoby B podpowiadają • Osoby A zgadują";
         root.innerHTML = `
           <div class="card-panel" style="text-align:center;">
-            <span class="turn-pill">🔫 REWOLWER • WSPÓLNE HASŁO • 1 SŁOWO PODPOWIEDZI</span>
-            <div class="scoreboard">${scoreHtml}</div>
-            ${poolBarHtml}
-
-            <div class="secret-box">
-              <div style="font-size:13px;font-weight:800;color:var(--accent-gold);">
-                Teraz podpowiada: ${curTeam.dot} ${curTeam.name} — Osoba ${rd.clueSlot} → Osoba ${rd.guessSlot}
-              </div>
-              <div class="secret-word" style="font-size:30px;">${rd.word}</div>
-              <p style="font-size:12px;color:var(--muted);margin:4px 0 0;">
-                Bez limitu czasu. Zamiana ról A↔B następuje dopiero po odgadnięciu hasła!
-              </p>
-            </div>
-
-            <div class="flex-row" style="justify-content:center;">
-              <button class="btn-green" id="localRevHitBtn" type="button">✓ ZGADŁ! (+2 pkt dla ${curTeam.name} i zmiana A↔B)</button>
-              <button class="btn-ghost" id="localRevPassBtn" type="button">✕ Nie trafił → Przekaż telefon kolejnej drużynie</button>
-            </div>
-          </div>
-        `;
-
-        document.getElementById("localRevHitBtn").addEventListener("click", () => {
-          playTone(760, 0.12);
-          curTeam.score += 2;
-          const nextSolved = (rd.solvedCount || 0) + 1;
-          const clueSlot = nextSolved % 2 === 0 ? "A" : "B";
-          rd.cardSeed = (rd.cardSeed || 0) + 1;
-          const nextItem = pickItemForRound("rewolwer", rd.cardSeed);
-          lg.roundData = {
-            ...rd,
-            word: nextItem.word,
-            solvedCount: nextSolved,
-            clueSlot,
-            guessSlot: clueSlot === "A" ? "B" : "A"
-          };
-          render();
-        });
-
-        document.getElementById("localRevPassBtn").addEventListener("click", () => {
-          rd.activeTeamIdx = ((rd.activeTeamIdx || 0) + 1) % lg.teams.length;
-          render();
-        });
+            <span class="turn-pill">🔫 REWOLWER • WSPÓLNE HASŁO DLA WSZYSTKICH DRUŻYN</span>
+            <div class="scoreboard">${scoreHtml}</div>${poolBarHtml}
+            <div class="secret-box"><div style="font-size:15px;font-weight:900;color:var(--accent-gold);">${roleText}</div><div class="secret-word" style="font-size:32px;">${rd.word}</div><p style="font-size:12px;color:var(--muted);">Każda drużyna gra równolegle. Po trafieniu którejkolwiek drużyny role A/B zmieniają się wszystkim.</p></div>
+            <div style="font-weight:900;margin:12px 0 8px;">Która drużyna odgadła hasło?</div>
+            <div class="host-team-list">${lg.teams.map((t,i)=>`<button class="btn-green" data-local-rev-hit="${i}" type="button">✓ ${t.name} ZGADŁA +2 PKT</button>`).join("")}</div>
+          </div>`;
+        document.querySelectorAll("[data-local-rev-hit]").forEach(btn=>btn.addEventListener("click",()=>{
+          const idx=Number(btn.getAttribute("data-local-rev-hit")); lg.teams[idx].score+=2; playTone(760,.12);
+          const nextSeed=(rd.cardSeed||0)+1; const nextItem=pickItemForRound("rewolwer",nextSeed); const clueSlot=rd.clueSlot==="A"?"B":"A";
+          lg.roundData={...rd,word:nextItem.word,cardSeed:nextSeed,solvedCount:(rd.solvedCount||0)+1,clueSlot,guessSlot:clueSlot==="A"?"B":"A",lastWinnerIdx:idx,roundSolved:false}; render();
+        }));
         return;
       }
 
@@ -3129,7 +3101,7 @@
           root.innerHTML = `
             <div class="card-panel" style="text-align:center;">
               <span class="turn-pill">TURA ${info.teamTurnNum} / 4 • TURA OGÓLNA ${info.overallTurnNum} / ${info.totalTurns}</span>
-              <h1 style="margin:12px 0 6px;font-size:28px;">${speakerTeam.dot} ${speakerTeam.name} • Osoba ${info.clueSlot}</h1>
+              <h1 style="margin:12px 0 6px;font-size:28px;">${speakerTeam.dot} ${speakerTeam.name} • ${getPlayerName(speakerTeam.players && speakerTeam.players[info.clueSlot]) || `Osoba ${info.clueSlot}`}</h1>
               <p style="font-size:13px;color:var(--muted);">Przekaż telefon osobie odpowiadającej. Masz 10 sekund na min. 2 poprawne odpowiedzi (1 pkt za każdą).</p>
               <div class="scoreboard">${scoreHtml}</div>
               ${poolBarHtml}
@@ -3148,7 +3120,7 @@
         root.innerHTML = `
           <div class="card-panel" style="text-align:center;">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span class="turn-pill">${speakerTeam.dot} ${speakerTeam.name} • Osoba ${info.clueSlot}</span>
+              <span class="turn-pill">${speakerTeam.dot} ${speakerTeam.name} • ${getPlayerName(speakerTeam.players && speakerTeam.players[info.clueSlot]) || `Osoba ${info.clueSlot}`}</span>
               <span id="localTimerValue" class="timer-big ${rd.secondsLeft <= 3 ? "timer-urgent" : ""}">${rd.secondsLeft}s</span>
             </div>
             <div class="secret-box">
@@ -3202,7 +3174,7 @@
         const currentRound = Math.min(4, Math.floor((rd.stepIdx || 0) / lg.teams.length) + 1);
         const ansHtml = (rd.answers || []).map((a) => `
           <div class="slot-pill ${a.revealed ? "connected" : ""}">
-            <span>${a.revealed ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
+            <span>${(rd.phase === "summary" || a.revealed) ? `✅ ${a.label}` : `❓ Ukryta odpowiedź #${a.id + 1}`}</span>
             <strong>${a.pts} pkt</strong>
           </div>
         `).join("");
@@ -3236,8 +3208,7 @@
             const val = (document.getElementById("localSurveyInput").value || "").trim().toLowerCase();
             if (!val) return;
             const hit = (rd.answers || []).find((a) => !a.revealed && (
-              a.label.toLowerCase().includes(val) ||
-              (a.aliases || []).some((al) => val.includes(al.toLowerCase()) || al.toLowerCase().includes(val))
+              surveyAnswerMatches(a, val)
             ));
             if (hit) {
               hit.revealed = true;

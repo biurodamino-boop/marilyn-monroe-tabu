@@ -1048,19 +1048,19 @@
     document.addEventListener("gesturestart", (event) => event.preventDefault(), { passive: false });
 
     const GAMES = [
-      { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 4 tury na drużynę po 60 s", icon: "💋" },
-      { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "4 rozdania lokalizacji • 2 rundy pytań na rozdanie", icon: "🕵️" },
-      { id: "gra_na_p", num: "#3", name: "Gra na P", desc: "4 tury na drużynę po 60 s • podpowiedzi na P", icon: "🅿️" },
-      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "4 hasła na drużynę • 1 słowo podpowiedzi", icon: "🔫" },
-      { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "4 tury na drużynę po 10 s • min. 2 odpowiedzi", icon: "⏱️" },
-      { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 tury na drużynę • 6–4–2–1 pkt", icon: "📊" }
+      { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 4×N tur po 60s", icon: "💋", rules: "4×N tur po 60s (każda osoba 2× podpowiada i 2× zgaduje). +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
+      { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "Lokalizacje i pytania • 2–6 par", icon: "🕵️", rules: "1 lub 2 szpiegów. Podejrzyj rolę w tajemnicy, odpowiedz na 2 pytania, wskaż szpiega (2/4 pkt) lub zgadnij lokalizację." },
+      { id: "gra_na_p", num: "#3", name: "Gra na P", desc: "Podpowiadaj tylko na P • 4×N tur po 60s", icon: "🅿️", rules: "4×N tur po 60s. Podpowiadaj wyłącznie słowami na literę P. +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
+      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "1 słowo podpowiedzi • 2–6 par", icon: "🔫", rules: "Wspólne hasło dla wszystkich drużyn. Podpowiedź = 1 słowo bez limitu czasu. Zamiana A↔B po zgadnięciu. +2 pkt za trafienie." },
+      { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "4×N tur po 10s • min. 2 odp.", icon: "⏱️", rules: "4×N tur po 10s. Podaj min. 2 poprawne odpowiedzi (1 pkt każda), oznacz +/- i zatwierdź głosowaniem." },
+      { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 tury • 6-4-2-1 pkt", icon: "📊", rules: "4 tury przez wszystkie drużyny. Punkty: 6, 4, 2, 1 pkt za trafione odpowiedzi z ankiety." }
     ];
 
     const GAME_RULES = {
       marilyn: { intro:"Drużyny na zmianę opisują znaną osobę tak, aby partner odgadł jej imię i nazwisko.", steps:["Podzielcie się na 2–6 drużyn po dwie osoby. W każdej turze jedna osoba podpowiada, a druga zgaduje.","Po rozpoczęciu tury na ekranie pojawia się postać. Podpowiadający opisuje ją własnymi słowami, ale nie może używać trzech zakazanych słów widocznych na ekranie ani części hasła.","Na odgadnięcie kolejnych haseł macie 60 sekund. Po zakończeniu tury role A/B zmieniają się zgodnie z kolejką gry.","Za poprawne odgadnięcie drużyna otrzymuje 2 punkty. Za błąd lub pominięcie traci 1 punkt.","Gra kończy się po wykonaniu wszystkich zaplanowanych tur. Wygrywa drużyna z największą liczbą punktów."], note:"W trybie luźnym bez zegara rozgrywka odbywa się bez odliczania; dostępne są przyciski Zgadł / Nie zgadł." },
-      spy: { intro:"Gra składa się z czterech osobnych rozdań. W każdym rozdaniu losowana jest nowa lokalizacja i ponownie rozdawane są tajne role.", steps:["W każdym z 4 rozdań wybierana jest nowa lokalizacja oraz 1 lub 2 szpiegów. Każdy gracz prywatnie sprawdza swoją kartę.","Osoby, które nie są szpiegami, widzą tę samą lokalizację. Szpieg jej nie zna i próbuje odkryć ją z odpowiedzi pozostałych.","W pierwszej rundzie pytań każdy uczestnik odpowiada na własne, indywidualne pytanie.","W drugiej rundzie każdy uczestnik odpowiada na kolejne indywidualne pytanie.","Po dwóch rundach następuje etap wskazania szpiega / próby odgadnięcia lokalizacji i rozstrzygnięcie rozdania.","Po rozstrzygnięciu rozdania rozpoczyna się kolejne z nową lokalizacją. Łącznie rozgrywane są 4 rozdania."], note:"Łącznie: 4 lokalizacje × 2 rundy pytań. Pytania są indywidualne – każdy gracz dostaje własne." },
+      spy: { intro:"Wszyscy poza szpiegiem znają wspólną lokalizację. Pytaniami próbują rozpoznać, kto nie zna miejsca, a szpieg stara się je odkryć.", steps:["Przygotujcie od 2 do 6 drużyn/par i wybierzcie liczbę szpiegów zgodnie z ustawieniami gry. Każdy gracz po kolei, prywatnie, sprawdza swoją rolę.","Osoby, które nie są szpiegami, zobaczą tę samą lokalizację. Szpieg nie poznaje jej i musi słuchać odpowiedzi pozostałych.","W pierwszej rundzie każdy uczestnik otrzymuje własne pytanie. Odpowiada tak, aby wykazać znajomość miejsca, ale nie zdradzić go wprost.","W drugiej rundzie uczestnicy ponownie odpowiadają na kolejne, indywidualne pytania. Nie podpowiadajcie lokalizacji wprost.","Po rundach drużyny wskazują podejrzanego. Za poprawne wskazanie szpiega przyznawane są punkty zależne od liczby szpiegów (2 lub 4). Szpieg może zdobyć punkty, jeśli odgadnie lokalizację.","Po rozstrzygnięciu rundy ujawnijcie role i podliczcie punkty. Zwycięża drużyna z najwyższym wynikiem."], note:"Pytania są przydzielane indywidualnie – nie wszyscy odpowiadają na to samo pytanie." },
       gra_na_p: { intro:"Jedna osoba naprowadza partnera na hasło, ale wszystkie użyte słowa podpowiedzi muszą zaczynać się na literę P.", steps:["Podzielcie się na drużyny po dwie osoby. W turze jedna osoba widzi hasło, a druga próbuje je odgadnąć.","Podpowiadający może używać wyłącznie słów rozpoczynających się na literę P. Nie wolno wypowiedzieć hasła ani jego oczywistej odmiany.","Każda tura trwa 60 sekund. Po zakończeniu tury następuje zmiana graczy zgodnie z kolejką.","Za odgadnięte hasło drużyna otrzymuje 2 punkty. Za błąd lub pominięcie odejmowany jest 1 punkt.","Po rozegraniu wszystkich tur podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Hasło nie musi zaczynać się na P – na tę literę muszą zaczynać się słowa podpowiedzi." },
-      rewolwer: { intro:"Drużyny grają kolejno. W każdej turze jedna osoba podpowiada partnerowi dokładnie jednym słowem, a potem na telefonie oznacza wynik.", steps:["Każda drużyna ma 4 hasła, czyli łącznie rozgrywanych jest 4 × liczba drużyn tur.","Zaczyna osoba A z każdej drużyny – po kolei, drużyna po drużynie. W kolejnych cyklach podpowiada osoba B.","Aktywny podpowiadający widzi hasło na swoim telefonie, a zgadujący partner go nie widzi.","Po próbie odgadnięcia podpowiadający wybiera na telefonie ZGADŁ (+2 pkt) albo NIE ZGADŁ (0 pkt). Kolejka automatycznie przechodzi do następnej drużyny.","Po czterech turach każdej drużyny gra się kończy. Wynik końcowy wyłania drużynę z największą liczbą punktów."], note:"Jedna podpowiedź = dokładnie jedno słowo. Nie ma limitu czasu na turę." },
+      rewolwer: { intro:"To pojedynek na skojarzenia. Podpowiedź może składać się tylko z jednego słowa, a partner musi odgadnąć wspólne hasło.", steps:["Każda drużyna składa się z dwóch osób: A i B. Na początku osoby A ze wszystkich drużyn widzą to samo hasło.","Osoba A podaje swojej osobie B dokładnie jedno słowo jako podpowiedź. Nie może dodawać gestów, zdań ani kolejnych słów.","Osoba B próbuje odgadnąć hasło. Po poprawnej odpowiedzi drużyna zdobywa 2 punkty.","Po odgadnięciu role się zmieniają: teraz osoby B podpowiadają, a osoby A zgadują kolejne hasło.","Rozgrywka trwa przez przygotowaną pulę haseł/zmian. Wynik końcowy wyłania drużynę z największą liczbą trafień."], note:"Wszystkie drużyny otrzymują w danej turze to samo hasło. Nie ma limitu czasu na pojedynczą podpowiedź." },
       "9_5s": { intro:"Uczestnik ma 9,5 sekundy, aby podać co najmniej dwie odpowiedzi pasujące do kategorii lub pytania.", steps:["Drużyny grają kolejno. Prowadzący wskazuje osobę odpowiadającą i uruchamia krótką rundę.","Po wyświetleniu zadania gracz ma 9,5 sekundy na podanie minimum dwóch poprawnych odpowiedzi.","Po zakończeniu czasu odpowiedzi są oceniane. Przy każdej zaznacza się, czy jest poprawna, czy błędna.","Każda zaakceptowana odpowiedź daje 1 punkt. Wynik zatwierdza się zgodnie z głosowaniem/obsługą widoczną na ekranie.","Po czterech turach podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Wymagane są co najmniej dwie odpowiedzi. Samo podanie odpowiedzi nie przyznaje punktu – musi zostać uznana za poprawną." },
       ankietowani: { intro:"Drużyny próbują przewidzieć najczęściej wskazywane odpowiedzi ankietowanych. Liczy się trafienie w odpowiedź z zestawienia.", steps:["Rozgrywka składa się z czterech tur. W każdej turze drużyny odpowiadają na to samo pytanie ankietowe.","Przed odpowiedzią zapoznajcie się z pytaniem. Ustalcie wspólną odpowiedź drużyny i przekażcie ją prowadzącemu.","Prowadzący sprawdza, czy odpowiedź znajduje się na liście wyników ankiety.","Punktacja zależy od pozycji odpowiedzi w zestawieniu: 6 punktów za pierwszą, 4 za drugą, 2 za trzecią i 1 za czwartą.","Po czterech turach zsumujcie punkty. Wygrywa drużyna z największą liczbą punktów."], note:"Liczą się odpowiedzi z ankiety, a nie tylko odpowiedzi, które wydają się logiczne." }
     };
@@ -1083,6 +1083,9 @@
       selectedGameId: "marilyn",
       localMode: "team", // team | loose
       pairCount: 2,
+      lastRysiekGreetingGame: null,
+      lastRysiekEventKey: null,
+      lastRysiekGameComment: "",
       localPlayerNames: {},
       mpRoomCode: "",
       mpRoomData: null,
@@ -1219,6 +1222,7 @@
           <span class="flex-row" style="gap:6px;">
             <span class="turn-pill" style="font-size:10px;padding:4px 10px;">📚 Pula: ${stats.remaining}/${stats.total}</span>
             <button class="btn-xs" data-reset-pool="${gameId}" type="button" title="Resetuj pulę">↻ Reset</button>
+            ${GAMES.some((g) => g.id === gameId) ? `<button class="btn-xs" data-show-rules="${gameId}" type="button">📜 Zasady</button>` : ""}
           </span>
         `;
       }
@@ -1226,11 +1230,19 @@
         <div class="flex-row" style="justify-content:center;gap:8px;margin-top:8px;">
           <span class="turn-pill">📚 Dostępne w puli: <strong>${stats.remaining}</strong> / ${stats.total} (zużyto: ${stats.usedCount})</span>
           <button class="btn-ghost" data-reset-pool="${gameId}" type="button" style="padding:6px 12px;font-size:11.5px;">↻ Resetuj pulę</button>
+          ${GAMES.some((g) => g.id === gameId) ? `<button class="btn-ghost" data-show-rules="${gameId}" type="button" style="padding:6px 12px;font-size:11.5px;">📜 Pokaż zasady</button>` : ""}
         </div>
       `;
     }
 
     function bindPoolResetButtons(afterResetCallback) {
+      document.querySelectorAll("[data-show-rules]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const game = GAMES.find((g) => g.id === btn.getAttribute("data-show-rules"));
+          if (game) alert(`${game.icon} ${game.name}\n\nZASADY GRY\n${game.rules}`);
+        });
+      });
       document.querySelectorAll("[data-reset-pool]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -1358,8 +1370,6 @@
           location: item.location,
           questionsBySlot,
           questionSeed: roundIdx,
-          dealIndex: roundIdx + 1,
-          totalDeals: 4,
           spySlots,
           questionRound: 1,
           questionTurnIdx: 0,
@@ -1370,8 +1380,8 @@
       }
 
       if (gameId === "rewolwer") {
-        const info = getCycleTurnInfo(roundIdx, n);
-        return { word: item.word, cardSeed: roundIdx, overallTurnIdx: info.overallTurnIdx, totalTurns: info.totalTurns, teamTurnNum: info.teamTurnNum, activeTeamIdx: info.teamIdx, clueSlot: info.clueSlot, guessSlot: info.guessSlot, phase: info.isFinished ? "finished" : "running", lastResult: null };
+        // Wszystkie drużyny grają równolegle: A podpowiada, B zgaduje.
+        return { word: item.word, cardSeed: roundIdx, solvedCount: 0, roundSolved: false, clueSlot: "A", guessSlot: "B", lastWinnerIdx: null };
       }
 
       if (gameId === "9_5s") {
@@ -1649,6 +1659,13 @@
           </div>
           <div class="tv-orb">💣</div>
         </div>
+        <div class="card-panel" style="margin-top:-4px;margin-bottom:16px;text-align:center;">
+          <div class="field-label" style="margin-bottom:9px;">LICZBA DRUŻYN W PROGRAMIE TV</div>
+          <div class="flex-row" style="justify-content:center;gap:7px;flex-wrap:wrap;">
+            ${[2,3,4,5,6].map(n => `<button class="pill-choice ${state.pairCount === n ? "selected" : ""}" data-tv-team-count="${n}" type="button">${n} drużyny</button>`).join("")}
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:7px;">Maksymalnie 2 osoby w drużynie • do 12 uczestników</div>
+        </div>
 
         <div class="section-row">
           <span>WYBIERZ GRĘ INDYWIDUALNĄ (6)</span>
@@ -1683,14 +1700,22 @@
         });
       });
 
+      document.querySelectorAll("[data-tv-team-count]").forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          event.stopPropagation();
+          state.pairCount = Math.max(2, Math.min(6, Number(btn.getAttribute("data-tv-team-count")) || 2));
+          document.querySelectorAll("[data-tv-team-count]").forEach((b) => b.classList.toggle("selected", b === btn));
+        });
+      });
+
       document.getElementById("openTvShowBtn").addEventListener("click", async () => {
         const overlay = document.createElement("div");
         overlay.className = "tv-countdown-overlay";
-        overlay.innerHTML = `<div><div style="color:#fff;font-weight:900;letter-spacing:.2em;">LOSOWANIE KONKURENCJI</div><div class="tv-countdown-number" id="tvCountdownNumber">3</div><div style="color:#ffd166;font-weight:800;">PRZYGOTUJ SIĘ!</div></div>`;
+        overlay.innerHTML = `<div><div style="color:#fff;font-weight:900;letter-spacing:.2em;">LOSOWANIE KONKURENCJI</div><div class="tv-countdown-number" id="tvCountdownNumber">3</div><div style="color:#ffd166;font-weight:800;">${state.pairCount} DRUŻYNY • PRZYGOTUJ SIĘ!</div></div>`;
         document.body.appendChild(overlay);
         for (const n of [3,2,1]) { const el=document.getElementById("tvCountdownNumber"); if(el) el.textContent=String(n); playTone(540+n*100,0.12); await new Promise(resolve=>setTimeout(resolve,700)); }
         playTone(980,0.28); overlay.remove();
-        initTvShow(); setHostComment("Witamy w studiu! Trzy konkurencje, wielkie emocje i tylko jedna drużyna na szczycie!");
+        initTvShow(); setHostComment(`Witamy w studiu! Przedstawiam dzisiejsze drużyny: ${state.tvState.teams.map(t => t.name).join(", ")}. Trzy konkurencje, wielkie emocje i tylko jedna ekipa na szczycie!`);
         state.screen = "tv_show"; render();
       });
 
@@ -1707,20 +1732,42 @@
       setTopbar("🏠 Gry", game.name.toUpperCase(), cloudAvailable);
 
       const pairBtns = [2, 3, 4, 5, 6].map((n) => `
-        <button class="pill-choice ${state.pairCount === n ? "selected" : ""}" data-pair-count="${n}" type="button">${n} pary (${n * 2} os.)</button>
+        <button class="pill-choice ${state.pairCount === n ? "selected" : ""}" data-pair-count="${n}" type="button">${n} drużyny (${n * 2} os.)</button>
       `).join("");
+      const rysiekGameIntro = {
+        marilyn: "Przed nami Marilyn Monroe! Jedna osoba opisuje znaną postać, druga zgaduje. Zakazane słowa? Lepiej ich nie dotykać, bo punkty uciekną szybciej niż uczestnik po wybuchu bomby.",
+        spy: "Czas na Grę w Szpiega! Jedni znają lokalizację, ktoś udaje, że wie, o co chodzi. Słuchajcie uważnie, bo pokerowa twarz nie zawsze oznacza pokerowy mózg.",
+        gra_na_p: "Gramy na P! Podpowiedzi tylko na literę P. Proste? To zaraz się okaże, czy wasz zasób słów nie kończy się na pomidorze i papryce.",
+        rewolwer: "Przed nami Rewolwer! Jedno słowo podpowiedzi, a partner musi trafić w hasło. Bez elaboratów, proszę. To teleturniej, nie obrona doktoratu.",
+        "9_5s": "Dziewięć i pół sekundy! Krótko, szybko i bez długiego zastanawiania. Czyli coś, co niektórym może sprawić zaskakująco dużo trudności.",
+        ankietowani: "Czas sprawdzić, co myślą ankietowani. Nie zawsze wygrywa logika. Czasem wygrywa to, co większość ludzi wpisała po trzech kawach."
+      }[game.id];
+      const teamNamesForRysiek = TEAM_COLORS.slice(0, state.pairCount).map(t => t.name).join(", ");
+      const rysiekGreeting = `Cześć, witam w Zero Presji Show! Przedstawiam drużyny: ${teamNamesForRysiek}. ${rysiekGameIntro} Zasady konkurencji: ${game.rules}`;
+      if (state.lastRysiekGreetingGame !== game.id) {
+        state.lastRysiekGreetingGame = game.id;
+        speakRysiek(rysiekGreeting);
+      }
 
       root.innerHTML = `
+        <div class="tv-presenter" style="margin-bottom:14px;">
+          <div class="tv-presenter-face" aria-hidden="true">🎙️</div>
+          <div class="tv-presenter-copy">
+            <div class="tv-presenter-name">Rysiek – prowadzący</div>
+            <div class="tv-presenter-line">„${rysiekGameIntro}”</div>
+            <button class="btn-xs" id="replayRysiekGreetingBtn" type="button" style="margin-top:7px;">🔊 Posłuchaj Ryśka</button>
+          </div>
+        </div>
         <div class="card-panel" style="text-align:center;">
           <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--accent-gold);text-transform:uppercase;margin-bottom:6px;">
-            GRA ${game.num} • 2–6 PAR
+            GRA ${game.num} • 2–6 DRUŻYN
           </div>
           <h1 style="margin:0 0 8px;font-size:28px;font-weight:900;">${game.icon} ${game.name}</h1>
-          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.5;">${game.desc}</p>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.5;">${game.rules}</p>
           <button class="btn-ghost rules-toggle" id="toggleGameRulesBtn" type="button" aria-expanded="false">📖 Przeczytaj zasady przed grą</button>
           <div id="gameRulesContent" hidden>${renderRulesHtml(game)}</div>
 
-          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA PAR W ROZGRYWCE:</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA DRUŻYN W ROZGRYWCE:</div>
           <div class="flex-row" style="justify-content:center;">${pairBtns}</div>
           <div style="margin:16px auto 4px;max-width:760px;text-align:left;">
             <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px;">IMIONA GRACZY – TRYB JEDNEGO TELEFONU</div>
@@ -1776,6 +1823,9 @@
         </div>
       `;
 
+      const replayRysiekBtn = document.getElementById("replayRysiekGreetingBtn");
+      if (replayRysiekBtn) replayRysiekBtn.addEventListener("click", () => speakRysiek(rysiekGreeting));
+
       const rulesToggle = document.getElementById("toggleGameRulesBtn");
       if (rulesToggle) rulesToggle.addEventListener("click", () => {
         const panel = document.getElementById("gameRulesContent");
@@ -1796,7 +1846,7 @@
 
       document.getElementById("startLocalTeamCard").addEventListener("click", () => {
         state.localMode = "team";
-        const names = Object.values(state.localPlayerNames).map(v => String(v || "").trim()).filter(Boolean);
+        const names = Object.values(state.localPlayerNames).map(v => String(v || "").trim().replace(/\s+/g, " ")).filter(Boolean);
         if (new Set(names.map(v => v.toLocaleLowerCase("pl-PL"))).size !== names.length) { alert("Każdy gracz musi mieć inne imię."); return; }
         initLocalGame(game.id, "team", state.pairCount, state.localPlayerNames);
         state.screen = "play_local";
@@ -1917,6 +1967,8 @@
     }
 
     async function startHostRoom(gameId, pairCount) {
+      state.lastRysiekEventKey = null;
+      state.lastRysiekGameComment = "";
       const code = generate4DigitCode();
       const roomObj = {
         code,
@@ -1958,6 +2010,8 @@
 
     function startMpHostTimerLoop() {
       clearTimer();
+      const initialRound = state.mpRoomData?.roundData || {};
+      if (initialRound.phase === "running" && Number(initialRound.secondsLeft) > 0 && "speechSynthesis" in window) window.speechSynthesis.cancel();
       state.timerInterval = setInterval(async () => {
         if (state.screen !== "mp_host" || !state.mpRoomData) return;
         const room = state.mpRoomData;
@@ -1965,6 +2019,7 @@
         const gameId = getRoomGameId(room);
         if (!gameId) return;
         const rd = room.roundData || {};
+        if (rd.phase === "running" && Number(rd.secondsLeft) > 0 && "speechSynthesis" in window) window.speechSynthesis.cancel();
 
         if ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase === "running") {
           const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
@@ -2041,6 +2096,7 @@
       const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
       const isLobby = (room.phase || "playing") === "lobby";
       const rd = room.roundData || {};
+      if (!isLobby && !tvMode) maybeSpeakGameComment(`mp:${room.code}`, gameId, rd);
 
       const pairsHtml = room.teams.map((t, tIdx) => {
         const nameA = t.players && getPlayerName(t.players.A);
@@ -2090,8 +2146,6 @@
       } else if (gameId === "marilyn" || gameId === "gra_na_p") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const activeTeam = room.teams[info.teamIdx];
-        const clueName = getPlayerName(activeTeam.players && activeTeam.players[info.clueSlot]) || `Osoba ${info.clueSlot}`;
-        const guessName = getPlayerName(activeTeam.players && activeTeam.players[info.guessSlot]) || `Osoba ${info.guessSlot}`;
         const voteVals = Object.values(rd.votes || {});
         const agreeCnt = voteVals.filter((v) => v === "yes").length;
         const disagreeCnt = voteVals.filter((v) => v === "no").length;
@@ -2103,7 +2157,7 @@
               <span class="timer-big ${(rd.secondsLeft || 0) <= 10 ? "timer-urgent" : ""}">${rd.secondsLeft ?? 60}s</span>
             </div>
             <div class="secret-word" style="margin-top:10px;">
-              ${activeTeam.dot} ${activeTeam.name}: ${clueName} podpowiada → ${guessName} zgaduje
+              ${activeTeam.dot} ${activeTeam.name}: Osoba ${info.clueSlot} podpowiada → Osoba ${info.guessSlot} zgaduje
             </div>
             <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">
               Hasło i zakazane słowa widzi podpowiadający oraz obserwatorzy; osoba zgadująca (${activeTeam.name} Osoba ${info.guessSlot}) nie widzi hasła.
@@ -2125,7 +2179,7 @@
         const qText = rd.questionsBySlot && rd.questionsBySlot[qSlot + ((rd.questionRound || 1) - 1) * room.teams.length * 2];
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ROZDANIE ${rd.dealIndex || room.round || 1}/4 • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA ${rd.questionRound || 1}/2</div>
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ${spyCount === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"} • RUNDA ${rd.questionRound || 1}/2</div>
             <div class="secret-word" style="font-size:22px;">${rd.phase === "reveal" ? "Etap zapoznania z rolami i lokalizacją" : `${qTeam ? qTeam.name : "Gracz"} • Osoba ${qPerson}`}</div>
             <div style="font-size:16px;font-weight:800;margin:8px 0;">${rd.phase === "reveal" ? "Najpierw każdy gracz musi podejrzeć swoją rolę." : `Pytanie dla tej osoby: „${qText || "—"}”`}</div>
             <p style="margin:0;font-size:12.5px;color:var(--muted);">Każdy gracz ma własne pytanie z osobnej puli. Pytania nie są powiązane z lokalizacją.</p>
@@ -2133,15 +2187,11 @@
           </div>
         `;
       } else if (gameId === "rewolwer") {
-        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-        const activeTeam = room.teams[info.teamIdx];
-        const clueName = getPlayerName(activeTeam?.players?.[info.clueSlot]) || `Osoba ${info.clueSlot}`;
-        const guessName = getPlayerName(activeTeam?.players?.[info.guessSlot]) || `Osoba ${info.guessSlot}`;
         stageHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • TURA ${Math.min(info.overallTurnNum, info.totalTurns)}/${info.totalTurns} • ${info.teamTurnNum}/4 DLA DRUŻYNY</div>
-            ${info.isFinished || rd.phase === "finished" ? `<div class="secret-word">🏁 KONIEC REWOLWERU</div><p>Każda drużyna rozegrała 4 hasła.</p>` : `<div class="secret-word">${activeTeam.dot} ${activeTeam.name}</div><div style="font-size:18px;font-weight:900;margin:8px 0;">${clueName} podpowiada → ${guessName} zgaduje</div><p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Aktywny podpowiadający na telefonie wybiera „Zgadł” albo „Nie zgadł”. Kolejka automatycznie przejdzie do następnej drużyny.</p>`}
-            ${rd.lastResult ? `<div class="ok-msg">${rd.lastResult}</div>` : ""}
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • WSZYSTKIE DRUŻYNY RÓWNOLEGLE</div>
+            <div class="secret-word">Osoba ${rd.clueSlot || "A"} podpowiada • Osoba ${rd.guessSlot || "B"} zgaduje</div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Każdy podpowiadający A widzi wspólne hasło. Zgadujący B widzą przycisk „Zgadł +2 pkt”. Po pierwszym trafieniu role zmieniają się we wszystkich drużynach.</p>${rd.lastWinnerIdx !== null && rd.lastWinnerIdx !== undefined ? `<div class="ok-msg">Ostatnio trafiła: ${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} (+2 pkt)</div>` : ""}
           </div>
         `;
       } else if (gameId === "9_5s") {
@@ -2199,28 +2249,16 @@
       if (!isLobby && ["marilyn", "gra_na_p", "9_5s"].includes(gameId)) {
         const idx = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const curT = room.teams[idx.teamIdx];
-        const clueName = getPlayerName(curT.players && curT.players[idx.clueSlot]) || `Osoba ${idx.clueSlot}`;
-        const guessName = getPlayerName(curT.players && curT.players[idx.guessSlot]) || `Osoba ${idx.guessSlot}`;
-        currentPlayerLabel = `${curT.name} • ${clueName} podpowiada → ${guessName} zgaduje`;
+        currentPlayerLabel = `${curT.name} • ${getPlayerName(curT.players && curT.players[idx.clueSlot]) || `Osoba ${idx.clueSlot}`}`;
         const nextIdx = getCycleTurnInfo((rd.overallTurnIdx || 0) + 1, room.teams.length);
         const nextT = room.teams[nextIdx.teamIdx];
-        nextPlayerLabel = `${nextT.name} • ${getPlayerName(nextT.players && nextT.players[nextIdx.clueSlot]) || `Osoba ${nextIdx.clueSlot}`} podpowiada → ${getPlayerName(nextT.players && nextT.players[nextIdx.guessSlot]) || `Osoba ${nextIdx.guessSlot}`} zgaduje`;
+        nextPlayerLabel = `${nextT.name} • ${getPlayerName(nextT.players && nextT.players[nextIdx.clueSlot]) || `Osoba ${nextIdx.clueSlot}`}`;
       } else if (!isLobby && gameId === "rewolwer") {
-        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-        const t = room.teams[info.teamIdx];
-        const clue = getPlayerName(t?.players?.[info.clueSlot]) || `Osoba ${info.clueSlot}`;
-        const guess = getPlayerName(t?.players?.[info.guessSlot]) || `Osoba ${info.guessSlot}`;
-        currentPlayerLabel = info.isFinished ? "Koniec Rewolweru" : `${t.name} • ${clue} podpowiada → ${guess} zgaduje`;
-        const ni = getCycleTurnInfo((rd.overallTurnIdx || 0) + 1, room.teams.length);
-        const nt = room.teams[ni.teamIdx];
-        nextPlayerLabel = ni.isFinished ? "Koniec gry" : `${nt.name} • ${getPlayerName(nt?.players?.[ni.clueSlot]) || `Osoba ${ni.clueSlot}`} podpowiada`;
+        currentPlayerLabel = `Wszyscy gracze ${rd.clueSlot || "A"} podpowiadają`;
+        nextPlayerLabel = `Wszyscy gracze ${rd.guessSlot || "B"} zgadują`;
       } else if (!isLobby && gameId === "spy") {
-        const totalSlots = room.teams.length * 2;
-        const qIdx = Math.min(totalSlots - 1, rd.questionTurnIdx || 0);
-        const qTeam = room.teams[Math.floor(qIdx / 2)];
-        const qSlot = qIdx % 2 === 0 ? "A" : "B";
-        currentPlayerLabel = rd.phase === "reveal" ? `Rozdanie ${rd.dealIndex || 1}/4 • zapoznanie z rolami` : rd.phase === "questions" ? `${qTeam?.name || "Gracz"} • ${getPlayerName(qTeam?.players?.[qSlot]) || `Osoba ${qSlot}`} odpowiada • runda ${rd.questionRound}/2` : rd.phase === "finished" ? "Koniec gry" : `Rozdanie ${rd.dealIndex || 1}/4 • zgłoszenia`;
-        nextPlayerLabel = rd.phase === "reveal" ? "Rozpocznij pytania" : rd.phase === "finished" ? "Koniec gry" : "Następny etap";
+        currentPlayerLabel = rd.phase === "reveal" ? "Zapoznanie z rolami" : `Indywidualne pytania • runda ${rd.questionRound || 1}`;
+        nextPlayerLabel = rd.phase === "reveal" ? "Rozpocznij pytania" : "Kolejny etap";
       } else if (!isLobby && gameId === "ankietowani") {
         const t = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         currentPlayerLabel = `${t.name} • kolej na odpowiedź`;
@@ -2237,11 +2275,11 @@
           <section class="host-panel"><h2>🏆 AKTUALNA TABELA</h2>${chartHtml}<div style="font-size:11px;color:var(--muted);margin-top:12px;">${joinedCount} graczy połączonych • ${readyCount} gotowych</div></section>
           <section class="host-panel host-timer-panel"><div class="host-timer">${timerValue}</div><div class="host-timer-label">${timerValue === "—" ? "ZEGAR NIEAKTYWNY" : "POZOSTAŁY CZAS"}</div></section>
           <section class="host-panel host-game-panel"><h2>🎮 AKTUALNA GRA</h2><div class="host-game-title">${game.icon} ${game.name}</div><div class="turn-pill">${isLobby ? "POCZEKALNIA" : `RUNDA / TURA ${room.round || 1}`}</div><div class="host-meta"><div class="host-meta-box"><small>Teraz</small><strong>${currentPlayerLabel}</strong></div><div class="host-meta-box"><small>Następny</small><strong>${nextPlayerLabel}</strong></div></div><div class="host-stage">${stageHtml}</div></section>
-          <section class="host-panel host-announcement"><div class="announce-icon">📣</div><div><strong>KOMUNIKAT HOSTA</strong><p>${isLobby ? `Oczekiwanie na graczy: ${joinedCount}/${targetPlayers}.` : (rd.phase === "reveal" ? "Każdy gracz zapoznaje się ze swoją rolą i lokalizacją." : "Rozgrywka trwa – powodzenia wszystkim drużynom!")}</p></div></section>
+          <section class="host-panel host-announcement"><div class="announce-icon">📣</div><div><strong>KOMUNIKAT HOSTA</strong><p>${isLobby ? `Oczekiwanie na graczy: ${joinedCount}/${targetPlayers}.` : (state.lastRysiekGameComment || (rd.phase === "reveal" ? "Każdy gracz zapoznaje się ze swoją rolą i lokalizacją." : "Rozgrywka trwa – powodzenia wszystkim drużynom!"))}</p></div></section>
         </div>
         <section class="host-team-list">${teamCards}</section>
         <div class="host-controls">
-          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${(gameId === "spy" && rd.phase === "finished") || gameId === "rewolwer" ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "buzzer" ? ((rd.dealIndex || room.round || 1) >= 4 ? "Zakończ grę" : "Następne rozdanie") : (rd.phase === "finished" ? "Gra zakończona" : ((rd.questionRound === 1 && (rd.questionTurnIdx || 0) >= room.teams.length * 2 - 1) ? "Druga runda pytań" : (rd.questionRound === 2 && (rd.questionTurnIdx || 0) >= room.teams.length * 2 - 1 ? "Przejdź do zgłoszeń" : "Następny gracz"))))) : (gameId === "rewolwer" ? "Automatycznie po decyzji gracza" : "Przejdź dalej")}</small></button><button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button">⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "buzzer" ? "Nowa rozgrywka" : (rd.questionRound === 1 ? "Druga runda pytań" : "Przejdź do zgłoszeń"))) : "Przejdź dalej"}</small></button><button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
           <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button">🏁 ZAKOŃCZ KONKURENCJĘ<br><small>Zapisz wynik w Programie TV</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
         </div>
         <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(gameId,true)}</div>
@@ -2343,26 +2381,15 @@
               }
             });
           } else if (gameId === "spy") {
-            const totalSlots = room.teams.length * 2;
             if (rd.phase === "reveal") {
               await patchRoomState(room.code, { roundData: { ...rd, phase: "questions", questionRound: 1, questionTurnIdx: 0 } });
-            } else if (rd.phase === "questions") {
-              const nextQuestioner = (rd.questionTurnIdx || 0) + 1;
-              if (nextQuestioner < totalSlots) {
-                await patchRoomState(room.code, { roundData: { ...rd, questionTurnIdx: nextQuestioner } });
-              } else if ((rd.questionRound || 1) === 1) {
-                await patchRoomState(room.code, { roundData: { ...rd, questionRound: 2, questionTurnIdx: 0 } });
-              } else {
-                await patchRoomState(room.code, { roundData: { ...rd, phase: "buzzer" } });
-              }
+            } else if ((rd.questionRound || 1) === 1) {
+              await patchRoomState(room.code, { roundData: { ...rd, questionRound: 2, questionTurnIdx: 0 } });
             } else if (rd.phase === "buzzer") {
-              const deal = Number(rd.dealIndex || room.round || 1);
-              if (deal >= 4) {
-                await patchRoomState(room.code, { roundData: { ...rd, phase: "finished" } });
-              } else {
-                const nextSeed = (rd.questionSeed || 0) + 1;
-                await patchRoomState(room.code, { round: deal + 1, roundData: buildInitialRoundData("spy", nextSeed, room.pairCount) });
-              }
+              const nextSeed = (rd.questionSeed || 0) + 1;
+              await patchRoomState(room.code, { round: (room.round || 0) + 1, roundData: buildInitialRoundData("spy", nextSeed, room.pairCount) });
+            } else {
+              await patchRoomState(room.code, { roundData: { ...rd, phase: "buzzer" } });
             }
           } else if (gameId === "rewolwer") {
             const nextSeed = (rd.cardSeed || 0) + 1;
@@ -2477,7 +2504,7 @@
         const isTvRoom = found && (found.mode === "tv_show" || found.gameId === "tv_show");
         const slotWrap = document.getElementById("joinSlotWrap");
         if (slotWrap) slotWrap.style.display = isTvRoom ? "none" : "block";
-        const teamLimit = isTvRoom ? Math.max(2, Math.min(6, Number(found.pairCount) || 2)) : 6;
+        const teamLimit = Math.max(2, Math.min(6, Number(found.pairCount) || 2));
         document.querySelectorAll("[data-join-team]").forEach((button, idx) => { button.style.display = idx < teamLimit ? "" : "none"; });
         if (selectedTeamIdx >= teamLimit) {
           selectedTeamIdx = 0;
@@ -2503,10 +2530,16 @@
 
       document.getElementById("submitJoinRoomBtn").addEventListener("click", async () => {
         const codeRaw = document.getElementById("joinCodeInput").value.trim();
-        const playerName = (document.getElementById("joinNameInput").value || "Gracz").trim();
+        const playerName = (document.getElementById("joinNameInput").value || "").trim().replace(/\s+/g, " ");
 
         if (!/^\d{4}$/.test(codeRaw)) {
           state.joinError = "Wpisz poprawny 4-cyfrowy kod pokoju (np. 2062).";
+          render();
+          return;
+        }
+
+        if (!playerName) {
+          state.joinError = "Wpisz swoje imię. Każdy uczestnik musi mieć własne, niepowtarzające się imię.";
           render();
           return;
         }
@@ -2535,21 +2568,38 @@
             return;
           }
           const participants = Array.isArray(room.tvParticipants) ? [...room.tvParticipants] : [];
-          const cleanName = playerName.trim();
+          const cleanName = playerName.trim().replace(/\s+/g, " ");
           if (!cleanName) {
             state.joinError = "Wpisz swoje imię.";
             render();
             return;
           }
-          if (participants.some((p) => String(p.name || "").toLocaleLowerCase("pl-PL") === cleanName.toLocaleLowerCase("pl-PL"))) {
+          const teams = Array.isArray(room.teams) ? room.teams.map(t => ({...t, players:{...(t.players||{})}})) : createInitialTeams(tvTeamCount);
+          const nameKey = cleanName.toLocaleLowerCase("pl-PL");
+          const duplicateInParticipants = participants.some((p) => String(p.name || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL") === nameKey);
+          const duplicateInRoster = teams.some((t) => ["A", "B"].some((slot) => getPlayerName(t.players && t.players[slot]) && getPlayerName(t.players[slot]).trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL") === nameKey));
+          if (duplicateInParticipants || duplicateInRoster) {
             state.joinError = `Imię „${cleanName}” jest już używane w tym pokoju. Wybierz inne.`;
             state.mpRoomCode = codeRaw;
             state.mpRoomData = room;
             render();
             return;
           }
-          const teams = Array.isArray(room.teams) ? room.teams.map(t => ({...t, players:{...(t.players||{})}})) : createInitialTeams(tvTeamCount);
+          if (countJoinedPlayers(teams) >= tvTeamCount * 2) {
+            state.joinError = `W tym programie jest już komplet ${tvTeamCount * 2} uczestników.`;
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
           const team = teams[selectedTeamIdx];
+          if (!team) {
+            state.joinError = "Nie znaleziono wybranej drużyny. Odśwież pokój i spróbuj ponownie.";
+            state.mpRoomCode = codeRaw;
+            state.mpRoomData = room;
+            render();
+            return;
+          }
           const selectedSlot = !getPlayerName(team.players.A) ? "A" : (!getPlayerName(team.players.B) ? "B" : null);
           if (!selectedSlot) {
             state.joinError = `${team.name} ma już dwie osoby. Wybierz inną drużynę.`;
@@ -2587,18 +2637,34 @@
           return;
         }
 
-        const teams = Array.isArray(room.teams) ? room.teams : createInitialTeams(room.pairCount || 2);
-        while (teams.length <= selectedTeamIdx) {
+        const normalTeamCount = Math.max(2, Math.min(6, Number(room.pairCount) || 2));
+        if (selectedTeamIdx >= normalTeamCount) {
+          state.joinError = `Ten pokój ma ${normalTeamCount} drużyny. Wybierz jedną z dostępnych.`;
+          state.mpRoomCode = codeRaw;
+          state.mpRoomData = room;
+          render();
+          return;
+        }
+        const teams = Array.isArray(room.teams) ? room.teams.map(t => ({...t, players:{...(t.players||{})}})) : createInitialTeams(normalTeamCount);
+        while (teams.length < normalTeamCount) {
           const idx = teams.length;
           teams.push({ id: idx, name: TEAM_COLORS[idx].name, dot: TEAM_COLORS[idx].dot, score: 0, players: { A: null, B: null } });
         }
 
-        const existingSlot = teams[selectedTeamIdx].players ? teams[selectedTeamIdx].players[selectedSlot] : null;
+        const selectedTeam = teams[selectedTeamIdx];
+        if (!selectedTeam || !selectedTeam.players || (getPlayerName(selectedTeam.players.A) && getPlayerName(selectedTeam.players.B))) {
+          state.joinError = "Każda drużyna może mieć maksymalnie dwie osoby. Wybierz drużynę z wolnym miejscem.";
+          state.mpRoomCode = codeRaw;
+          state.mpRoomData = room;
+          render();
+          return;
+        }
+        const existingSlot = selectedTeam.players ? selectedTeam.players[selectedSlot] : null;
         const existingName = getPlayerName(existingSlot);
         const duplicatePlayer = teams.some((team, teamIdx) => ["A", "B"].some((slot) => {
           if (teamIdx === selectedTeamIdx && slot === selectedSlot) return false;
           const otherName = getPlayerName(team.players && team.players[slot]);
-          return otherName && otherName.trim().toLocaleLowerCase("pl-PL") === playerName.trim().toLocaleLowerCase("pl-PL");
+          return otherName && otherName.trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL") === playerName.trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL");
         }));
         if (duplicatePlayer) {
           state.joinError = `Imię „${playerName}” jest już używane przez inną osobę w tym pokoju. Wybierz inne imię.`;
@@ -2607,7 +2673,7 @@
           render();
           return;
         }
-        if (existingName && existingName.toLowerCase() !== playerName.toLowerCase()) {
+        if (existingName && existingName.trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL") !== playerName.trim().replace(/\s+/g, " ").toLocaleLowerCase("pl-PL")) {
           state.joinError = `Miejsce Osoba ${selectedSlot} w drużynie ${TEAM_COLORS[selectedTeamIdx].name} jest już zajęte przez: ${existingName}. Wybierz inne miejsce lub drużynę.`;
           state.mpRoomCode = codeRaw;
           state.mpRoomData = room;
@@ -2768,19 +2834,19 @@
           ${rd.firstClicker ? `<div class="ok-msg">Pierwszy kliknął(a): <strong>${rd.firstClicker}</strong></div>` : ""}
         `;
       } else if (gameId === "rewolwer") {
-        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-        const isActiveTeam = info.teamIdx === sess.teamIdx;
-        const isClueGiver = isActiveTeam && info.clueSlot === sess.slot;
-        const isGuesser = isActiveTeam && info.guessSlot === sess.slot;
-        if (info.isFinished || rd.phase === "finished") {
-          rolePanelHtml = `<div class="secret-box"><div class="secret-word">🏁 KONIEC REWOLWERU</div><p>Każda drużyna rozegrała 4 hasła. Wyniki są na ekranie hosta.</p></div>`;
-        } else if (isClueGiver) {
-          rolePanelHtml = `<div class="secret-box" style="text-align:center;"><div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA TURA • ${myTeam.name}</div><div class="secret-word">${rd.word}</div><p style="font-size:13px;color:var(--muted);">Podaj partnerowi dokładnie jedno słowo. Po próbie wybierz wynik na telefonie.</p></div><div class="flex-row"><button class="btn-green" id="ctrlRevHitBtn" type="button" style="flex:1;font-size:17px;">✓ ZGADŁ +2 PKT</button><button class="btn-red" id="ctrlRevMissBtn" type="button" style="flex:1;font-size:17px;">✕ NIE ZGADŁ</button></div>`;
-        } else if (isGuesser) {
-          rolePanelHtml = `<div class="secret-box" style="text-align:center;"><div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 ${myTeam.name} • TY ZGADUJESZ</div><div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div><p style="font-size:13px;color:var(--muted);">Słuchaj jednej słownej podpowiedzi swojego partnera.</p></div>`;
-        } else {
-          rolePanelHtml = `<div class="secret-box" style="text-align:center;"><div style="font-size:12px;font-weight:900;color:var(--muted);">⏳ KOLEJ INNEJ DRUŻYNY</div><div class="secret-word" style="font-size:24px;">${room.teams[info.teamIdx].name}</div><p style="font-size:13px;color:var(--muted);">Teraz ${getPlayerName(room.teams[info.teamIdx]?.players?.[info.clueSlot]) || `Osoba ${info.clueSlot}`} podpowiada ${getPlayerName(room.teams[info.teamIdx]?.players?.[info.guessSlot]) || `Osobie ${info.guessSlot}`}.</p></div>`;
-        }
+        const isClueGiver = rd.clueSlot === sess.slot;
+        rolePanelHtml = isClueGiver ? `
+          <div class="secret-box" style="text-align:center;">
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 PODPOWIADASZ SWOJEMU PARTNEROWI</div>
+            <div class="secret-word">${rd.word}</div>
+            <p style="font-size:13px;color:var(--muted);">Podaj tylko jedno słowo. Wszyscy podpowiadający z drużyn A/B/C widzą to samo hasło.</p>
+          </div>` : `
+          <div class="secret-box" style="text-align:center;">
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA KOLEJ – ZGADUJESZ</div>
+            <div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div>
+            <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi osoby A ze swojej drużyny.</p>
+            ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<button class="btn-green" id="ctrlRevHitBtn" type="button" style="width:100%;font-size:18px;">✓ ZGADŁ +2 PKT</button>`}
+          </div>`;
       } else if (gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const isSpeaker = info.teamIdx === sess.teamIdx && info.clueSlot === sess.slot;
@@ -2841,6 +2907,7 @@
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--accent-gold);">${game.icon} ${game.name} • POKÓJ #${room.code}</div>
               <div style="font-size:16px;font-weight:900;">${sess.name} — ${myTeam.dot} ${myTeam.name} (Osoba ${sess.slot})</div>
+              <button class="btn-xs" data-show-rules="${gameId}" type="button" style="margin-top:7px;">📜 Pokaż zasady gry</button>
             </div>
             <div class="score-pts">${myTeam.score} pkt</div>
           </div>
@@ -2938,21 +3005,20 @@
         });
       }
 
-      const resolveRevolverTurn = async (hit) => {
-        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-        if (info.isFinished || info.teamIdx !== sess.teamIdx || info.clueSlot !== sess.slot || rd.phase === "finished") return;
-        const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) + (hit ? 2 : 0) } : t);
-        const nextTurn = (rd.overallTurnIdx || 0) + 1;
-        const nextInfo = getCycleTurnInfo(nextTurn, room.teams.length);
-        const nextSeed = (rd.cardSeed || 0) + 1;
-        const nextItem = nextInfo.isFinished ? null : pickItemForRound("rewolwer", nextSeed);
-        playTone(hit ? 760 : 250, hit ? 0.12 : 0.16, hit ? "sine" : "sawtooth");
-        await patchRoomState(room.code, { teams, roundData: { ...rd, word: nextItem?.word || rd.word, cardSeed: nextSeed, overallTurnIdx: nextTurn, totalTurns: nextInfo.totalTurns, teamTurnNum: nextInfo.teamTurnNum, activeTeamIdx: nextInfo.teamIdx, clueSlot: nextInfo.clueSlot, guessSlot: nextInfo.guessSlot, phase: nextInfo.isFinished ? "finished" : "running", lastResult: `${room.teams[info.teamIdx].name}: ${hit ? "ZGADŁ (+2 pkt)" : "NIE ZGADŁ (0 pkt)"}` } });
-      };
       const rhBtn = document.getElementById("ctrlRevHitBtn");
-      if (rhBtn) rhBtn.addEventListener("click", () => resolveRevolverTurn(true));
-      const rmBtn = document.getElementById("ctrlRevMissBtn");
-      if (rmBtn) rmBtn.addEventListener("click", () => resolveRevolverTurn(false));
+      if (rhBtn) {
+        rhBtn.addEventListener("click", async () => {
+          if (rd.roundSolved) return;
+          playTone(760, 0.12);
+          const winIdx = sess.teamIdx;
+          const teams = room.teams.map((t, i) => i === winIdx ? { ...t, score: (t.score || 0) + 2 } : t);
+          const nextSolved = (rd.solvedCount || 0) + 1;
+          const clueSlot = rd.clueSlot === "A" ? "B" : "A";
+          const nextSeed = (rd.cardSeed || 0) + 1;
+          const nextItem = pickItemForRound("rewolwer", nextSeed);
+          await patchRoomState(room.code, { teams, roundData: { ...rd, word: nextItem.word, cardSeed: nextSeed, solvedCount: nextSolved, roundSolved: false, clueSlot, guessSlot: clueSlot === "A" ? "B" : "A", lastWinnerIdx: winIdx } });
+        });
+      }
 
 
       const pBtn = document.getElementById("ctrlPlusAnsBtn");
@@ -3041,6 +3107,8 @@
 
     // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
     function initLocalGame(gameId, mode, pairCount, names = state.localPlayerNames) {
+      state.lastRysiekEventKey = null;
+      state.lastRysiekGameComment = "";
       state.spyPeekOpen = false;
       const teams = createInitialTeams(pairCount);
       teams.forEach((team, idx) => { team.players = { A: { name: String(names?.[`${idx}_A`] || `Gracz ${idx + 1}A`), ready: true }, B: { name: String(names?.[`${idx}_B`] || `Gracz ${idx + 1}B`), ready: true } }; });
@@ -3086,6 +3154,7 @@
       setTopbar("🏠 Gry", `${game.name.toUpperCase()} • 1 TELEFON`, false);
 
       const rd = lg.roundData;
+      maybeSpeakGameComment(`local:${lg.gameId}`, lg.gameId, rd);
 
       // Tryb luźny (Marilyn Monroe / Gra na P): tylko hasła + Zgadł / Nie zgadł
       if (lg.mode === "loose" && (lg.gameId === "marilyn" || lg.gameId === "gra_na_p")) {
@@ -3263,7 +3332,6 @@
       // GRA 2: GRA W SZPIEGA (1 telefon)
       if (lg.gameId === "spy") {
         const totalPlayers = lg.teams.length * 2;
-        if (rd.phase === "finished") { root.innerHTML = `<div class="card-panel"><div class="secret-word">🏁 KONIEC GRY W SZPIEGA</div><p>Rozegraliście wszystkie 4 lokalizacje i 8 rund pytań.</p><div class="scoreboard">${scoreHtml}</div><button class="btn-gold" id="localRestartSpyBtn">Zagraj ponownie</button></div>`; document.getElementById("localRestartSpyBtn").addEventListener("click",()=>{lg.round=0;lg.roundData=buildFreshGameStart("spy",lg.pairCount);render();}); return; }
         const currentIdx = Math.min(totalPlayers - 1, rd.questionTurnIdx || 0);
         const currentTeam = lg.teams[Math.floor(currentIdx / 2)];
         const currentSlot = currentIdx % 2 === 0 ? "A" : "B";
@@ -3292,33 +3360,27 @@
           else lg.roundData={...rd,phase:"buzzer"};
           render();
         });
-        const finishSpyDeal = (awardTeamIdx, points) => { if (awardTeamIdx !== null && lg.teams[awardTeamIdx]) lg.teams[awardTeamIdx].score += points; state.spyPeekOpen=false; const deal=Number(rd.dealIndex || lg.round || 1); if (deal >= 4) lg.roundData={...rd,phase:"finished"}; else { lg.round=deal+1; lg.roundData=buildInitialRoundData("spy",deal,lg.pairCount); } render(); };
-        const hit=document.getElementById("localSpyHitBtn"); if(hit) hit.addEventListener("click",()=>finishSpyDeal(0,rd.spySlots.length===2?4:2));
-        const win=document.getElementById("localSpyWinBtn"); if(win) win.addEventListener("click",()=>finishSpyDeal(lg.teams.length-1,2));
+        const hit=document.getElementById("localSpyHitBtn"); if(hit) hit.addEventListener("click",()=>{lg.teams[0].score+=rd.spySlots.length===2?4:2;state.spyPeekOpen=false;lg.round++;lg.roundData=buildInitialRoundData("spy",lg.round,lg.pairCount);render();});
+        const win=document.getElementById("localSpyWinBtn"); if(win) win.addEventListener("click",()=>{lg.teams[lg.teams.length-1].score+=2;state.spyPeekOpen=false;lg.round++;lg.roundData=buildInitialRoundData("spy",lg.round,lg.pairCount);render();});
         return;
       }
 
       // GRA 4: REWOLWER (1 telefon) – wspólne hasło, role A/B dla wszystkich drużyn
       if (lg.gameId === "rewolwer") {
-        const info = getCycleTurnInfo(rd.overallTurnIdx || 0, lg.teams.length);
-        const activeTeam = lg.teams[info.teamIdx];
-        const clueName = getPlayerName(activeTeam?.players?.[info.clueSlot]) || `Osoba ${info.clueSlot}`;
-        const guessName = getPlayerName(activeTeam?.players?.[info.guessSlot]) || `Osoba ${info.guessSlot}`;
-        root.innerHTML = `<div class="card-panel" style="text-align:center;"><span class="turn-pill">🔫 REWOLWER • ${Math.min(info.overallTurnNum, info.totalTurns)}/${info.totalTurns} • ${info.teamTurnNum}/4 DLA DRUŻYNY</span><div class="scoreboard">${scoreHtml}</div>${poolBarHtml}${info.isFinished || rd.phase === "finished" ? `<div class="secret-box"><div class="secret-word">🏁 KONIEC REWOLWERU</div></div><button class="btn-gold" id="localBackHubBtn">Powrót do menu</button>` : `<div class="secret-box"><div style="font-weight:900;color:var(--accent-gold);">${activeTeam.name} • ${clueName} podpowiada → ${guessName} zgaduje</div><div class="secret-word" style="font-size:32px;">${rd.word}</div><p style="font-size:12px;color:var(--muted);">Podpowiedź może składać się tylko z jednego słowa.</p></div><div class="flex-row"><button class="btn-green" id="localRevHitBtn" style="flex:1;">✓ ZGADŁ +2 PKT</button><button class="btn-red" id="localRevMissBtn" style="flex:1;">✕ NIE ZGADŁ</button></div>`}</div>`;
-        const resolveLocalRevolver = (hit) => {
-          if (info.isFinished) return;
-          if (hit) lg.teams[info.teamIdx].score += 2;
-          playTone(hit ? 760 : 250, hit ? .12 : .16, hit ? "sine" : "sawtooth");
-          const nextTurn = (rd.overallTurnIdx || 0) + 1;
-          const nextInfo = getCycleTurnInfo(nextTurn, lg.teams.length);
-          const nextSeed = (rd.cardSeed || 0) + 1;
-          const nextItem = nextInfo.isFinished ? null : pickItemForRound("rewolwer", nextSeed);
-          lg.roundData = { ...rd, word: nextItem?.word || rd.word, cardSeed: nextSeed, overallTurnIdx: nextTurn, totalTurns: nextInfo.totalTurns, teamTurnNum: nextInfo.teamTurnNum, activeTeamIdx: nextInfo.teamIdx, clueSlot: nextInfo.clueSlot, guessSlot: nextInfo.guessSlot, phase: nextInfo.isFinished ? "finished" : "running", lastResult: hit ? "ZGADŁ (+2 pkt)" : "NIE ZGADŁ (0 pkt)" };
-          render();
-        };
-        const hitBtn = document.getElementById("localRevHitBtn"); if (hitBtn) hitBtn.addEventListener("click",()=>resolveLocalRevolver(true));
-        const missBtn = document.getElementById("localRevMissBtn"); if (missBtn) missBtn.addEventListener("click",()=>resolveLocalRevolver(false));
-        const backBtn = document.getElementById("localBackHubBtn"); if (backBtn) backBtn.addEventListener("click",()=>{state.screen="game_hub";render();});
+        const roleText = rd.clueSlot === "A" ? "Osoby A podpowiadają • Osoby B zgadują" : "Osoby B podpowiadają • Osoby A zgadują";
+        root.innerHTML = `
+          <div class="card-panel" style="text-align:center;">
+            <span class="turn-pill">🔫 REWOLWER • WSPÓLNE HASŁO DLA WSZYSTKICH DRUŻYN</span>
+            <div class="scoreboard">${scoreHtml}</div>${poolBarHtml}
+            <div class="secret-box"><div style="font-size:15px;font-weight:900;color:var(--accent-gold);">${roleText}</div><div class="secret-word" style="font-size:32px;">${rd.word}</div><p style="font-size:12px;color:var(--muted);">Każda drużyna gra równolegle. Po trafieniu którejkolwiek drużyny role A/B zmieniają się wszystkim.</p></div>
+            <div style="font-weight:900;margin:12px 0 8px;">Która drużyna odgadła hasło?</div>
+            <div class="host-team-list">${lg.teams.map((t,i)=>`<button class="btn-green" data-local-rev-hit="${i}" type="button">✓ ${t.name} ZGADŁA +2 PKT</button>`).join("")}</div>
+          </div>`;
+        document.querySelectorAll("[data-local-rev-hit]").forEach(btn=>btn.addEventListener("click",()=>{
+          const idx=Number(btn.getAttribute("data-local-rev-hit")); lg.teams[idx].score+=2; playTone(760,.12);
+          const nextSeed=(rd.cardSeed||0)+1; const nextItem=pickItemForRound("rewolwer",nextSeed); const clueSlot=rd.clueSlot==="A"?"B":"A";
+          lg.roundData={...rd,word:nextItem.word,cardSeed:nextSeed,solvedCount:(rd.solvedCount||0)+1,clueSlot,guessSlot:clueSlot==="A"?"B":"A",lastWinnerIdx:idx,roundSolved:false}; render();
+        }));
         return;
       }
 
@@ -3606,28 +3668,9 @@
       await patchRoomState(room.code, {
         activeGameId: null,
         phase: "tv_break",
-        round: 0,
-        roundData: null,
         tvState: s
       });
-      state.mpRoomData = { ...state.mpRoomData, activeGameId: null, phase: "tv_break", round: 0, roundData: null, tvState: s };
-      state.screen = "tv_show";
-      render();
-    }
-
-    async function advanceTvCompetition() {
-      const room = state.mpRoomData;
-      const s = state.tvState;
-      if (!room || !s || state.tvRoomRole !== "host" || s.stage !== "game" || s.competitionStatus !== "completed") return;
-      s.gameIndex = Math.min(2, Number(s.gameIndex || 0) + 1);
-      s.competitionStatus = "ready";
-      s.jokerOfferPending = false;
-      s.jokerOfferTeamIdx = null;
-      s.jokerApplied = false;
-      s.stage = "game";
-      setHostComment(`Przed nami konkurencja numer ${s.gameIndex + 1}! Wyniki są ciasne, a ja nie zamierzam nikomu ułatwiać życia.`);
-      await patchRoomState(room.code, { activeGameId: null, phase: "tv_break", round: 0, roundData: null, tvState: s });
-      state.mpRoomData = { ...state.mpRoomData, activeGameId: null, phase: "tv_break", round: 0, roundData: null, tvState: s };
+      state.mpRoomData = { ...state.mpRoomData, activeGameId: null, phase: "tv_break", tvState: s };
       state.screen = "tv_show";
       render();
     }
@@ -3680,21 +3723,77 @@
     }
 
     const HOST_LINES = {
-      intro:["Witamy w studiu! Tu presja jest zerowa… przynajmniej w nazwie.","Dobry wieczór, zawodnicy! Pamiętajcie: przegrana to też wynik. Tylko mniej wygodny.","Mikrofony gotowe, emocje rozgrzane. Zobaczymy, kto dziś ma głowę na karku!"],
-      active:["No dobrze, skupienie na twarzach. Albo przynajmniej jego udawanie!","Pamiętajcie: myślenie nie boli. Chociaż po niektórych odpowiedziach mam wątpliwości.","W studiu robi się gorąco. Klimatyzacja nie nadąża za ambicjami!"],
+      intro:["Witamy w studiu! Tu presja jest zerowa… przynajmniej w nazwie.","Dobry wieczór, zawodnicy! Pamiętajcie: przegrana to też wynik. Tylko mniej wygodny.","Mikrofony gotowe, emocje rozgrzane. Zobaczymy, kto dziś ma głowę na karku!","Rozgośćcie się, drużyny. Dzisiaj sprawdzimy refleks, spryt i odporność na docinki prowadzącego."],
+      active:["No dobrze, skupienie na twarzach. Albo przynajmniej jego udawanie!","Pamiętajcie: myślenie nie boli. Chociaż po niektórych odpowiedziach mam wątpliwości.","W studiu robi się gorąco. Klimatyzacja nie nadąża za ambicjami!","Widzę pełne skupienie. U niektórych nawet oczy patrzą w tę samą stronę!","Nie poddawajcie się. Nawet najlepszym zdarza się pomyśleć za późno."],
       completed:["Konkurencja za nami! Niektórzy pokazali klasę, inni… obecność.","Wyniki zapisane. Proszę nie regulować odbiorników, to naprawdę wasz rezultat!","Brawo! A tym, którym nie poszło: spokojnie, mamy jeszcze kolejne okazje."],
-      joker:["Joker na stole! To może być karta, która odmieni losy programu.","Kto nie ryzykuje, ten nie pije szampana. Kto ryzykuje, czasem pije wodę po bombie."],
-      final:["Dwie drużyny, jedna bomba i zero miejsca na pomyłkę. Zaczynamy!","To już finał! Proszę zapiąć pasy, bo emocje zaraz odlecą!"],
-      winner:["Mamy zwycięzców! Wielkie brawa, studio należy dziś do was!","Co za finał! Zwycięzcy mogą świętować, reszta może udawać, że tak miało być."]
+      break:["Złapcie oddech, napijcie się wody i przemyślcie swoje dotychczasowe decyzje. Szczególnie te punktowane.","Krótka przerwa! Ktoś chce się przyznać, że przyszedł tu tylko po przekąski?","Zanim ruszymy dalej, powiedzcie: kto w waszej drużynie jest mózgiem operacji, a kto tylko ładnie wygląda?","Jak nastroje? Bo tabela robi się ciekawa, a niektórym chyba właśnie skończyły się wymówki."],
+      joker:["Joker na stole! To może być karta, która odmieni losy programu.","Kto nie ryzykuje, ten nie pije szampana. Kto ryzykuje, czasem pije wodę po bombie.","No proszę, strategiczna decyzja. Mam nadzieję, że ktoś ją wcześniej przemyślał."],
+      final:["Dwie drużyny, jedna bomba i zero miejsca na pomyłkę. Zaczynamy!","To już finał! Proszę zapiąć pasy, bo emocje zaraz odlecą!","Wielki finał! Teraz liczy się refleks, zimna krew i odrobina szczęścia."],
+      bombPass:["Bomba zmienia właściciela! Proszę państwa, nikt nie chce jej zatrzymać!","Ale podanie! Szybciej niż rachunek w restauracji!","I leci dalej! Ta bomba ma dziś więcej podróży niż niejedna walizka.","Przekazanie przyjęte! Oby refleks był lepszy niż planowanie."],
+      bombSkip:["Nowe hasło! Szybko, zanim bomba przypomni sobie, po co tu przyszła!","Zmiana hasła. Czas ucieka, a wymówki już się skończyły.","Kolejne hasło! Nie kombinujcie za długo, to nie egzamin z filozofii."],
+      winner:["Mamy zwycięzców! Wielkie brawa, studio należy dziś do was!","Co za finał! Zwycięzcy mogą świętować, reszta może udawać, że tak miało być.","Gratulacje! Dzisiaj to wy zapisujecie się w historii Zero Presji Show!"]
     };
     function chooseHostLine(s) {
-      let key = s.stage === "finished" ? "winner" : s.stage === "final_bomb" || s.stage === "tiebreaker" ? "final" : s.jokerOfferPending ? "joker" : s.competitionStatus === "completed" ? "completed" : s.competitionStatus === "active" ? "active" : "intro";
-      const list = HOST_LINES[key];
+      let key = s.bombEvent === "pass" ? "bombPass" : s.bombEvent === "skip" ? "bombSkip" : s.stage === "finished" ? "winner" : s.stage === "final_bomb" || s.stage === "tiebreaker" ? "final" : s.jokerOfferPending ? "joker" : s.competitionStatus === "completed" ? "break" : s.competitionStatus === "active" ? "active" : "intro";
+      const list = HOST_LINES[key] || HOST_LINES.intro;
       return list[Math.floor(Math.random()*list.length)];
+    }
+    function speakRysiek(line) {
+      if (!line || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+      const rd = state.screen === "play_local" ? (state.localGame?.roundData || {}) : state.screen === "mp_host" ? (state.mpRoomData?.roundData || {}) : {};
+      const timedRoundRunning = rd.phase === "running" && Number(rd.secondsLeft) > 0;
+      const bombIsRunning = Boolean(state.tvState?.bombRunning || state.mpRoomData?.tvState?.bombRunning);
+      if (timedRoundRunning || bombIsRunning) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(String(line));
+        utterance.lang = "pl-PL";
+        utterance.rate = 0.94;
+        utterance.pitch = 0.88;
+        utterance.volume = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const polishVoice = voices.find(v => /^pl(-|_)/i.test(v.lang || ""));
+        if (polishVoice) utterance.voice = polishVoice;
+        window.speechSynthesis.speak(utterance);
+      } catch (_) {}
     }
     function setHostComment(line) {
       if (!state.tvState) return;
       state.tvState.hostComment = line;
+      speakRysiek(line);
+    }
+
+    function maybeSpeakGameComment(scope, gameId, rd) {
+      const phase = rd.phase || "playing";
+      const eventKey = [scope, gameId, phase, rd.overallTurnIdx ?? "", rd.questionRound ?? "", rd.solvedCount ?? "", rd.stepIdx ?? "", rd.lastFeedback ?? ""].join("|");
+      if (state.lastRysiekEventKey === eventKey) return;
+      state.lastRysiekEventKey = eventKey;
+      if (phase === "running" && Number(rd.secondsLeft) > 0) {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        return;
+      }
+      let line = "";
+      if (phase === "voting") {
+        line = "Czas minął! Teraz spokojnie oceńcie odpowiedzi. I proszę bez narad z prawnikiem, to tylko gra.";
+      } else if (phase === "timeup") {
+        line = "Koniec czasu! Mam nadzieję, że odpowiedź była lepsza niż wymówka.";
+      } else if (phase === "summary" || phase === "finished") {
+        line = "Runda zakończona! Sprawdźmy wyniki. Niektórzy mogą być zaskoczeni. Ja niekoniecznie.";
+      } else if (gameId === "spy" && phase === "reveal") {
+        line = "Każdy sprawdza swoją rolę w tajemnicy. Nie patrzymy sąsiadowi przez ramię, detektywi!";
+      } else if (gameId === "spy" && phase === "questions" && Number(rd.questionRound) === 2) {
+        line = "Druga runda pytań! Szpieg może już coś podejrzewać, a reszta niech nie zdradza za dużo.";
+      } else if (gameId === "rewolwer" && Number(rd.solvedCount) > 0) {
+        line = "Hasło odgadnięte! Zmiana ról i jedziemy dalej. Jedno słowo, a tyle emocji.";
+      } else if (gameId === "ankietowani" && rd.lastFeedback) {
+        line = `${rd.lastFeedback} No proszę, ankietowani znowu namieszali.`;
+      } else if (gameId === "spy" && phase === "buzzer") {
+        line = "Pora wskazać podejrzanego. Pamiętajcie: pewność siebie nie jest dowodem.";
+      }
+      if (line) {
+        state.lastRysiekGameComment = line;
+        speakRysiek(line);
+      }
     }
 
     function renderTvShowBody(root) {
@@ -3836,7 +3935,7 @@
         </div>`;
       root.innerHTML = `
         <div class="card-panel tv-control-room">
-          <div class="tv-presenter"><div class="tv-presenter-face" aria-hidden="true">🧑🏻‍🎤</div><div class="tv-presenter-copy"><div class="tv-presenter-name">🎙️ Rysiek – prowadzący</div><div class="tv-presenter-line">„${s.hostComment || chooseHostLine(s)}”</div></div></div>
+          <div class="tv-presenter"><div class="tv-presenter-face" aria-hidden="true">🧑🏻‍🎤</div><div class="tv-presenter-copy"><div class="tv-presenter-name">🎙️ Rysiek – prowadzący</div><div class="tv-presenter-line">„${s.hostComment || chooseHostLine(s)}”</div><button class="btn-xs" id="tvRysiekReplayBtn" type="button" style="margin-top:7px;">🔊 Posłuchaj Ryśka</button></div></div>
           <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • OGÓLNA TABELA PUNKTÓW</div>
           ${roomInfoHtml}
           <div class="scoreboard">${scoresHtml}</div>
@@ -3844,6 +3943,8 @@
           ${contentHtml}
         </div>
       `;
+      const tvRysiekReplayBtn = document.getElementById("tvRysiekReplayBtn");
+      if (tvRysiekReplayBtn) tvRysiekReplayBtn.addEventListener("click", () => speakRysiek(s.hostComment || chooseHostLine(s)));
       const tvCreateBtn = document.getElementById("tvCreateRoomBtn");
       if (tvCreateBtn) tvCreateBtn.addEventListener("click", startTvHostRoom);
       const tvJoinBtn = document.getElementById("tvJoinRoomBtn");
@@ -3872,14 +3973,18 @@
         s.jokerOfferTeamIdx = null;
         s.jokerOfferPending = false;
         s.jokerApplied = false;
-        await advanceTvCompetition();
+        s.gameIndex = Math.min(2, s.gameIndex + 1);
+        s.competitionStatus = "ready";
+        await persistTvState(); render();
       });
       const declineJokerBtn = document.getElementById("tvDeclineJokerBtn");
       if (declineJokerBtn) declineJokerBtn.addEventListener("click", async () => {
         setHostComment("Joker odrzucony. Odważna decyzja! Zobaczymy, czy historia przyzna wam rację.");
         s.jokerOfferTeamIdx = null;
         s.jokerOfferPending = false;
-        await advanceTvCompetition();
+        s.gameIndex = Math.min(2, s.gameIndex + 1);
+        s.competitionStatus = "ready";
+        await persistTvState(); render();
       });
 
       const launchFinalBomb = (f1Idx, f2Idx) => {
@@ -3893,6 +3998,7 @@
         s.totalBombSeconds = randomSec;
         s.bombSecondsLeft = randomSec;
         s.bombRunning = true;
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         s.stage = "final_bomb";
         persistTvState();
         render();
@@ -3915,7 +4021,11 @@
               return;
             }
             s.jokerArmedTeamIdx = null;
-            await advanceTvCompetition();
+            s.gameIndex += 1;
+            setHostComment(`Przed nami konkurencja numer ${s.gameIndex + 1}! Wyniki są ciasne, a ja nie zamierzam nikomu ułatwiać życia.`);
+            s.competitionStatus = "ready";
+            await persistTvState();
+            render();
           } else {
             const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
             if (ranked.length > 2 && ranked[1].t.score === ranked[2].t.score) {
@@ -3942,7 +4052,8 @@
         pb.addEventListener("click", async () => {
           s.bombHolderPos = s.bombHolderPos === 0 ? 1 : 0;
           s.bombPhraseIdx += 1;
-          setHostComment("Bomba zmienia właściciela! Proszę państwa, nikt nie chce jej zatrzymać!");
+          s.bombEvent = "pass";
+          setHostComment(chooseHostLine(s));
           playTone(620, 0.1); setTimeout(()=>playTone(760,0.1),110);
           await persistTvState();
           render();
@@ -3953,7 +4064,8 @@
       if (sb) {
         sb.addEventListener("click", async () => {
           s.bombPhraseIdx += 1;
-          setHostComment("Nowe hasło! Szybko, zanim bomba przypomni sobie, po co tu przyszła!");
+          s.bombEvent = "skip";
+          setHostComment(chooseHostLine(s));
           await persistTvState();
           render();
         });

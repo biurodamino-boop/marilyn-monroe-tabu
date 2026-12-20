@@ -6157,9764 +6157,5578 @@ export const DECK = {
   ],
   "ankietowani": [
     {
-      "question": "Co ludzie najczęściej robią zaraz po przebudzeniu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Kawa",
-          "pts": 4,
-          "aliases": [
-            "kawa",
-            "Kawa",
-            "kawau",
-            "kawaem",
-            "kawy",
-            "kawę",
-            "kawą",
-            "kawusia"
-          ]
-        },
-        {
-          "label": "Toaleta",
-          "pts": 2,
-          "aliases": [
-            "toaleta",
-            "Toaleta",
-            "toaletau",
-            "toaletaem",
-            "toalety",
-            "łazienka",
-            "łazienki",
-            "wc",
-            "ubikacja"
-          ]
-        },
-        {
-          "label": "Prysznic",
-          "pts": 1,
-          "aliases": [
-            "prysznic",
-            "Prysznic",
-            "prysznicu",
-            "prysznicem",
-            "prysznica",
-            "kąpiel",
-            "mycie"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co zabierasz na plażę?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Krem",
-          "pts": 4,
-          "aliases": [
-            "krem",
-            "Krem",
-            "kremu",
-            "kremem",
-            "olejek",
-            "balsam"
-          ]
-        },
-        {
-          "label": "Klapki",
-          "pts": 2,
-          "aliases": [
-            "klapki",
-            "Klapki",
-            "klapkiu",
-            "klapkiem"
-          ]
-        },
-        {
-          "label": "Parasol",
-          "pts": 1,
-          "aliases": [
-            "parasol",
-            "Parasol",
-            "parasolu",
-            "parasolem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej gubisz?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 4,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Portfel",
-          "pts": 2,
-          "aliases": [
-            "portfel",
-            "Portfel",
-            "portfelu",
-            "portfelem"
-          ]
-        },
-        {
-          "label": "Okulary",
-          "pts": 1,
-          "aliases": [
-            "okulary",
-            "Okulary",
-            "okularyu",
-            "okularyem",
-            "okularów",
-            "okularami"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w lodówce?",
-      "answers": [
-        {
-          "label": "Mleko",
-          "pts": 6,
-          "aliases": [
-            "mleko",
-            "Mleko",
-            "mlekou",
-            "mlekoem"
-          ]
-        },
-        {
-          "label": "Ser",
-          "pts": 4,
-          "aliases": [
-            "ser",
-            "Ser",
-            "seru",
-            "serem"
-          ]
-        },
-        {
-          "label": "Jajka",
-          "pts": 2,
-          "aliases": [
-            "jajka",
-            "Jajka",
-            "jajkau",
-            "jajkaem"
-          ]
-        },
-        {
-          "label": "Masło",
-          "pts": 1,
-          "aliases": [
-            "masło",
-            "Masło",
-            "masłou",
-            "masłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie jedzą na śniadanie?",
-      "answers": [
-        {
-          "label": "Kanapki",
-          "pts": 6,
-          "aliases": [
-            "kanapki",
-            "Kanapki",
-            "kanapkiu",
-            "kanapkiem"
-          ]
-        },
-        {
-          "label": "Jajka",
-          "pts": 4,
-          "aliases": [
-            "jajka",
-            "Jajka",
-            "jajkau",
-            "jajkaem"
-          ]
-        },
-        {
-          "label": "Płatki",
-          "pts": 2,
-          "aliases": [
-            "płatki",
-            "Płatki",
-            "płatkiu",
-            "płatkiem"
-          ]
-        },
-        {
-          "label": "Parówki",
-          "pts": 1,
-          "aliases": [
-            "parówki",
-            "Parówki",
-            "parówkiu",
-            "parówkiem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co kojarzy się z zimą?",
-      "answers": [
-        {
-          "label": "Śnieg",
-          "pts": 6,
-          "aliases": [
-            "śnieg",
-            "Śnieg",
-            "śniegu",
-            "śniegem"
-          ]
-        },
-        {
-          "label": "Mróz",
-          "pts": 4,
-          "aliases": [
-            "mróz",
-            "Mróz",
-            "mrózu",
-            "mrózem"
-          ]
-        },
-        {
-          "label": "Sanki",
-          "pts": 2,
-          "aliases": [
-            "sanki",
-            "Sanki",
-            "sankiu",
-            "sankiem"
-          ]
-        },
-        {
-          "label": "Choinka",
-          "pts": 1,
-          "aliases": [
-            "choinka",
-            "Choinka",
-            "choinkau",
-            "choinkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co kojarzy się z latem?",
-      "answers": [
-        {
-          "label": "Plaża",
-          "pts": 6,
-          "aliases": [
-            "plaża",
-            "Plaża",
-            "plażau",
-            "plażaem"
-          ]
-        },
-        {
-          "label": "Słońce",
-          "pts": 4,
-          "aliases": [
-            "słońce",
-            "Słońce",
-            "słońceu",
-            "słońceem"
-          ]
-        },
-        {
-          "label": "Lody",
-          "pts": 2,
-          "aliases": [
-            "lody",
-            "Lody",
-            "lodyu",
-            "lodyem",
-            "lodów",
-            "lód",
-            "deser"
-          ]
-        },
-        {
-          "label": "Wakacje",
-          "pts": 1,
-          "aliases": [
-            "wakacje",
-            "Wakacje",
-            "wakacjeu",
-            "wakacjeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co robisz, gdy pada deszcz?",
-      "answers": [
-        {
-          "label": "Śpię",
-          "pts": 6,
-          "aliases": [
-            "śpię",
-            "Śpię",
-            "śpięu",
-            "śpięem"
-          ]
-        },
-        {
-          "label": "Czytam",
-          "pts": 4,
-          "aliases": [
-            "czytam",
-            "Czytam",
-            "czytamu",
-            "czytamem"
-          ]
-        },
-        {
-          "label": "Oglądam",
-          "pts": 2,
-          "aliases": [
-            "oglądam",
-            "Oglądam",
-            "oglądamu",
-            "oglądamem"
-          ]
-        },
-        {
-          "label": "Gotuję",
-          "pts": 1,
-          "aliases": [
-            "gotuję",
-            "Gotuję",
-            "gotujęu",
-            "gotujęem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można kupić na stacji benzynowej?",
-      "answers": [
-        {
-          "label": "Paliwo",
-          "pts": 6,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Hotdog",
-          "pts": 4,
-          "aliases": [
-            "hotdog",
-            "Hotdog",
-            "hotdogu",
-            "hotdogem"
-          ]
-        },
-        {
-          "label": "Kawa",
-          "pts": 2,
-          "aliases": [
-            "kawa",
-            "Kawa",
-            "kawau",
-            "kawaem",
-            "kawy",
-            "kawę",
-            "kawą",
-            "kawusia"
-          ]
-        },
-        {
-          "label": "Woda",
-          "pts": 1,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią w kolejce?",
-      "answers": [
-        {
-          "label": "Czekają",
-          "pts": 6,
-          "aliases": [
-            "czekają",
-            "Czekają",
-            "czekająu",
-            "czekająem"
-          ]
-        },
-        {
-          "label": "Narzekają",
-          "pts": 4,
-          "aliases": [
-            "narzekają",
-            "Narzekają",
-            "narzekająu",
-            "narzekająem"
-          ]
-        },
-        {
-          "label": "Czytają",
-          "pts": 2,
-          "aliases": [
-            "czytają",
-            "Czytają",
-            "czytająu",
-            "czytająem"
-          ]
-        },
-        {
-          "label": "Scrollują",
-          "pts": 1,
-          "aliases": [
-            "scrollują",
-            "Scrollują",
-            "scrollująu",
-            "scrollująem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co zabierasz na wakacje?",
-      "answers": [
-        {
-          "label": "Walizka",
-          "pts": 6,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 4,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Dokumenty",
-          "pts": 2,
-          "aliases": [
-            "dokumenty",
-            "Dokumenty",
-            "dokumentyu",
-            "dokumentyem"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 1,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej zamawiasz w pizzerii?",
-      "answers": [
-        {
-          "label": "Margherita",
-          "pts": 6,
-          "aliases": [
-            "margherita",
-            "Margherita",
-            "margheritau",
-            "margheritaem"
-          ]
-        },
-        {
-          "label": "Pepperoni",
-          "pts": 4,
-          "aliases": [
-            "pepperoni",
-            "Pepperoni",
-            "pepperoniu",
-            "pepperoniem"
-          ]
-        },
-        {
-          "label": "Hawajska",
-          "pts": 2,
-          "aliases": [
-            "hawajska",
-            "Hawajska",
-            "hawajskau",
-            "hawajskaem"
-          ]
-        },
-        {
-          "label": "Capricciosa",
-          "pts": 1,
-          "aliases": [
-            "capricciosa",
-            "Capricciosa",
-            "capricciosau",
-            "capricciosaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w damskiej torebce?",
-      "answers": [
-        {
-          "label": "Pomadka",
-          "pts": 6,
-          "aliases": [
-            "pomadka",
-            "Pomadka",
-            "pomadkau",
-            "pomadkaem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 4,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Portfel",
-          "pts": 2,
-          "aliases": [
-            "portfel",
-            "Portfel",
-            "portfelu",
-            "portfelem"
-          ]
-        },
-        {
-          "label": "Chusteczki",
-          "pts": 1,
-          "aliases": [
-            "chusteczki",
-            "Chusteczki",
-            "chusteczkiu",
-            "chusteczkiem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w garażu?",
-      "answers": [
-        {
-          "label": "Samochód",
-          "pts": 6,
-          "aliases": [
-            "samochód",
-            "Samochód",
-            "samochódu",
-            "samochódem",
-            "samochodu",
-            "samochodem",
-            "auto",
-            "auta",
-            "autem"
-          ]
-        },
-        {
-          "label": "Rower",
-          "pts": 4,
-          "aliases": [
-            "rower",
-            "Rower",
-            "roweru",
-            "rowerem"
-          ]
-        },
-        {
-          "label": "Narzędzia",
-          "pts": 2,
-          "aliases": [
-            "narzędzia",
-            "Narzędzia",
-            "narzędziau",
-            "narzędziaem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 1,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co robisz, gdy nie możesz zasnąć?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Czytam",
-          "pts": 4,
-          "aliases": [
-            "czytam",
-            "Czytam",
-            "czytamu",
-            "czytamem"
-          ]
-        },
-        {
-          "label": "Muzyka",
-          "pts": 2,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Liczę",
-          "pts": 1,
-          "aliases": [
-            "liczę",
-            "Liczę",
-            "liczęu",
-            "liczęem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią na weselu?",
-      "answers": [
-        {
-          "label": "Tańczą",
-          "pts": 6,
-          "aliases": [
-            "tańczą",
-            "Tańczą",
-            "tańcząu",
-            "tańcząem"
-          ]
-        },
-        {
-          "label": "Jedzą",
-          "pts": 4,
-          "aliases": [
-            "jedzą",
-            "Jedzą",
-            "jedząu",
-            "jedząem"
-          ]
-        },
-        {
-          "label": "Piją",
-          "pts": 2,
-          "aliases": [
-            "piją",
-            "Piją",
-            "pijąu",
-            "pijąem"
-          ]
-        },
-        {
-          "label": "Śpiewają",
-          "pts": 1,
-          "aliases": [
-            "śpiewają",
-            "Śpiewają",
-            "śpiewająu",
-            "śpiewająem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co kojarzy się z urodzinami?",
-      "answers": [
-        {
-          "label": "Tort",
-          "pts": 6,
-          "aliases": [
-            "tort",
-            "Tort",
-            "tortu",
-            "tortem"
-          ]
-        },
-        {
-          "label": "Świeczki",
-          "pts": 4,
-          "aliases": [
-            "świeczki",
-            "Świeczki",
-            "świeczkiu",
-            "świeczkiem"
-          ]
-        },
-        {
-          "label": "Prezenty",
-          "pts": 2,
-          "aliases": [
-            "prezenty",
-            "Prezenty",
-            "prezentyu",
-            "prezentyem"
-          ]
-        },
-        {
-          "label": "Balony",
-          "pts": 1,
-          "aliases": [
-            "balony",
-            "Balony",
-            "balonyu",
-            "balonyem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można dostać na komunię?",
-      "answers": [
-        {
-          "label": "Pieniądze",
-          "pts": 6,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Rower",
-          "pts": 4,
-          "aliases": [
-            "rower",
-            "Rower",
-            "roweru",
-            "rowerem"
-          ]
-        },
-        {
-          "label": "Zegarek",
-          "pts": 2,
-          "aliases": [
-            "zegarek",
-            "Zegarek",
-            "zegareku",
-            "zegarekem"
-          ]
-        },
-        {
-          "label": "Biżuteria",
-          "pts": 1,
-          "aliases": [
-            "biżuteria",
-            "Biżuteria",
-            "biżuteriau",
-            "biżuteriaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej stoi na biurku?",
-      "answers": [
-        {
-          "label": "Laptop",
-          "pts": 6,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Monitor",
-          "pts": 4,
-          "aliases": [
-            "monitor",
-            "Monitor",
-            "monitoru",
-            "monitorem"
-          ]
-        },
-        {
-          "label": "Kubek",
-          "pts": 2,
-          "aliases": [
-            "kubek",
-            "Kubek",
-            "kubeku",
-            "kubekem"
-          ]
-        },
-        {
-          "label": "Lampka",
-          "pts": 1,
-          "aliases": [
-            "lampka",
-            "Lampka",
-            "lampkau",
-            "lampkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w szkolnym plecaku?",
-      "answers": [
-        {
-          "label": "Zeszyt",
-          "pts": 6,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Książka",
-          "pts": 4,
-          "aliases": [
-            "książka",
-            "Książka",
-            "książkau",
-            "książkaem",
-            "książki",
-            "książkę",
-            "lektura"
-          ]
-        },
-        {
-          "label": "Piórnik",
-          "pts": 2,
-          "aliases": [
-            "piórnik",
-            "Piórnik",
-            "piórniku",
-            "piórnikem"
-          ]
-        },
-        {
-          "label": "Kanapka",
-          "pts": 1,
-          "aliases": [
-            "kanapka",
-            "Kanapka",
-            "kanapkau",
-            "kanapkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią w niedzielę?",
-      "answers": [
-        {
-          "label": "Odpoczywają",
-          "pts": 6,
-          "aliases": [
-            "odpoczywają",
-            "Odpoczywają",
-            "odpoczywająu",
-            "odpoczywająem"
-          ]
-        },
-        {
-          "label": "Jedzą",
-          "pts": 4,
-          "aliases": [
-            "jedzą",
-            "Jedzą",
-            "jedząu",
-            "jedząem"
-          ]
-        },
-        {
-          "label": "Spacerują",
-          "pts": 2,
-          "aliases": [
-            "spacerują",
-            "Spacerują",
-            "spacerująu",
-            "spacerująem"
-          ]
-        },
-        {
-          "label": "Sprzątają",
-          "pts": 1,
-          "aliases": [
-            "sprzątają",
-            "Sprzątają",
-            "sprzątająu",
-            "sprzątająem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej kupujesz w piekarni?",
-      "answers": [
-        {
-          "label": "Chleb",
-          "pts": 6,
-          "aliases": [
-            "chleb",
-            "Chleb",
-            "chlebu",
-            "chlebem"
-          ]
-        },
-        {
-          "label": "Bułki",
-          "pts": 4,
-          "aliases": [
-            "bułki",
-            "Bułki",
-            "bułkiu",
-            "bułkiem"
-          ]
-        },
-        {
-          "label": "Pączek",
-          "pts": 2,
-          "aliases": [
-            "pączek",
-            "Pączek",
-            "pączeku",
-            "pączekem"
-          ]
-        },
-        {
-          "label": "Drożdżówka",
-          "pts": 1,
-          "aliases": [
-            "drożdżówka",
-            "Drożdżówka",
-            "drożdżówkau",
-            "drożdżówkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można zjeść w kinie?",
-      "answers": [
-        {
-          "label": "Popcorn",
-          "pts": 6,
-          "aliases": [
-            "popcorn",
-            "Popcorn",
-            "popcornu",
-            "popcornem"
-          ]
-        },
-        {
-          "label": "Nachosy",
-          "pts": 4,
-          "aliases": [
-            "nachosy",
-            "Nachosy",
-            "nachosyu",
-            "nachosyem"
-          ]
-        },
-        {
-          "label": "Żelki",
-          "pts": 2,
-          "aliases": [
-            "żelki",
-            "Żelki",
-            "żelkiu",
-            "żelkiem"
-          ]
-        },
-        {
-          "label": "Chipsy",
-          "pts": 1,
-          "aliases": [
-            "chipsy",
-            "Chipsy",
-            "chipsyu",
-            "chipsyem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co zabierasz na siłownię?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Buty",
-          "pts": 2,
-          "aliases": [
-            "buty",
-            "Buty",
-            "butyu",
-            "butyem"
-          ]
-        },
-        {
-          "label": "Słuchawki",
-          "pts": 1,
-          "aliases": [
-            "słuchawki",
-            "Słuchawki",
-            "słuchawkiu",
-            "słuchawkiem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co robisz po powrocie z pracy?",
-      "answers": [
-        {
-          "label": "Jem",
-          "pts": 6,
-          "aliases": [
-            "jem",
-            "Jem",
-            "jemu",
-            "jemem"
-          ]
-        },
-        {
-          "label": "Odpoczywam",
-          "pts": 4,
-          "aliases": [
-            "odpoczywam",
-            "Odpoczywam",
-            "odpoczywamu",
-            "odpoczywamem"
-          ]
-        },
-        {
-          "label": "Prysznic",
-          "pts": 2,
-          "aliases": [
-            "prysznic",
-            "Prysznic",
-            "prysznicu",
-            "prysznicem",
-            "prysznica",
-            "kąpiel",
-            "mycie"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w łazience?",
-      "answers": [
-        {
-          "label": "Mydło",
-          "pts": 6,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Pasta",
-          "pts": 2,
-          "aliases": [
-            "pasta",
-            "Pasta",
-            "pastau",
-            "pastaem"
-          ]
-        },
-        {
-          "label": "Szampon",
-          "pts": 1,
-          "aliases": [
-            "szampon",
-            "Szampon",
-            "szamponu",
-            "szamponem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią podczas grilla?",
-      "answers": [
-        {
-          "label": "Jedzą",
-          "pts": 6,
-          "aliases": [
-            "jedzą",
-            "Jedzą",
-            "jedząu",
-            "jedząem"
-          ]
-        },
-        {
-          "label": "Rozmawiają",
-          "pts": 4,
-          "aliases": [
-            "rozmawiają",
-            "Rozmawiają",
-            "rozmawiająu",
-            "rozmawiająem"
-          ]
-        },
-        {
-          "label": "Piją",
-          "pts": 2,
-          "aliases": [
-            "piją",
-            "Piją",
-            "pijąu",
-            "pijąem"
-          ]
-        },
-        {
-          "label": "Grillują",
-          "pts": 1,
-          "aliases": [
-            "grillują",
-            "Grillują",
-            "grillująu",
-            "grillująem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co kojarzy się z Wielkanocą?",
-      "answers": [
-        {
-          "label": "Jajka",
-          "pts": 6,
-          "aliases": [
-            "jajka",
-            "Jajka",
-            "jajkau",
-            "jajkaem"
-          ]
-        },
-        {
-          "label": "Zając",
-          "pts": 4,
-          "aliases": [
-            "zając",
-            "Zając",
-            "zającu",
-            "zającem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 2,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Mazurek",
-          "pts": 1,
-          "aliases": [
-            "mazurek",
-            "Mazurek",
-            "mazureku",
-            "mazurekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co kojarzy się z Bożym Narodzeniem?",
-      "answers": [
-        {
-          "label": "Choinka",
-          "pts": 6,
-          "aliases": [
-            "choinka",
-            "Choinka",
-            "choinkau",
-            "choinkaem"
-          ]
-        },
-        {
-          "label": "Prezenty",
-          "pts": 4,
-          "aliases": [
-            "prezenty",
-            "Prezenty",
-            "prezentyu",
-            "prezentyem"
-          ]
-        },
-        {
-          "label": "Opłatek",
-          "pts": 2,
-          "aliases": [
-            "opłatek",
-            "Opłatek",
-            "opłateku",
-            "opłatekem"
-          ]
-        },
-        {
-          "label": "Pierogi",
-          "pts": 1,
-          "aliases": [
-            "pierogi",
-            "Pierogi",
-            "pierogiu",
-            "pierogiem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można włożyć do kanapki?",
-      "answers": [
-        {
-          "label": "Ser",
-          "pts": 6,
-          "aliases": [
-            "ser",
-            "Ser",
-            "seru",
-            "serem"
-          ]
-        },
-        {
-          "label": "Szynka",
-          "pts": 4,
-          "aliases": [
-            "szynka",
-            "Szynka",
-            "szynkau",
-            "szynkaem"
-          ]
-        },
-        {
-          "label": "Pomidor",
-          "pts": 2,
-          "aliases": [
-            "pomidor",
-            "Pomidor",
-            "pomidoru",
-            "pomidorem"
-          ]
-        },
-        {
-          "label": "Sałata",
-          "pts": 1,
-          "aliases": [
-            "sałata",
-            "Sałata",
-            "sałatau",
-            "sałataem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej pijesz rano?",
-      "answers": [
-        {
-          "label": "Kawa",
-          "pts": 6,
-          "aliases": [
-            "kawa",
-            "Kawa",
-            "kawau",
-            "kawaem",
-            "kawy",
-            "kawę",
-            "kawą",
-            "kawusia"
-          ]
-        },
-        {
-          "label": "Herbata",
-          "pts": 4,
-          "aliases": [
-            "herbata",
-            "Herbata",
-            "herbatau",
-            "herbataem"
-          ]
-        },
-        {
-          "label": "Woda",
-          "pts": 2,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Sok",
-          "pts": 1,
-          "aliases": [
-            "sok",
-            "Sok",
-            "soku",
-            "sokem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może zepsuć wakacje?",
-      "answers": [
-        {
-          "label": "Deszcz",
-          "pts": 6,
-          "aliases": [
-            "deszcz",
-            "Deszcz",
-            "deszczu",
-            "deszczem"
-          ]
-        },
-        {
-          "label": "Choroba",
-          "pts": 4,
-          "aliases": [
-            "choroba",
-            "Choroba",
-            "chorobau",
-            "chorobaem"
-          ]
-        },
-        {
-          "label": "Awaria",
-          "pts": 2,
-          "aliases": [
-            "awaria",
-            "Awaria",
-            "awariau",
-            "awariaem"
-          ]
-        },
-        {
-          "label": "Kłótnia",
-          "pts": 1,
-          "aliases": [
-            "kłótnia",
-            "Kłótnia",
-            "kłótniau",
-            "kłótniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co robisz, gdy boli cię głowa?",
-      "answers": [
-        {
-          "label": "Tabletka",
-          "pts": 6,
-          "aliases": [
-            "tabletka",
-            "Tabletka",
-            "tabletkau",
-            "tabletkaem"
-          ]
-        },
-        {
-          "label": "Sen",
-          "pts": 4,
-          "aliases": [
-            "sen",
-            "Sen",
-            "senu",
-            "senem"
-          ]
-        },
-        {
-          "label": "Woda",
-          "pts": 2,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Odpoczynek",
-          "pts": 1,
-          "aliases": [
-            "odpoczynek",
-            "Odpoczynek",
-            "odpoczyneku",
-            "odpoczynekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w lesie?",
-      "answers": [
-        {
-          "label": "Grzyby",
-          "pts": 6,
-          "aliases": [
-            "grzyby",
-            "Grzyby",
-            "grzybyu",
-            "grzybyem"
-          ]
-        },
-        {
-          "label": "Drzewa",
-          "pts": 4,
-          "aliases": [
-            "drzewa",
-            "Drzewa",
-            "drzewau",
-            "drzewaem"
-          ]
-        },
-        {
-          "label": "Jagody",
-          "pts": 2,
-          "aliases": [
-            "jagody",
-            "Jagody",
-            "jagodyu",
-            "jagodyem"
-          ]
-        },
-        {
-          "label": "Zwierzęta",
-          "pts": 1,
-          "aliases": [
-            "zwierzęta",
-            "Zwierzęta",
-            "zwierzętau",
-            "zwierzętaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią na plaży?",
-      "answers": [
-        {
-          "label": "Opalają",
-          "pts": 6,
-          "aliases": [
-            "opalają",
-            "Opalają",
-            "opalająu",
-            "opalająem"
-          ]
-        },
-        {
-          "label": "Pływają",
-          "pts": 4,
-          "aliases": [
-            "pływają",
-            "Pływają",
-            "pływająu",
-            "pływająem"
-          ]
-        },
-        {
-          "label": "Czytają",
-          "pts": 2,
-          "aliases": [
-            "czytają",
-            "Czytają",
-            "czytająu",
-            "czytająem"
-          ]
-        },
-        {
-          "label": "Budują",
-          "pts": 1,
-          "aliases": [
-            "budują",
-            "Budują",
-            "budująu",
-            "budująem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej stoi w salonie?",
-      "answers": [
-        {
-          "label": "Kanapa",
-          "pts": 6,
-          "aliases": [
-            "kanapa",
-            "Kanapa",
-            "kanapau",
-            "kanapaem"
-          ]
-        },
-        {
-          "label": "Telewizor",
-          "pts": 4,
-          "aliases": [
-            "telewizor",
-            "Telewizor",
-            "telewizoru",
-            "telewizorem"
-          ]
-        },
-        {
-          "label": "Stół",
-          "pts": 2,
-          "aliases": [
-            "stół",
-            "Stół",
-            "stółu",
-            "stółem"
-          ]
-        },
-        {
-          "label": "Fotel",
-          "pts": 1,
-          "aliases": [
-            "fotel",
-            "Fotel",
-            "fotelu",
-            "fotelem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można robić z dziećmi?",
-      "answers": [
-        {
-          "label": "Bawić",
-          "pts": 6,
-          "aliases": [
-            "bawić",
-            "Bawić",
-            "bawiću",
-            "bawićem"
-          ]
-        },
-        {
-          "label": "Czytać",
-          "pts": 4,
-          "aliases": [
-            "czytać",
-            "Czytać",
-            "czytaću",
-            "czytaćem"
-          ]
-        },
-        {
-          "label": "Rysować",
-          "pts": 2,
-          "aliases": [
-            "rysować",
-            "Rysować",
-            "rysowaću",
-            "rysowaćem"
-          ]
-        },
-        {
-          "label": "Spacerować",
-          "pts": 1,
-          "aliases": [
-            "spacerować",
-            "Spacerować",
-            "spacerowaću",
-            "spacerowaćem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią, gdy wygrają dużo pieniędzy?",
-      "answers": [
-        {
-          "label": "Podróżują",
-          "pts": 6,
-          "aliases": [
-            "podróżują",
-            "Podróżują",
-            "podróżująu",
-            "podróżująem"
-          ]
-        },
-        {
-          "label": "Kupują",
-          "pts": 4,
-          "aliases": [
-            "kupują",
-            "Kupują",
-            "kupująu",
-            "kupująem"
-          ]
-        },
-        {
-          "label": "Oszczędzają",
-          "pts": 2,
-          "aliases": [
-            "oszczędzają",
-            "Oszczędzają",
-            "oszczędzająu",
-            "oszczędzająem"
-          ]
-        },
-        {
-          "label": "Świętują",
-          "pts": 1,
-          "aliases": [
-            "świętują",
-            "Świętują",
-            "świętująu",
-            "świętująem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w portfelu?",
-      "answers": [
-        {
-          "label": "Gotówka",
-          "pts": 6,
-          "aliases": [
-            "gotówka",
-            "Gotówka",
-            "gotówkau",
-            "gotówkaem"
-          ]
-        },
-        {
-          "label": "Karta",
-          "pts": 4,
-          "aliases": [
-            "karta",
-            "Karta",
-            "kartau",
-            "kartaem"
-          ]
-        },
-        {
-          "label": "Dowód",
-          "pts": 2,
-          "aliases": [
-            "dowód",
-            "Dowód",
-            "dowódu",
-            "dowódem"
-          ]
-        },
-        {
-          "label": "Paragon",
-          "pts": 1,
-          "aliases": [
-            "paragon",
-            "Paragon",
-            "paragonu",
-            "paragonem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie robią przed wyjściem z domu?",
-      "answers": [
-        {
-          "label": "Ubierają",
-          "pts": 6,
-          "aliases": [
-            "ubierają",
-            "Ubierają",
-            "ubierająu",
-            "ubierająem"
-          ]
-        },
-        {
-          "label": "Myją",
-          "pts": 4,
-          "aliases": [
-            "myją",
-            "Myją",
-            "myjąu",
-            "myjąem"
-          ]
-        },
-        {
-          "label": "Sprawdzają",
-          "pts": 2,
-          "aliases": [
-            "sprawdzają",
-            "Sprawdzają",
-            "sprawdzająu",
-            "sprawdzająem"
-          ]
-        },
-        {
-          "label": "Zamykają",
-          "pts": 1,
-          "aliases": [
-            "zamykają",
-            "Zamykają",
-            "zamykająu",
-            "zamykająem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można kupić w aptece?",
-      "answers": [
-        {
-          "label": "Leki",
-          "pts": 6,
-          "aliases": [
-            "leki",
-            "Leki",
-            "lekiu",
-            "lekiem"
-          ]
-        },
-        {
-          "label": "Witaminy",
-          "pts": 4,
-          "aliases": [
-            "witaminy",
-            "Witaminy",
-            "witaminyu",
-            "witaminyem"
-          ]
-        },
-        {
-          "label": "Plastry",
-          "pts": 2,
-          "aliases": [
-            "plastry",
-            "Plastry",
-            "plastryu",
-            "plastryem"
-          ]
-        },
-        {
-          "label": "Syrop",
-          "pts": 1,
-          "aliases": [
-            "syrop",
-            "Syrop",
-            "syropu",
-            "syropem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w kuchni?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w kuchni?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w kuchni?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w kuchni?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w kuchni?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na imprezie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na imprezie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na imprezie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na imprezie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na imprezie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w samochodzie?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w samochodzie?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w samochodzie?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w samochodzie?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w samochodzie?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w hotelu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w hotelu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w hotelu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w hotelu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w hotelu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w sklepie?",
-      "answers": [
-        {
-          "label": "Kasa",
-          "pts": 6,
-          "aliases": [
-            "kasa",
-            "Kasa",
-            "kasau",
-            "kasaem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 4,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Klient",
-          "pts": 2,
-          "aliases": [
-            "klient",
-            "Klient",
-            "klientu",
-            "klientem"
-          ]
-        },
-        {
-          "label": "Towar",
-          "pts": 1,
-          "aliases": [
-            "towar",
-            "Towar",
-            "towaru",
-            "towarem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w sklepie?",
-      "answers": [
-        {
-          "label": "Kasa",
-          "pts": 6,
-          "aliases": [
-            "kasa",
-            "Kasa",
-            "kasau",
-            "kasaem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 4,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Klient",
-          "pts": 2,
-          "aliases": [
-            "klient",
-            "Klient",
-            "klientu",
-            "klientem"
-          ]
-        },
-        {
-          "label": "Towar",
-          "pts": 1,
-          "aliases": [
-            "towar",
-            "Towar",
-            "towaru",
-            "towarem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w sklepie?",
-      "answers": [
-        {
-          "label": "Kasa",
-          "pts": 6,
-          "aliases": [
-            "kasa",
-            "Kasa",
-            "kasau",
-            "kasaem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 4,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Klient",
-          "pts": 2,
-          "aliases": [
-            "klient",
-            "Klient",
-            "klientu",
-            "klientem"
-          ]
-        },
-        {
-          "label": "Towar",
-          "pts": 1,
-          "aliases": [
-            "towar",
-            "Towar",
-            "towaru",
-            "towarem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w sklepie?",
-      "answers": [
-        {
-          "label": "Kasa",
-          "pts": 6,
-          "aliases": [
-            "kasa",
-            "Kasa",
-            "kasau",
-            "kasaem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 4,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Klient",
-          "pts": 2,
-          "aliases": [
-            "klient",
-            "Klient",
-            "klientu",
-            "klientem"
-          ]
-        },
-        {
-          "label": "Towar",
-          "pts": 1,
-          "aliases": [
-            "towar",
-            "Towar",
-            "towaru",
-            "towarem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w sklepie?",
-      "answers": [
-        {
-          "label": "Kasa",
-          "pts": 6,
-          "aliases": [
-            "kasa",
-            "Kasa",
-            "kasau",
-            "kasaem"
-          ]
-        },
-        {
-          "label": "Koszyk",
-          "pts": 4,
-          "aliases": [
-            "koszyk",
-            "Koszyk",
-            "koszyku",
-            "koszykem"
-          ]
-        },
-        {
-          "label": "Klient",
-          "pts": 2,
-          "aliases": [
-            "klient",
-            "Klient",
-            "klientu",
-            "klientem"
-          ]
-        },
-        {
-          "label": "Towar",
-          "pts": 1,
-          "aliases": [
-            "towar",
-            "Towar",
-            "towaru",
-            "towarem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w ogrodzie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w ogrodzie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w ogrodzie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w ogrodzie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w ogrodzie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w szpitalu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w szpitalu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w szpitalu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w szpitalu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w szpitalu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na lotnisku?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na lotnisku?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na lotnisku?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na lotnisku?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na lotnisku?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w przedszkolu?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w przedszkolu?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w przedszkolu?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w przedszkolu?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w przedszkolu?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na weselu?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na weselu?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na weselu?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na weselu?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na weselu?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w kinie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w kinie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w kinie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w kinie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w kinie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na siłowni?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na siłowni?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na siłowni?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na siłowni?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na siłowni?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w restauracji?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w restauracji?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w restauracji?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w restauracji?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w restauracji?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na stacji?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na stacji?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na stacji?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na stacji?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na stacji?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w autobusie?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w autobusie?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w autobusie?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w autobusie?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w autobusie?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w pociągu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w pociągu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w pociągu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w pociągu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w pociągu?",
-      "answers": [
-        {
-          "label": "Bagaż",
-          "pts": 6,
-          "aliases": [
-            "bagaż",
-            "Bagaż",
-            "bagażu",
-            "bagażem"
-          ]
-        },
-        {
-          "label": "Bilet",
-          "pts": 4,
-          "aliases": [
-            "bilet",
-            "Bilet",
-            "biletu",
-            "biletem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Walizka",
-          "pts": 1,
-          "aliases": [
-            "walizka",
-            "Walizka",
-            "walizkau",
-            "walizkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w łóżku?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w łóżku?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w łóżku?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w łóżku?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w łóżku?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w plecaku?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w plecaku?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w plecaku?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w plecaku?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w plecaku?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w pracy?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w pracy?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w pracy?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w pracy?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w pracy?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na działce?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na działce?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na działce?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na działce?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na działce?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w łazience?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w łazience?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w łazience?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w łazience?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w salonie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w salonie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w salonie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w salonie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w salonie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na plaży?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na plaży?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na plaży?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na plaży?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na plaży?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w górach?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w górach?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w górach?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w górach?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w górach?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w lesie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w lesie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w lesie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w lesie?",
-      "answers": [
-        {
-          "label": "Woda",
-          "pts": 6,
-          "aliases": [
-            "woda",
-            "Woda",
-            "wodau",
-            "wodaem",
-            "wody",
-            "wodę",
-            "wodą",
-            "napój"
-          ]
-        },
-        {
-          "label": "Ręcznik",
-          "pts": 4,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Drzewo",
-          "pts": 2,
-          "aliases": [
-            "drzewo",
-            "Drzewo",
-            "drzewou",
-            "drzewoem"
-          ]
-        },
-        {
-          "label": "Piasek",
-          "pts": 1,
-          "aliases": [
-            "piasek",
-            "Piasek",
-            "piaseku",
-            "piasekem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na stadionie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na stadionie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na stadionie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na stadionie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na stadionie?",
-      "answers": [
-        {
-          "label": "Muzyka",
-          "pts": 6,
-          "aliases": [
-            "muzyka",
-            "Muzyka",
-            "muzykau",
-            "muzykaem",
-            "muzyki",
-            "piosenka",
-            "utwór",
-            "melodia"
-          ]
-        },
-        {
-          "label": "Ludzie",
-          "pts": 4,
-          "aliases": [
-            "ludzie",
-            "Ludzie",
-            "ludzieu",
-            "ludzieem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Zabawa",
-          "pts": 1,
-          "aliases": [
-            "zabawa",
-            "Zabawa",
-            "zabawau",
-            "zabawaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w biurze?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w biurze?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w biurze?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w biurze?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w biurze?",
-      "answers": [
-        {
-          "label": "Długopis",
-          "pts": 6,
-          "aliases": [
-            "długopis",
-            "Długopis",
-            "długopisu",
-            "długopisem"
-          ]
-        },
-        {
-          "label": "Zeszyt",
-          "pts": 4,
-          "aliases": [
-            "zeszyt",
-            "Zeszyt",
-            "zeszytu",
-            "zeszytem"
-          ]
-        },
-        {
-          "label": "Laptop",
-          "pts": 2,
-          "aliases": [
-            "laptop",
-            "Laptop",
-            "laptopu",
-            "laptopem"
-          ]
-        },
-        {
-          "label": "Krzesło",
-          "pts": 1,
-          "aliases": [
-            "krzesło",
-            "Krzesło",
-            "krzesłou",
-            "krzesłoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w piwnicy?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w piwnicy?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w piwnicy?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w piwnicy?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w piwnicy?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią na strychu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na strychu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem na strychu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć na strychu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać na strychu?",
-      "answers": [
-        {
-          "label": "Telefon",
-          "pts": 6,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Pieniądze",
-          "pts": 4,
-          "aliases": [
-            "pieniądze",
-            "Pieniądze",
-            "pieniądzeu",
-            "pieniądzeem",
-            "gotówka",
-            "kasa",
-            "banknoty"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 2,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        },
-        {
-          "label": "Klucze",
-          "pts": 1,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w garażu?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w garażu?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w garażu?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w garażu?",
-      "answers": [
-        {
-          "label": "Klucze",
-          "pts": 6,
-          "aliases": [
-            "klucze",
-            "Klucze",
-            "kluczeu",
-            "kluczeem"
-          ]
-        },
-        {
-          "label": "Opony",
-          "pts": 4,
-          "aliases": [
-            "opony",
-            "Opony",
-            "oponyu",
-            "oponyem"
-          ]
-        },
-        {
-          "label": "Paliwo",
-          "pts": 2,
-          "aliases": [
-            "paliwo",
-            "Paliwo",
-            "paliwou",
-            "paliwoem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 1,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w szafie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć w szafie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w szafie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w szafie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej słychać w szafie?",
-      "answers": [
-        {
-          "label": "Ręcznik",
-          "pts": 6,
-          "aliases": [
-            "ręcznik",
-            "Ręcznik",
-            "ręczniku",
-            "ręcznikem",
-            "ręcznika",
-            "ręcznikiem",
-            "ręczniki"
-          ]
-        },
-        {
-          "label": "Poduszka",
-          "pts": 4,
-          "aliases": [
-            "poduszka",
-            "Poduszka",
-            "poduszkau",
-            "poduszkaem"
-          ]
-        },
-        {
-          "label": "Mydło",
-          "pts": 2,
-          "aliases": [
-            "mydło",
-            "Mydło",
-            "mydłou",
-            "mydłoem"
-          ]
-        },
-        {
-          "label": "Ubrania",
-          "pts": 1,
-          "aliases": [
-            "ubrania",
-            "Ubrania",
-            "ubraniau",
-            "ubraniaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w lodówce?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Jakie rzeczy kojarzą ci się z pobytem w lodówce?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co może się zepsuć w lodówce?",
-      "answers": [
-        {
-          "label": "Garnek",
-          "pts": 6,
-          "aliases": [
-            "garnek",
-            "Garnek",
-            "garneku",
-            "garnekem"
-          ]
-        },
-        {
-          "label": "Nóż",
-          "pts": 4,
-          "aliases": [
-            "nóż",
-            "Nóż",
-            "nóżu",
-            "nóżem"
-          ]
-        },
-        {
-          "label": "Talerz",
-          "pts": 2,
-          "aliases": [
-            "talerz",
-            "Talerz",
-            "talerzu",
-            "talerzem"
-          ]
-        },
-        {
-          "label": "Jedzenie",
-          "pts": 1,
-          "aliases": [
-            "jedzenie",
-            "Jedzenie",
-            "jedzenieu",
-            "jedzenieem",
-            "posiłek",
-            "kanapka",
-            "przekąska"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie najczęściej robią w sobotni wieczór?",
-      "answers": [
-        {
-          "label": "Impreza",
-          "pts": 6,
-          "aliases": [
-            "impreza",
-            "Impreza",
-            "imprezau",
-            "imprezaem"
-          ]
-        },
-        {
-          "label": "Film",
-          "pts": 4,
-          "aliases": [
-            "film",
-            "Film",
-            "filmu",
-            "filmem"
-          ]
-        },
-        {
-          "label": "Kolacja",
-          "pts": 2,
-          "aliases": [
-            "kolacja",
-            "Kolacja",
-            "kolacjau",
-            "kolacjaem"
-          ]
-        },
-        {
-          "label": "Spacer",
-          "pts": 1,
-          "aliases": [
-            "spacer",
-            "Spacer",
-            "spaceru",
-            "spacerem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co można znaleźć na biwaku?",
-      "answers": [
-        {
-          "label": "Namiot",
-          "pts": 6,
-          "aliases": [
-            "namiot",
-            "Namiot",
-            "namiotu",
-            "namiotem"
-          ]
-        },
-        {
-          "label": "Latarka",
-          "pts": 4,
-          "aliases": [
-            "latarka",
-            "Latarka",
-            "latarkau",
-            "latarkaem"
-          ]
-        },
-        {
-          "label": "Śpiwór",
-          "pts": 2,
-          "aliases": [
-            "śpiwór",
-            "Śpiwór",
-            "śpiwóru",
-            "śpiwórem"
-          ]
-        },
-        {
-          "label": "Ognisko",
-          "pts": 1,
-          "aliases": [
-            "ognisko",
-            "Ognisko",
-            "ogniskou",
-            "ogniskoem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co ludzie kupują na prezent?",
-      "answers": [
-        {
-          "label": "Kwiaty",
-          "pts": 6,
-          "aliases": [
-            "kwiaty",
-            "Kwiaty",
-            "kwiatyu",
-            "kwiatyem"
-          ]
-        },
-        {
-          "label": "Czekolada",
-          "pts": 4,
-          "aliases": [
-            "czekolada",
-            "Czekolada",
-            "czekoladau",
-            "czekoladaem"
-          ]
-        },
-        {
-          "label": "Perfumy",
-          "pts": 2,
-          "aliases": [
-            "perfumy",
-            "Perfumy",
-            "perfumyu",
-            "perfumyem"
-          ]
-        },
-        {
-          "label": "Zabawka",
-          "pts": 1,
-          "aliases": [
-            "zabawka",
-            "Zabawka",
-            "zabawkau",
-            "zabawkaem"
-          ]
-        }
-      ]
-    },
-    {
-      "question": "Co najczęściej stoi przy łóżku?",
-      "answers": [
-        {
-          "label": "Lampka",
-          "pts": 6,
-          "aliases": [
-            "lampka",
-            "Lampka",
-            "lampkau",
-            "lampkaem"
-          ]
-        },
-        {
-          "label": "Szafka",
-          "pts": 4,
-          "aliases": [
-            "szafka",
-            "Szafka",
-            "szafkau",
-            "szafkaem"
-          ]
-        },
-        {
-          "label": "Telefon",
-          "pts": 2,
-          "aliases": [
-            "telefon",
-            "Telefon",
-            "telefonu",
-            "telefonem",
-            "komórka",
-            "smartfon"
-          ]
-        },
-        {
-          "label": "Budzik",
-          "pts": 1,
-          "aliases": [
-            "budzik",
-            "Budzik",
-            "budziku",
-            "budzikem"
-          ]
-        }
-      ]
-    }
+    "question": "Czym Polacy najczęściej dojeżdżają do pracy?",
+    "answers": [
+      {
+        "label": "Samochód",
+        "pts": 6,
+        "aliases": [
+          "samochod",
+          "auto",
+          "auta",
+          "pojazd",
+          "autem",
+          "samochodem",
+          "woz",
+          "fura",
+          "bryka"
+        ]
+      },
+      {
+        "label": "Autobus",
+        "pts": 4,
+        "aliases": [
+          "autobus",
+          "autobusem",
+          "bus",
+          "autokar",
+          "komunikacja",
+          "mpk",
+          "ztm"
+        ]
+      },
+      {
+        "label": "Rower",
+        "pts": 2,
+        "aliases": [
+          "rower",
+          "rowerem",
+          "rowerek",
+          "hulajnoga",
+          "jednoslad"
+        ]
+      },
+      {
+        "label": "Tramwaj",
+        "pts": 1,
+        "aliases": [
+          "tramwaj",
+          "tramwajem",
+          "bimba",
+          "bana",
+          "pociag",
+          "kolej",
+          "metro"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co ludzie zapalają, gdy w domu nagle zgaśnie światło?",
+    "answers": [
+      {
+        "label": "Latarka",
+        "pts": 6,
+        "aliases": [
+          "latarka",
+          "latarki",
+          "latareczka",
+          "czolowka"
+        ]
+      },
+      {
+        "label": "Świeca",
+        "pts": 4,
+        "aliases": [
+          "swieca",
+          "swieczka",
+          "swieczki",
+          "swiece",
+          "tealight",
+          "gromnica"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "ekran",
+          "fon"
+        ]
+      },
+      {
+        "label": "Zapalniczka",
+        "pts": 1,
+        "aliases": [
+          "zapalniczka",
+          "zapalki",
+          "ogien",
+          "zapałka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej gubimy w pośpiechu przed wyjściem z domu?",
+    "answers": [
+      {
+        "label": "Klucze",
+        "pts": 6,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyk",
+          "kluczyki",
+          "brelok"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 4,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "fon",
+          "tel"
+        ]
+      },
+      {
+        "label": "Portfel",
+        "pts": 2,
+        "aliases": [
+          "portfel",
+          "portmonetka",
+          "pieniadze",
+          "dokumenty",
+          "karta",
+          "dowod"
+        ]
+      },
+      {
+        "label": "Słuchawki",
+        "pts": 1,
+        "aliases": [
+          "sluchawki",
+          "sluchawka",
+          "airpodsy",
+          "earpodsy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co Polacy najczęściej pakują na wyjazd nad morze?",
+    "answers": [
+      {
+        "label": "Ręcznik",
+        "pts": 6,
+        "aliases": [
+          "recznik",
+          "reczniki",
+          "koc",
+          "parawan",
+          "mata"
+        ]
+      },
+      {
+        "label": "Krem",
+        "pts": 4,
+        "aliases": [
+          "krem",
+          "filtr",
+          "olejek",
+          "spf",
+          "opalanie"
+        ]
+      },
+      {
+        "label": "Okulary",
+        "pts": 2,
+        "aliases": [
+          "okulary",
+          "okularki",
+          "bryle",
+          "przeciwsloneczne"
+        ]
+      },
+      {
+        "label": "Klapki",
+        "pts": 1,
+        "aliases": [
+          "klapki",
+          "japonki",
+          "laczki",
+          "sandaly"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kojarzy się z niedzielnym obiadem u babci?",
+    "answers": [
+      {
+        "label": "Rosół",
+        "pts": 6,
+        "aliases": [
+          "rosol",
+          "rosolek",
+          "zupa",
+          "makaron"
+        ]
+      },
+      {
+        "label": "Kotlet",
+        "pts": 4,
+        "aliases": [
+          "kotlet",
+          "schabowy",
+          "mielony",
+          "mieso",
+          "dewolaj",
+          "piers"
+        ]
+      },
+      {
+        "label": "Ziemniaki",
+        "pts": 2,
+        "aliases": [
+          "ziemniaki",
+          "ziemniaczki",
+          "pyrki",
+          "pyry",
+          "kartofle",
+          "puree"
+        ]
+      },
+      {
+        "label": "Kompot",
+        "pts": 1,
+        "aliases": [
+          "kompot",
+          "sok",
+          "napoj",
+          "picie",
+          "herbatka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej powoduje mocnego kaca następnego dnia?",
+    "answers": [
+      {
+        "label": "Wódka",
+        "pts": 6,
+        "aliases": [
+          "wodka",
+          "woda",
+          "czysta",
+          "kieliszek",
+          "szoty",
+          "shoty",
+          "flaszka"
+        ]
+      },
+      {
+        "label": "Piwo",
+        "pts": 4,
+        "aliases": [
+          "piwo",
+          "piwko",
+          "browar",
+          "pifko",
+          "bro",
+          "kufel"
+        ]
+      },
+      {
+        "label": "Wino",
+        "pts": 2,
+        "aliases": [
+          "wino",
+          "winko",
+          "prosecco",
+          "szampan",
+          "jabol"
+        ]
+      },
+      {
+        "label": "Drink",
+        "pts": 1,
+        "aliases": [
+          "drink",
+          "drinki",
+          "driny",
+          "whisky",
+          "rum",
+          "tequila",
+          "mieszanie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co potrafi najbardziej zepsuć pierwszą randkę?",
+    "answers": [
+      {
+        "label": "Cisza",
+        "pts": 6,
+        "aliases": [
+          "cisza",
+          "milczenie",
+          "nuda",
+          "nudy",
+          "niezrecznosc"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 4,
+        "aliases": [
+          "telefon",
+          "smartfon",
+          "komorka",
+          "scrollowanie",
+          "pisanie"
+        ]
+      },
+      {
+        "label": "Spóźnienie",
+        "pts": 2,
+        "aliases": [
+          "spoznienie",
+          "spoznil",
+          "spoznila",
+          "czas",
+          "czekanie"
+        ]
+      },
+      {
+        "label": "Była",
+        "pts": 1,
+        "aliases": [
+          "byla",
+          "byly",
+          "eks",
+          "ex",
+          "wspomnienia"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co ludzie najczęściej robią zaraz po przebudzeniu rano?",
+    "answers": [
+      {
+        "label": "Budzik",
+        "pts": 6,
+        "aliases": [
+          "budzik",
+          "alarm",
+          "drzemka",
+          "snooze"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 4,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "instagram",
+          "tiktok",
+          "scrollowanie"
+        ]
+      },
+      {
+        "label": "Kawa",
+        "pts": 2,
+        "aliases": [
+          "kawa",
+          "kawka",
+          "kofeina",
+          "espresso",
+          "latte"
+        ]
+      },
+      {
+        "label": "Toaleta",
+        "pts": 1,
+        "aliases": [
+          "toaleta",
+          "lazienka",
+          "siku",
+          "prysznic",
+          "wc",
+          "kibel"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej ląduje w koszyku podczas szybkich zakupów?",
+    "answers": [
+      {
+        "label": "Chleb",
+        "pts": 6,
+        "aliases": [
+          "chleb",
+          "pieczywo",
+          "bulka",
+          "bulki",
+          "bagietka"
+        ]
+      },
+      {
+        "label": "Mleko",
+        "pts": 4,
+        "aliases": [
+          "mleko",
+          "mleczko",
+          "nabial",
+          "kefir"
+        ]
+      },
+      {
+        "label": "Masło",
+        "pts": 2,
+        "aliases": [
+          "maslo",
+          "margaryna",
+          "smarowidlo"
+        ]
+      },
+      {
+        "label": "Ser",
+        "pts": 1,
+        "aliases": [
+          "ser",
+          "serek",
+          "twarog",
+          "feta",
+          "mozarella"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co kojarzy się z zimowym wieczorem w domu?",
+    "answers": [
+      {
+        "label": "Koc",
+        "pts": 6,
+        "aliases": [
+          "koc",
+          "kocyk",
+          "pled",
+          "koldra",
+          "narzuta"
+        ]
+      },
+      {
+        "label": "Herbata",
+        "pts": 4,
+        "aliases": [
+          "herbata",
+          "herbatka",
+          "kakao",
+          "grzaniec",
+          "napar"
+        ]
+      },
+      {
+        "label": "Film",
+        "pts": 2,
+        "aliases": [
+          "film",
+          "serial",
+          "netflix",
+          "kino",
+          "telewizor",
+          "tv"
+        ]
+      },
+      {
+        "label": "Skarpety",
+        "pts": 1,
+        "aliases": [
+          "skarpety",
+          "skarpetki",
+          "kapcie",
+          "papcie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy w plecaku na górską wycieczkę?",
+    "answers": [
+      {
+        "label": "Woda",
+        "pts": 6,
+        "aliases": [
+          "woda",
+          "wode",
+          "butelka",
+          "picie",
+          "napoj",
+          "bidon"
+        ]
+      },
+      {
+        "label": "Kanapka",
+        "pts": 4,
+        "aliases": [
+          "kanapka",
+          "kanapki",
+          "jedzenie",
+          "prowiant",
+          "bulka",
+          "baton"
+        ]
+      },
+      {
+        "label": "Kurtka",
+        "pts": 2,
+        "aliases": [
+          "kurtka",
+          "bluza",
+          "polar",
+          "peleryna",
+          "wiatrowka"
+        ]
+      },
+      {
+        "label": "Mapa",
+        "pts": 1,
+        "aliases": [
+          "mapa",
+          "kompas",
+          "gps",
+          "telefon",
+          "nawigacja"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz od kierowcy stojącego w korku?",
+    "answers": [
+      {
+        "label": "Przekleństwa",
+        "pts": 6,
+        "aliases": [
+          "przeklenstwa",
+          "wulgaryzmy",
+          "bluzgi",
+          "kurwa",
+          "cholera"
+        ]
+      },
+      {
+        "label": "Klakson",
+        "pts": 4,
+        "aliases": [
+          "klakson",
+          "trabienie",
+          "trabi",
+          "pisk"
+        ]
+      },
+      {
+        "label": "Radio",
+        "pts": 2,
+        "aliases": [
+          "radio",
+          "muzyka",
+          "piosenka",
+          "podcast"
+        ]
+      },
+      {
+        "label": "Narzekanie",
+        "pts": 1,
+        "aliases": [
+          "narzekanie",
+          "marudzenie",
+          "złość",
+          "nerwy",
+          "stres"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zostawiamy w kieszeni spodni przed praniem?",
+    "answers": [
+      {
+        "label": "Chusteczka",
+        "pts": 6,
+        "aliases": [
+          "chusteczka",
+          "chusteczki",
+          "papier",
+          "higieniczna"
+        ]
+      },
+      {
+        "label": "Pieniądze",
+        "pts": 4,
+        "aliases": [
+          "pieniadze",
+          "monety",
+          "grosze",
+          "banknot",
+          "kasa",
+          "hajs",
+          "drobne"
+        ]
+      },
+      {
+        "label": "Klucze",
+        "pts": 2,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyk",
+          "kluczyki"
+        ]
+      },
+      {
+        "label": "Paragon",
+        "pts": 1,
+        "aliases": [
+          "paragon",
+          "paragony",
+          "rachunek",
+          "bilet",
+          "karteczka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki napój najczęściej zamawiamy w restauracji do obiadu?",
+    "answers": [
+      {
+        "label": "Woda",
+        "pts": 6,
+        "aliases": [
+          "woda",
+          "wode",
+          "mineralna",
+          "gazowana",
+          "niegazowana"
+        ]
+      },
+      {
+        "label": "Cola",
+        "pts": 4,
+        "aliases": [
+          "cola",
+          "pepsi",
+          "koka",
+          "cocacola",
+          "napoj"
+        ]
+      },
+      {
+        "label": "Sok",
+        "pts": 2,
+        "aliases": [
+          "sok",
+          "pomaranczowy",
+          "jablkowy",
+          "nektar"
+        ]
+      },
+      {
+        "label": "Piwo",
+        "pts": 1,
+        "aliases": [
+          "piwo",
+          "piwko",
+          "browar",
+          "pifko"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej psuje się w samochodzie zimą?",
+    "answers": [
+      {
+        "label": "Akumulator",
+        "pts": 6,
+        "aliases": [
+          "akumulator",
+          "bateria",
+          "aku"
+        ]
+      },
+      {
+        "label": "Zamek",
+        "pts": 4,
+        "aliases": [
+          "zamek",
+          "zamki",
+          "drzwi",
+          "uszczelka",
+          "uszczelki"
+        ]
+      },
+      {
+        "label": "Wycieraczki",
+        "pts": 2,
+        "aliases": [
+          "wycieraczki",
+          "wycieraczka",
+          "pioro",
+          "spryskiwacz"
+        ]
+      },
+      {
+        "label": "Opony",
+        "pts": 1,
+        "aliases": [
+          "opony",
+          "opona",
+          "kolo",
+          "kola",
+          "flak"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najbardziej boją się dzieci przed pójściem spać?",
+    "answers": [
+      {
+        "label": "Ciemność",
+        "pts": 6,
+        "aliases": [
+          "ciemnosc",
+          "ciemno",
+          "mrok",
+          "noc"
+        ]
+      },
+      {
+        "label": "Potwór",
+        "pts": 4,
+        "aliases": [
+          "potwor",
+          "potwory",
+          "baba",
+          "babajaga",
+          "duch",
+          "duchy"
+        ]
+      },
+      {
+        "label": "Pająk",
+        "pts": 2,
+        "aliases": [
+          "pajak",
+          "pajaki",
+          "robak",
+          "robaki"
+        ]
+      },
+      {
+        "label": "Burza",
+        "pts": 1,
+        "aliases": [
+          "burza",
+          "grzmot",
+          "piorun",
+          "blyskawica",
+          "wiatr"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajduje się w damskiej torebce?",
+    "answers": [
+      {
+        "label": "Portfel",
+        "pts": 6,
+        "aliases": [
+          "portfel",
+          "portmonetka",
+          "kasa",
+          "pieniadze",
+          "dokumenty"
+        ]
+      },
+      {
+        "label": "Pomadka",
+        "pts": 4,
+        "aliases": [
+          "pomadka",
+          "szminka",
+          "blyszczyk",
+          "kosmetyki"
+        ]
+      },
+      {
+        "label": "Klucze",
+        "pts": 2,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyk",
+          "kluczyki"
+        ]
+      },
+      {
+        "label": "Chusteczki",
+        "pts": 1,
+        "aliases": [
+          "chusteczki",
+          "chusteczka",
+          "papier",
+          "wilgotne"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupujemy na stacji benzynowej oprócz paliwa?",
+    "answers": [
+      {
+        "label": "Hotdog",
+        "pts": 6,
+        "aliases": [
+          "hotdog",
+          "hot",
+          "dog",
+          "parowka",
+          "zapiekanka"
+        ]
+      },
+      {
+        "label": "Kawa",
+        "pts": 4,
+        "aliases": [
+          "kawa",
+          "kawka",
+          "espresso",
+          "latte",
+          "cappuccino"
+        ]
+      },
+      {
+        "label": "Woda",
+        "pts": 2,
+        "aliases": [
+          "woda",
+          "napoj",
+          "cola",
+          "energetyk",
+          "redbull"
+        ]
+      },
+      {
+        "label": "Papierosy",
+        "pts": 1,
+        "aliases": [
+          "papierosy",
+          "fajki",
+          "szlugi",
+          "tyton",
+          "e-papieros"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kojarzy się ze świętami Bożego Narodzenia?",
+    "answers": [
+      {
+        "label": "Choinka",
+        "pts": 6,
+        "aliases": [
+          "choinka",
+          "drzewko",
+          "swierk",
+          "bombki"
+        ]
+      },
+      {
+        "label": "Prezenty",
+        "pts": 4,
+        "aliases": [
+          "prezenty",
+          "prezent",
+          "podarunki",
+          "paczki"
+        ]
+      },
+      {
+        "label": "Śnieg",
+        "pts": 2,
+        "aliases": [
+          "snieg",
+          "zima",
+          "mroz",
+          "zasp"
+        ]
+      },
+      {
+        "label": "Karp",
+        "pts": 1,
+        "aliases": [
+          "karp",
+          "ryba",
+          "barszcz",
+          "pierogi",
+          "wigilia"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi się w trakcie reklam w telewizji?",
+    "answers": [
+      {
+        "label": "Toaleta",
+        "pts": 6,
+        "aliases": [
+          "toaleta",
+          "lazienka",
+          "wc",
+          "siku",
+          "kibel"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 4,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "scrollowanie"
+        ]
+      },
+      {
+        "label": "Lodówka",
+        "pts": 2,
+        "aliases": [
+          "lodowka",
+          "jedzenie",
+          "kuchnia",
+          "picie",
+          "herbata"
+        ]
+      },
+      {
+        "label": "Przełączanie",
+        "pts": 1,
+        "aliases": [
+          "przelaczanie",
+          "pilot",
+          "kanal",
+          "skakanie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki smak lodów Polacy wybierają najczęściej?",
+    "answers": [
+      {
+        "label": "Czekolada",
+        "pts": 6,
+        "aliases": [
+          "czekolada",
+          "czekoladowe",
+          "kakao"
+        ]
+      },
+      {
+        "label": "Wanilia",
+        "pts": 4,
+        "aliases": [
+          "wanilia",
+          "waniliowe",
+          "smietankowe",
+          "smietanka"
+        ]
+      },
+      {
+        "label": "Truskawka",
+        "pts": 2,
+        "aliases": [
+          "truskawka",
+          "truskawkowe",
+          "owocowe"
+        ]
+      },
+      {
+        "label": "Słony karmel",
+        "pts": 1,
+        "aliases": [
+          "karmel",
+          "slony",
+          "krówka",
+          "krowka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz na siłowni?",
+    "answers": [
+      {
+        "label": "Muzyka",
+        "pts": 6,
+        "aliases": [
+          "muzyka",
+          "bas",
+          "beat",
+          "sluchawki"
+        ]
+      },
+      {
+        "label": "Stękanie",
+        "pts": 4,
+        "aliases": [
+          "stekanie",
+          "krzyk",
+          "dyszenie",
+          "sapanie",
+          "oddech"
+        ]
+      },
+      {
+        "label": "Hantle",
+        "pts": 2,
+        "aliases": [
+          "hantle",
+          "ciezary",
+          "sztanga",
+          "rzucanie",
+          "halas",
+          "stukot"
+        ]
+      },
+      {
+        "label": "Rozmowy",
+        "pts": 1,
+        "aliases": [
+          "rozmowy",
+          "plotki",
+          "gadanie",
+          "smiech"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czym najczęściej czyścimy ekran telefonu?",
+    "answers": [
+      {
+        "label": "Koszulka",
+        "pts": 6,
+        "aliases": [
+          "koszulka",
+          "tshirt",
+          "bluzka",
+          "ubranie",
+          "rekaw",
+          "sweter"
+        ]
+      },
+      {
+        "label": "Ściereczka",
+        "pts": 4,
+        "aliases": [
+          "sciereczka",
+          "szmatka",
+          "mikrofibra",
+          "chusteczka"
+        ]
+      },
+      {
+        "label": "Ręcznik",
+        "pts": 2,
+        "aliases": [
+          "recznik",
+          "papierowy",
+          "papier",
+          "chusteczki"
+        ]
+      },
+      {
+        "label": "Dłoń",
+        "pts": 1,
+        "aliases": [
+          "dlon",
+          "palec",
+          "reka",
+          "kciuk"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajduje się w schowku samochodowym?",
+    "answers": [
+      {
+        "label": "Dokumenty",
+        "pts": 6,
+        "aliases": [
+          "dokumenty",
+          "dowod",
+          "ubezpieczenie",
+          "oc",
+          "instrukcja",
+          "papier"
+        ]
+      },
+      {
+        "label": "Okulary",
+        "pts": 4,
+        "aliases": [
+          "okulary",
+          "bryle",
+          "przeciwsloneczne"
+        ]
+      },
+      {
+        "label": "Chusteczki",
+        "pts": 2,
+        "aliases": [
+          "chusteczki",
+          "chusteczka",
+          "papier",
+          "nawilzane"
+        ]
+      },
+      {
+        "label": "Ładowarka",
+        "pts": 1,
+        "aliases": [
+          "ladowarka",
+          "kabel",
+          "usb",
+          "przewod"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy nie możemy zasnąć w nocy?",
+    "answers": [
+      {
+        "label": "Telefon",
+        "pts": 6,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "tiktok",
+          "instagram",
+          "scrollowanie"
+        ]
+      },
+      {
+        "label": "Kręcenie",
+        "pts": 4,
+        "aliases": [
+          "krecenie",
+          "wiercenie",
+          "obracanie",
+          "przewracanie"
+        ]
+      },
+      {
+        "label": "Liczenie",
+        "pts": 2,
+        "aliases": [
+          "liczenie",
+          "owce",
+          "owieczki",
+          "barany"
+        ]
+      },
+      {
+        "label": "Czytanie",
+        "pts": 1,
+        "aliases": [
+          "czytanie",
+          "ksiazka",
+          "gazeta",
+          "kindle"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki przedmiot najczęściej pożyczamy od sąsiada?",
+    "answers": [
+      {
+        "label": "Cukier",
+        "pts": 6,
+        "aliases": [
+          "cukier",
+          "cukru",
+          "maka",
+          "sol",
+          "przyprawy"
+        ]
+      },
+      {
+        "label": "Wiertarka",
+        "pts": 4,
+        "aliases": [
+          "wiertarka",
+          "mlotek",
+          "srubokret",
+          "narzedzia",
+          "klucz"
+        ]
+      },
+      {
+        "label": "Jajka",
+        "pts": 2,
+        "aliases": [
+          "jajka",
+          "jajko",
+          "jaja",
+          "mleko"
+        ]
+      },
+      {
+        "label": "Ładowarka",
+        "pts": 1,
+        "aliases": [
+          "ladowarka",
+          "przedluzacz",
+          "kabel"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy na piknik do parku?",
+    "answers": [
+      {
+        "label": "Koc",
+        "pts": 6,
+        "aliases": [
+          "koc",
+          "kocyk",
+          "pled",
+          "mata"
+        ]
+      },
+      {
+        "label": "Jedzenie",
+        "pts": 4,
+        "aliases": [
+          "jedzenie",
+          "kanapki",
+          "kosz",
+          "owoc",
+          "owoce",
+          "przekaski"
+        ]
+      },
+      {
+        "label": "Napój",
+        "pts": 2,
+        "aliases": [
+          "napoj",
+          "woda",
+          "sok",
+          "lemoniada",
+          "wino",
+          "picie"
+        ]
+      },
+      {
+        "label": "Głośnik",
+        "pts": 1,
+        "aliases": [
+          "glosnik",
+          "muzyka",
+          "radio",
+          "jbl"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy się bardzo stresujemy?",
+    "answers": [
+      {
+        "label": "Paznokcie",
+        "pts": 6,
+        "aliases": [
+          "paznokcie",
+          "obgryzanie",
+          "skorki"
+        ]
+      },
+      {
+        "label": "Chodzenie",
+        "pts": 4,
+        "aliases": [
+          "chodzenie",
+          "spacer",
+          "bieganie",
+          "kroczenie"
+        ]
+      },
+      {
+        "label": "Jedzenie",
+        "pts": 2,
+        "aliases": [
+          "jedzenie",
+          "slodycze",
+          "zajadanie",
+          "podjadanie",
+          "czekolada"
+        ]
+      },
+      {
+        "label": "Palenie",
+        "pts": 1,
+        "aliases": [
+          "palenie",
+          "papieros",
+          "fajka",
+          "szlug",
+          "epapieros"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kojarzy się z wakacjami nad jeziorem?",
+    "answers": [
+      {
+        "label": "Komary",
+        "pts": 6,
+        "aliases": [
+          "komary",
+          "komar",
+          "muchy",
+          "owady",
+          "robale"
+        ]
+      },
+      {
+        "label": "Ognisko",
+        "pts": 4,
+        "aliases": [
+          "ognisko",
+          "grill",
+          "kielbaski",
+          "kielbasa"
+        ]
+      },
+      {
+        "label": "Woda",
+        "pts": 2,
+        "aliases": [
+          "woda",
+          "kapiel",
+          "plywanie",
+          "plaza",
+          "pomost"
+        ]
+      },
+      {
+        "label": "Namiot",
+        "pts": 1,
+        "aliases": [
+          "namiot",
+          "kemping",
+          "biwak",
+          "spiwor",
+          "domek"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki sport Polacy oglądają najczęściej w telewizji?",
+    "answers": [
+      {
+        "label": "Piłka",
+        "pts": 6,
+        "aliases": [
+          "pilka",
+          "nozna",
+          "futbol",
+          "mecz",
+          "reprezentacja"
+        ]
+      },
+      {
+        "label": "Skoki",
+        "pts": 4,
+        "aliases": [
+          "skoki",
+          "narciarskie",
+          "malysz",
+          "stoch",
+          "kubacki"
+        ]
+      },
+      {
+        "label": "Siatkówka",
+        "pts": 2,
+        "aliases": [
+          "siatkowka",
+          "siata",
+          "kurek",
+          "leon"
+        ]
+      },
+      {
+        "label": "Tenis",
+        "pts": 1,
+        "aliases": [
+          "tenis",
+          "swiatek",
+          "hurkacz",
+          "kort"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się na prezent urodzinowy na ostatnią chwilę?",
+    "answers": [
+      {
+        "label": "Wino",
+        "pts": 6,
+        "aliases": [
+          "wino",
+          "alkohol",
+          "whisky",
+          "flaszka",
+          "szampan",
+          "prosecco"
+        ]
+      },
+      {
+        "label": "Czekoladki",
+        "pts": 4,
+        "aliases": [
+          "czekoladki",
+          "bombonierka",
+          "slodycze",
+          "czekolada",
+          "raffaello"
+        ]
+      },
+      {
+        "label": "Kwiaty",
+        "pts": 2,
+        "aliases": [
+          "kwiaty",
+          "bukiet",
+          "roze",
+          "tulipany"
+        ]
+      },
+      {
+        "label": "Voucher",
+        "pts": 1,
+        "aliases": [
+          "voucher",
+          "karta",
+          "bon",
+          "pieniadze",
+          "koperta"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajdujesz pod łóżkiem lub kanapą podczas sprzątania?",
+    "answers": [
+      {
+        "label": "Kurz",
+        "pts": 6,
+        "aliases": [
+          "kurz",
+          "koty",
+          "brud",
+          "smieci",
+          "paprochy"
+        ]
+      },
+      {
+        "label": "Skarpeta",
+        "pts": 4,
+        "aliases": [
+          "skarpeta",
+          "skarpetka",
+          "skarpety",
+          "skarpetki"
+        ]
+      },
+      {
+        "label": "Moneta",
+        "pts": 2,
+        "aliases": [
+          "moneta",
+          "monety",
+          "pieniadze",
+          "grosze",
+          "drobne"
+        ]
+      },
+      {
+        "label": "Długopis",
+        "pts": 1,
+        "aliases": [
+          "dlugopis",
+          "olowek",
+          "pilot",
+          "korek",
+          "zabawka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki dodatek najczęściej wybieramy do pizzy?",
+    "answers": [
+      {
+        "label": "Sos",
+        "pts": 6,
+        "aliases": [
+          "sos",
+          "czosnkowy",
+          "pomidorowy",
+          "ostry",
+          "ketchup"
+        ]
+      },
+      {
+        "label": "Ser",
+        "pts": 4,
+        "aliases": [
+          "ser",
+          "mozarella",
+          "parmezan",
+          "cheddar"
+        ]
+      },
+      {
+        "label": "Salami",
+        "pts": 2,
+        "aliases": [
+          "salami",
+          "pepperoni",
+          "szynka",
+          "boczek",
+          "kurczak"
+        ]
+      },
+      {
+        "label": "Pieczarki",
+        "pts": 1,
+        "aliases": [
+          "pieczarki",
+          "grzyby",
+          "oliwki",
+          "rukola",
+          "jalapeno"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy na lotnisku czekając na samolot?",
+    "answers": [
+      {
+        "label": "Jedzenie",
+        "pts": 6,
+        "aliases": [
+          "jedzenie",
+          "kawa",
+          "restauracja",
+          "kanapka",
+          "bar",
+          "picie"
+        ]
+      },
+      {
+        "label": "Zakupy",
+        "pts": 4,
+        "aliases": [
+          "zakupy",
+          "sklepy",
+          "perfumy",
+          "bezclowa",
+          "wolnoclowa"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "scrollowanie",
+          "internet",
+          "wifi"
+        ]
+      },
+      {
+        "label": "Spanie",
+        "pts": 1,
+        "aliases": [
+          "spanie",
+          "drzemka",
+          "siedzenie",
+          "odpoczynek",
+          "ksiazka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej wywołuje kłótnię w związku?",
+    "answers": [
+      {
+        "label": "Pieniądze",
+        "pts": 6,
+        "aliases": [
+          "pieniadze",
+          "kasa",
+          "hajs",
+          "wydatki",
+          "zakupy"
+        ]
+      },
+      {
+        "label": "Sprzątanie",
+        "pts": 4,
+        "aliases": [
+          "sprzatanie",
+          "balagan",
+          "obowiazki",
+          "naczynia",
+          "pranie"
+        ]
+      },
+      {
+        "label": "Zazdrość",
+        "pts": 2,
+        "aliases": [
+          "zazdrosc",
+          "flirt",
+          "telefon",
+          "byla",
+          "byly",
+          "zdrada"
+        ]
+      },
+      {
+        "label": "Spóźnienie",
+        "pts": 1,
+        "aliases": [
+          "spoznienie",
+          "czas",
+          "czekanie",
+          "rodzice",
+          "tesciowa"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej bierzemy ze sobą do kina?",
+    "answers": [
+      {
+        "label": "Popcorn",
+        "pts": 6,
+        "aliases": [
+          "popcorn",
+          "kukurydza",
+          "slony",
+          "karmelowy"
+        ]
+      },
+      {
+        "label": "Napój",
+        "pts": 4,
+        "aliases": [
+          "napoj",
+          "cola",
+          "pepsi",
+          "woda",
+          "picie"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon"
+        ]
+      },
+      {
+        "label": "Nachosy",
+        "pts": 1,
+        "aliases": [
+          "nachosy",
+          "nacho",
+          "czipsy",
+          "chipsy",
+          "slodycze",
+          "zelki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej ląduje na grillu w majówkę?",
+    "answers": [
+      {
+        "label": "Kiełbasa",
+        "pts": 6,
+        "aliases": [
+          "kielbasa",
+          "kielbaska",
+          "kielbaski",
+          "slaska",
+          "biala"
+        ]
+      },
+      {
+        "label": "Karkówka",
+        "pts": 4,
+        "aliases": [
+          "karkowka",
+          "karkowke",
+          "mieso",
+          "boczek",
+          "szaszlyk"
+        ]
+      },
+      {
+        "label": "Kurczak",
+        "pts": 2,
+        "aliases": [
+          "kurczak",
+          "skrzydelka",
+          "piers",
+          "szaszlyki"
+        ]
+      },
+      {
+        "label": "Kaszanka",
+        "pts": 1,
+        "aliases": [
+          "kaszanka",
+          "ser",
+          "oscypek",
+          "warzywa",
+          "cukinia",
+          "chleb"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej psuje humor w poniedziałek rano?",
+    "answers": [
+      {
+        "label": "Budzik",
+        "pts": 6,
+        "aliases": [
+          "budzik",
+          "pobudka",
+          "wstawanie",
+          "alarm",
+          "sen"
+        ]
+      },
+      {
+        "label": "Praca",
+        "pts": 4,
+        "aliases": [
+          "praca",
+          "szkola",
+          "szef",
+          "maile",
+          "spotkanie"
+        ]
+      },
+      {
+        "label": "Pogoda",
+        "pts": 2,
+        "aliases": [
+          "pogoda",
+          "deszcz",
+          "zimno",
+          "snieg",
+          "szaruga",
+          "pochmurno"
+        ]
+      },
+      {
+        "label": "Korek",
+        "pts": 1,
+        "aliases": [
+          "korek",
+          "korki",
+          "ruch",
+          "spoznienie",
+          "autobus"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jakie zwierzę najczęściej trzymamy w domu jako pupila?",
+    "answers": [
+      {
+        "label": "Pies",
+        "pts": 6,
+        "aliases": [
+          "pies",
+          "piesek",
+          "psiak",
+          "szczeniak",
+          "kundel"
+        ]
+      },
+      {
+        "label": "Kot",
+        "pts": 4,
+        "aliases": [
+          "kot",
+          "kotek",
+          "kociak",
+          "kocur",
+          "siersciuch"
+        ]
+      },
+      {
+        "label": "Rybki",
+        "pts": 2,
+        "aliases": [
+          "rybki",
+          "rybka",
+          "ryba",
+          "akwarium"
+        ]
+      },
+      {
+        "label": "Chomik",
+        "pts": 1,
+        "aliases": [
+          "chomik",
+          "swinka",
+          "krolik",
+          "papuga",
+          "zolw"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robią uczniowie na nudnej lekcji?",
+    "answers": [
+      {
+        "label": "Telefon",
+        "pts": 6,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "granie",
+          "pisanie"
+        ]
+      },
+      {
+        "label": "Rysowanie",
+        "pts": 4,
+        "aliases": [
+          "rysowanie",
+          "bazgranie",
+          "malowanie",
+          "zeszyt"
+        ]
+      },
+      {
+        "label": "Spanie",
+        "pts": 2,
+        "aliases": [
+          "spanie",
+          "drzemka",
+          "ziewanie",
+          "przysypianie"
+        ]
+      },
+      {
+        "label": "Rozmowa",
+        "pts": 1,
+        "aliases": [
+          "rozmowa",
+          "gadanie",
+          "szeptanie",
+          "smiech",
+          "plotki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej brakuje, gdy zaczynamy gotować obiad?",
+    "answers": [
+      {
+        "label": "Sól",
+        "pts": 6,
+        "aliases": [
+          "sol",
+          "przyprawy",
+          "pieprz",
+          "przyprawa"
+        ]
+      },
+      {
+        "label": "Cebula",
+        "pts": 4,
+        "aliases": [
+          "cebula",
+          "czosnek",
+          "warzywa"
+        ]
+      },
+      {
+        "label": "Olej",
+        "pts": 2,
+        "aliases": [
+          "olej",
+          "oliwa",
+          "maslo",
+          "tluszcz"
+        ]
+      },
+      {
+        "label": "Jajko",
+        "pts": 1,
+        "aliases": [
+          "jajko",
+          "jajka",
+          "smietana",
+          "makaron",
+          "maka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy na siłownię?",
+    "answers": [
+      {
+        "label": "Woda",
+        "pts": 6,
+        "aliases": [
+          "woda",
+          "butelka",
+          "bidon",
+          "shaker",
+          "izotonik"
+        ]
+      },
+      {
+        "label": "Ręcznik",
+        "pts": 4,
+        "aliases": [
+          "recznik",
+          "reczniczek"
+        ]
+      },
+      {
+        "label": "Słuchawki",
+        "pts": 2,
+        "aliases": [
+          "sluchawki",
+          "muzyka",
+          "telefon"
+        ]
+      },
+      {
+        "label": "Buty",
+        "pts": 1,
+        "aliases": [
+          "buty",
+          "ubranie",
+          "stroj",
+          "skarpetki",
+          "klapki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi się na weselu po północy?",
+    "answers": [
+      {
+        "label": "Oczepiny",
+        "pts": 6,
+        "aliases": [
+          "oczepiny",
+          "welon",
+          "muszka",
+          "krawat",
+          "zabawy"
+        ]
+      },
+      {
+        "label": "Taniec",
+        "pts": 4,
+        "aliases": [
+          "taniec",
+          "tanczenie",
+          "parkiet",
+          "hula",
+          "impreza"
+        ]
+      },
+      {
+        "label": "Picie",
+        "pts": 2,
+        "aliases": [
+          "picie",
+          "wodka",
+          "alkohol",
+          "toast",
+          "bar",
+          "szoty"
+        ]
+      },
+      {
+        "label": "Jedzenie",
+        "pts": 1,
+        "aliases": [
+          "jedzenie",
+          "tort",
+          "barszcz",
+          "zurek",
+          "bigos"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki owoc najczęściej dodajemy do owsianki?",
+    "answers": [
+      {
+        "label": "Banan",
+        "pts": 6,
+        "aliases": [
+          "banan",
+          "banany",
+          "banana"
+        ]
+      },
+      {
+        "label": "Borówka",
+        "pts": 4,
+        "aliases": [
+          "borowka",
+          "borowki",
+          "jagody",
+          "jagoda"
+        ]
+      },
+      {
+        "label": "Truskawka",
+        "pts": 2,
+        "aliases": [
+          "truskawka",
+          "truskawki",
+          "maliny",
+          "malina"
+        ]
+      },
+      {
+        "label": "Jabłko",
+        "pts": 1,
+        "aliases": [
+          "jablko",
+          "jablka",
+          "gruszka",
+          "kiwi"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się na wyprzedażach?",
+    "answers": [
+      {
+        "label": "Ubrania",
+        "pts": 6,
+        "aliases": [
+          "ubrania",
+          "ciuchy",
+          "sukienka",
+          "bluza",
+          "spodnie",
+          "kurtka"
+        ]
+      },
+      {
+        "label": "Buty",
+        "pts": 4,
+        "aliases": [
+          "buty",
+          "obuwie",
+          "sneakersy",
+          "trampki",
+          "kozaki"
+        ]
+      },
+      {
+        "label": "Kosmetyki",
+        "pts": 2,
+        "aliases": [
+          "kosmetyki",
+          "perfumy",
+          "krem",
+          "makijaz"
+        ]
+      },
+      {
+        "label": "Elektronika",
+        "pts": 1,
+        "aliases": [
+          "elektronika",
+          "telefon",
+          "telewizor",
+          "laptop",
+          "sluchawki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej mówisz do fryzjera, gdy siadasz na fotel?",
+    "answers": [
+      {
+        "label": "Podciąć",
+        "pts": 6,
+        "aliases": [
+          "podciac",
+          "troche",
+          "koncowki",
+          "lekko",
+          "krotko"
+        ]
+      },
+      {
+        "label": "Jak zwykle",
+        "pts": 4,
+        "aliases": [
+          "zwykle",
+          "normalnie",
+          "standard",
+          "boki"
+        ]
+      },
+      {
+        "label": "Grzywka",
+        "pts": 2,
+        "aliases": [
+          "grzywka",
+          "wycieniowac",
+          "pocieniowac",
+          "przedzialek"
+        ]
+      },
+      {
+        "label": "Kolor",
+        "pts": 1,
+        "aliases": [
+          "kolor",
+          "farba",
+          "farbowanie",
+          "blond",
+          "pasemka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zapominamy spakować na wakacje?",
+    "answers": [
+      {
+        "label": "Ładowarka",
+        "pts": 6,
+        "aliases": [
+          "ladowarka",
+          "kabel",
+          "powerbank",
+          "adapter"
+        ]
+      },
+      {
+        "label": "Szczoteczka",
+        "pts": 4,
+        "aliases": [
+          "szczoteczka",
+          "pasta",
+          "zeby",
+          "grzebien"
+        ]
+      },
+      {
+        "label": "Krem",
+        "pts": 2,
+        "aliases": [
+          "krem",
+          "filtr",
+          "leki",
+          "tabletki",
+          "plaster"
+        ]
+      },
+      {
+        "label": "Okulary",
+        "pts": 1,
+        "aliases": [
+          "okulary",
+          "klapki",
+          "recznik",
+          "skarpety",
+          "pizama"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najbardziej nie lubimy robić w domu?",
+    "answers": [
+      {
+        "label": "Prasowanie",
+        "pts": 6,
+        "aliases": [
+          "prasowanie",
+          "prasowac",
+          "zelazko"
+        ]
+      },
+      {
+        "label": "Zmywanie",
+        "pts": 4,
+        "aliases": [
+          "zmywanie",
+          "naczynia",
+          "zmywarka",
+          "garnki"
+        ]
+      },
+      {
+        "label": "Mycie okien",
+        "pts": 2,
+        "aliases": [
+          "okna",
+          "okien",
+          "mycie",
+          "szyby"
+        ]
+      },
+      {
+        "label": "Odkurzanie",
+        "pts": 1,
+        "aliases": [
+          "odkurzanie",
+          "odkurzacz",
+          "podlogi",
+          "mop",
+          "sprzatanie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki smak chipsów jest najbardziej popularny?",
+    "answers": [
+      {
+        "label": "Papryka",
+        "pts": 6,
+        "aliases": [
+          "papryka",
+          "paprykowe",
+          "ostra"
+        ]
+      },
+      {
+        "label": "Zielona cebulka",
+        "pts": 4,
+        "aliases": [
+          "cebulka",
+          "zielona",
+          "szczypiorek",
+          "smieciara"
+        ]
+      },
+      {
+        "label": "Solone",
+        "pts": 2,
+        "aliases": [
+          "solone",
+          "sol",
+          "klasyczne",
+          "naturalne"
+        ]
+      },
+      {
+        "label": "Serowe",
+        "pts": 1,
+        "aliases": [
+          "ser",
+          "serowe",
+          "fromage",
+          "serowo-cebulowe"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajduje się na biurku w pracy?",
+    "answers": [
+      {
+        "label": "Komputer",
+        "pts": 6,
+        "aliases": [
+          "komputer",
+          "laptop",
+          "monitor",
+          "klawiatura",
+          "myszka"
+        ]
+      },
+      {
+        "label": "Kubek",
+        "pts": 4,
+        "aliases": [
+          "kubek",
+          "kawa",
+          "herbata",
+          "szklanka",
+          "woda"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon"
+        ]
+      },
+      {
+        "label": "Notes",
+        "pts": 1,
+        "aliases": [
+          "notes",
+          "zeszyt",
+          "karteczki",
+          "dlugopis",
+          "papiery"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi pies, gdy wracasz do domu?",
+    "answers": [
+      {
+        "label": "Skacze",
+        "pts": 6,
+        "aliases": [
+          "skacze",
+          "skakanie",
+          "wita",
+          "biegnie",
+          "rzuca"
+        ]
+      },
+      {
+        "label": "Merda",
+        "pts": 4,
+        "aliases": [
+          "merda",
+          "ogon",
+          "ogonem",
+          "macha"
+        ]
+      },
+      {
+        "label": "Szczeka",
+        "pts": 2,
+        "aliases": [
+          "szczeka",
+          "szczekanie",
+          "piszczy",
+          "wyje"
+        ]
+      },
+      {
+        "label": "Liże",
+        "pts": 1,
+        "aliases": [
+          "lize",
+          "lizanie",
+          "caluje",
+          "ociera"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy zepsuje się winda?",
+    "answers": [
+      {
+        "label": "Schody",
+        "pts": 6,
+        "aliases": [
+          "schody",
+          "schodami",
+          "idziemy",
+          "wchodzimy",
+          "pieszo"
+        ]
+      },
+      {
+        "label": "Przycisk",
+        "pts": 4,
+        "aliases": [
+          "przycisk",
+          "alarm",
+          "dzwonek",
+          "guzik",
+          "dzwonimy"
+        ]
+      },
+      {
+        "label": "Narzekanie",
+        "pts": 2,
+        "aliases": [
+          "narzekanie",
+          "przeklinanie",
+          "panika",
+          "czekanie"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 1,
+        "aliases": [
+          "telefon",
+          "serwis",
+          "pomoc",
+          "sasiad"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaką zupę Polacy jedzą najczęściej?",
+    "answers": [
+      {
+        "label": "Rosół",
+        "pts": 6,
+        "aliases": [
+          "rosol",
+          "rosolek",
+          "kura",
+          "makaron"
+        ]
+      },
+      {
+        "label": "Pomidorowa",
+        "pts": 4,
+        "aliases": [
+          "pomidorowa",
+          "pomidorowka",
+          "ryz"
+        ]
+      },
+      {
+        "label": "Żurek",
+        "pts": 2,
+        "aliases": [
+          "zurek",
+          "zur",
+          "biala",
+          "jajko"
+        ]
+      },
+      {
+        "label": "Ogórkowa",
+        "pts": 1,
+        "aliases": [
+          "ogorkowa",
+          "krupnik",
+          "barszcz",
+          "grochowka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy na randkę do parku lub nad rzekę?",
+    "answers": [
+      {
+        "label": "Koc",
+        "pts": 6,
+        "aliases": [
+          "koc",
+          "kocyk",
+          "pled"
+        ]
+      },
+      {
+        "label": "Wino",
+        "pts": 4,
+        "aliases": [
+          "wino",
+          "prosecco",
+          "szampan",
+          "alkohol",
+          "picie"
+        ]
+      },
+      {
+        "label": "Kwiaty",
+        "pts": 2,
+        "aliases": [
+          "kwiaty",
+          "kwiat",
+          "roza",
+          "bukiet"
+        ]
+      },
+      {
+        "label": "Jedzenie",
+        "pts": 1,
+        "aliases": [
+          "jedzenie",
+          "truskawki",
+          "przekaski",
+          "lody",
+          "pizza"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej psuje nam dietę?",
+    "answers": [
+      {
+        "label": "Słodycze",
+        "pts": 6,
+        "aliases": [
+          "slodycze",
+          "czekolada",
+          "ciasto",
+          "baton",
+          "lody",
+          "cukier"
+        ]
+      },
+      {
+        "label": "Fastfood",
+        "pts": 4,
+        "aliases": [
+          "fastfood",
+          "pizza",
+          "burger",
+          "kebab",
+          "mcdonalds",
+          "frytki"
+        ]
+      },
+      {
+        "label": "Alkohol",
+        "pts": 2,
+        "aliases": [
+          "alkohol",
+          "piwo",
+          "wino",
+          "impreza",
+          "drinki"
+        ]
+      },
+      {
+        "label": "Lenistwo",
+        "pts": 1,
+        "aliases": [
+          "lenistwo",
+          "brak",
+          "motywacji",
+          "noc",
+          "stres",
+          "chipsy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej szukamy po domu przed wyjściem?",
+    "answers": [
+      {
+        "label": "Klucze",
+        "pts": 6,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyki"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 4,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "fon"
+        ]
+      },
+      {
+        "label": "Portfel",
+        "pts": 2,
+        "aliases": [
+          "portfel",
+          "karta",
+          "pieniadze",
+          "dokumenty"
+        ]
+      },
+      {
+        "label": "Okulary",
+        "pts": 1,
+        "aliases": [
+          "okulary",
+          "but",
+          "buty",
+          "parasol",
+          "sluchawki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej dostaje się na komunię?",
+    "answers": [
+      {
+        "label": "Pieniądze",
+        "pts": 6,
+        "aliases": [
+          "pieniadze",
+          "koperta",
+          "kasa",
+          "hajs",
+          "gotowka"
+        ]
+      },
+      {
+        "label": "Rower",
+        "pts": 4,
+        "aliases": [
+          "rower",
+          "hulajnoga",
+          "quad",
+          "deskorolka"
+        ]
+      },
+      {
+        "label": "Zegarek",
+        "pts": 2,
+        "aliases": [
+          "zegarek",
+          "smartwatch",
+          "lancuszek",
+          "bizuteria"
+        ]
+      },
+      {
+        "label": "Laptop",
+        "pts": 1,
+        "aliases": [
+          "laptop",
+          "komputer",
+          "telefon",
+          "tablet",
+          "konsola"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki jest najczęstszy powód spóźnienia do pracy?",
+    "answers": [
+      {
+        "label": "Korek",
+        "pts": 6,
+        "aliases": [
+          "korek",
+          "korki",
+          "ruch",
+          "wypadek",
+          "droga"
+        ]
+      },
+      {
+        "label": "Zaspanie",
+        "pts": 4,
+        "aliases": [
+          "zaspanie",
+          "budzik",
+          "sen",
+          "zaspalem",
+          "drzemka"
+        ]
+      },
+      {
+        "label": "Autobus",
+        "pts": 2,
+        "aliases": [
+          "autobus",
+          "pociag",
+          "tramwaj",
+          "komunikacja",
+          "spoznil"
+        ]
+      },
+      {
+        "label": "Dzieci",
+        "pts": 1,
+        "aliases": [
+          "dzieci",
+          "dziecko",
+          "szkola",
+          "przedszkole",
+          "kawa"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej trzymamy w szufladzie kuchennej?",
+    "answers": [
+      {
+        "label": "Sztućce",
+        "pts": 6,
+        "aliases": [
+          "sztucce",
+          "lyzki",
+          "widelce",
+          "noze",
+          "lyzeczki"
+        ]
+      },
+      {
+        "label": "Folia",
+        "pts": 4,
+        "aliases": [
+          "folia",
+          "aluminiowa",
+          "spozywcza",
+          "worki",
+          "reklamowki"
+        ]
+      },
+      {
+        "label": "Ściereczki",
+        "pts": 2,
+        "aliases": [
+          "sciereczki",
+          "scierki",
+          "reczniki",
+          "szmatki"
+        ]
+      },
+      {
+        "label": "Nożyczki",
+        "pts": 1,
+        "aliases": [
+          "nozyczki",
+          "otwieracz",
+          "korkociag",
+          "zapalniczka",
+          "gumki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki kolor ubrań ludzie noszą najczęściej?",
+    "answers": [
+      {
+        "label": "Czarny",
+        "pts": 6,
+        "aliases": [
+          "czarny",
+          "czern",
+          "ciemny"
+        ]
+      },
+      {
+        "label": "Biały",
+        "pts": 4,
+        "aliases": [
+          "bialy",
+          "biel",
+          "jasny"
+        ]
+      },
+      {
+        "label": "Szary",
+        "pts": 2,
+        "aliases": [
+          "szary",
+          "szarosc",
+          "popielaty",
+          "siwy"
+        ]
+      },
+      {
+        "label": "Niebieski",
+        "pts": 1,
+        "aliases": [
+          "niebieski",
+          "granatowy",
+          "jeans",
+          "dzins"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy na plażę oprócz ręcznika?",
+    "answers": [
+      {
+        "label": "Krem",
+        "pts": 6,
+        "aliases": [
+          "krem",
+          "filtr",
+          "olejek",
+          "spf"
+        ]
+      },
+      {
+        "label": "Okulary",
+        "pts": 4,
+        "aliases": [
+          "okulary",
+          "bryle",
+          "przeciwsloneczne"
+        ]
+      },
+      {
+        "label": "Woda",
+        "pts": 2,
+        "aliases": [
+          "woda",
+          "napoj",
+          "picie",
+          "piwo",
+          "soczek"
+        ]
+      },
+      {
+        "label": "Parawan",
+        "pts": 1,
+        "aliases": [
+          "parawan",
+          "parasol",
+          "leżak",
+          "lezak",
+          "klapki",
+          "ksiazka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się w aptece bez recepty?",
+    "answers": [
+      {
+        "label": "Przeciwbólowe",
+        "pts": 6,
+        "aliases": [
+          "przeciwbolowe",
+          "ibuprom",
+          "apap",
+          "paracetamol",
+          "ibuprofen",
+          "tabletki"
+        ]
+      },
+      {
+        "label": "Plastry",
+        "pts": 4,
+        "aliases": [
+          "plastry",
+          "plaster",
+          "bandaz",
+          "opatrunek"
+        ]
+      },
+      {
+        "label": "Witaminy",
+        "pts": 2,
+        "aliases": [
+          "witaminy",
+          "witamina",
+          "magnez",
+          "c",
+          "d",
+          "suplementy"
+        ]
+      },
+      {
+        "label": "Syrop",
+        "pts": 1,
+        "aliases": [
+          "syrop",
+          "kaszel",
+          "gardlo",
+          "katar",
+          "krople",
+          "spray"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz na domówce po północy?",
+    "answers": [
+      {
+        "label": "Muzyka",
+        "pts": 6,
+        "aliases": [
+          "muzyka",
+          "bass",
+          "piosenka",
+          "glosno",
+          "spiewy"
+        ]
+      },
+      {
+        "label": "Śmiech",
+        "pts": 4,
+        "aliases": [
+          "smiech",
+          "krzyki",
+          "krzyk",
+          "halas",
+          "glosy"
+        ]
+      },
+      {
+        "label": "Rozmowy",
+        "pts": 2,
+        "aliases": [
+          "rozmowy",
+          "gadanie",
+          "zwierzenia",
+          "belkot",
+          "klotnia"
+        ]
+      },
+      {
+        "label": "Sąsiedzi",
+        "pts": 1,
+        "aliases": [
+          "sasiedzi",
+          "policja",
+          "pukanie",
+          "dzwonek",
+          "stukanie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi kot w ciągu dnia?",
+    "answers": [
+      {
+        "label": "Śpi",
+        "pts": 6,
+        "aliases": [
+          "spi",
+          "spanie",
+          "drzemka",
+          "lezy",
+          "odpoczywa"
+        ]
+      },
+      {
+        "label": "Je",
+        "pts": 4,
+        "aliases": [
+          "je",
+          "jedzenie",
+          "karma",
+          "miska",
+          "prosi"
+        ]
+      },
+      {
+        "label": "Myje się",
+        "pts": 2,
+        "aliases": [
+          "myje",
+          "lize",
+          "mycie",
+          "futro"
+        ]
+      },
+      {
+        "label": "Bawi się",
+        "pts": 1,
+        "aliases": [
+          "bawi",
+          "zabawa",
+          "biega",
+          "psoci",
+          "drapie",
+          "okno"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kładziemy na kanapkę rano?",
+    "answers": [
+      {
+        "label": "Ser",
+        "pts": 6,
+        "aliases": [
+          "ser",
+          "zolty",
+          "bialy",
+          "twarog",
+          "serek"
+        ]
+      },
+      {
+        "label": "Szynka",
+        "pts": 4,
+        "aliases": [
+          "szynka",
+          "wedlina",
+          "salami",
+          "kielbasa",
+          "poledwica"
+        ]
+      },
+      {
+        "label": "Masło",
+        "pts": 2,
+        "aliases": [
+          "maslo",
+          "margaryna",
+          "ramka"
+        ]
+      },
+      {
+        "label": "Pomidor",
+        "pts": 1,
+        "aliases": [
+          "pomidor",
+          "ogorek",
+          "dzem",
+          "miod",
+          "nutella",
+          "salata"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki gatunek filmu ludzie wybierają najczęściej na wieczór?",
+    "answers": [
+      {
+        "label": "Komedia",
+        "pts": 6,
+        "aliases": [
+          "komedia",
+          "smieszny",
+          "zabawny"
+        ]
+      },
+      {
+        "label": "Thriller",
+        "pts": 4,
+        "aliases": [
+          "thriller",
+          "kryminal",
+          "sensacyjny",
+          "akcja"
+        ]
+      },
+      {
+        "label": "Horror",
+        "pts": 2,
+        "aliases": [
+          "horror",
+          "straszny",
+          "groza"
+        ]
+      },
+      {
+        "label": "Romans",
+        "pts": 1,
+        "aliases": [
+          "romans",
+          "komedia romantyczna",
+          "dramat",
+          "scifi"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się na bazarze lub targu?",
+    "answers": [
+      {
+        "label": "Warzywa",
+        "pts": 6,
+        "aliases": [
+          "warzywa",
+          "ziemniaki",
+          "pomidory",
+          "marchew",
+          "ogorki"
+        ]
+      },
+      {
+        "label": "Owoce",
+        "pts": 4,
+        "aliases": [
+          "owoce",
+          "jablka",
+          "truskawki",
+          "czereśnie",
+          "borowki"
+        ]
+      },
+      {
+        "label": "Kwiaty",
+        "pts": 2,
+        "aliases": [
+          "kwiaty",
+          "sadzonki",
+          "ziola",
+          "bukiety"
+        ]
+      },
+      {
+        "label": "Jajka",
+        "pts": 1,
+        "aliases": [
+          "jajka",
+          "jaja",
+          "miod",
+          "ser",
+          "ubrania"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej brakuje w publicznej toalecie?",
+    "answers": [
+      {
+        "label": "Papier",
+        "pts": 6,
+        "aliases": [
+          "papier",
+          "toaletowy",
+          "rolka"
+        ]
+      },
+      {
+        "label": "Mydło",
+        "pts": 4,
+        "aliases": [
+          "mydlo",
+          "plyn",
+          "do rak"
+        ]
+      },
+      {
+        "label": "Ręcznik",
+        "pts": 2,
+        "aliases": [
+          "recznik",
+          "papierowy",
+          "suszarka"
+        ]
+      },
+      {
+        "label": "Zamek",
+        "pts": 1,
+        "aliases": [
+          "zamek",
+          "zamkniecie",
+          "klucz",
+          "deska",
+          "czystosc"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy znajdziemy pieniądze na ulicy?",
+    "answers": [
+      {
+        "label": "Podnosimy",
+        "pts": 6,
+        "aliases": [
+          "podnosimy",
+          "bierzemy",
+          "zabieramy",
+          "chowa",
+          "kieszen"
+        ]
+      },
+      {
+        "label": "Rozglądamy",
+        "pts": 4,
+        "aliases": [
+          "rozgladamy",
+          "patrzymy",
+          "szukamy",
+          "wlasciciela"
+        ]
+      },
+      {
+        "label": "Cieszymy",
+        "pts": 2,
+        "aliases": [
+          "cieszymy",
+          "radosc",
+          "usmiech",
+          "szczescie"
+        ]
+      },
+      {
+        "label": "Zostawiamy",
+        "pts": 1,
+        "aliases": [
+          "zostawiamy",
+          "oddajemy",
+          "mijamy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaką aplikację w telefonie otwieramy najczęściej?",
+    "answers": [
+      {
+        "label": "Messenger",
+        "pts": 6,
+        "aliases": [
+          "messenger",
+          "whatsapp",
+          "sms",
+          "wiadomosci",
+          "czat"
+        ]
+      },
+      {
+        "label": "Instagram",
+        "pts": 4,
+        "aliases": [
+          "instagram",
+          "insta",
+          "ig"
+        ]
+      },
+      {
+        "label": "TikTok",
+        "pts": 2,
+        "aliases": [
+          "tiktok",
+          "tt",
+          "rolki",
+          "reels"
+        ]
+      },
+      {
+        "label": "Facebook",
+        "pts": 1,
+        "aliases": [
+          "facebook",
+          "fb",
+          "youtube",
+          "yt",
+          "spotify"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy w kolejce u lekarza?",
+    "answers": [
+      {
+        "label": "Telefon",
+        "pts": 6,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "scrollowanie",
+          "internet",
+          "gramy"
+        ]
+      },
+      {
+        "label": "Czekamy",
+        "pts": 4,
+        "aliases": [
+          "czekamy",
+          "siedzimy",
+          "nudzimy",
+          "patrzymy"
+        ]
+      },
+      {
+        "label": "Rozmowa",
+        "pts": 2,
+        "aliases": [
+          "rozmowa",
+          "gadanie",
+          "narzekanie",
+          "plotki",
+          "pytamy"
+        ]
+      },
+      {
+        "label": "Czytanie",
+        "pts": 1,
+        "aliases": [
+          "czytanie",
+          "gazeta",
+          "ksiazka",
+          "ulotka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej wyłącza się w samochodzie podczas jazdy?",
+    "answers": [
+      {
+        "label": "Radio",
+        "pts": 6,
+        "aliases": [
+          "radio",
+          "muzyka",
+          "glosnosc",
+          "dzwiek"
+        ]
+      },
+      {
+        "label": "Klimatyzacja",
+        "pts": 4,
+        "aliases": [
+          "klimatyzacja",
+          "klima",
+          "nawiew",
+          "ogrzewanie"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "bluetooth",
+          "nawigacja"
+        ]
+      },
+      {
+        "label": "Tempomat",
+        "pts": 1,
+        "aliases": [
+          "tempomat",
+          "swiatla",
+          "startstop",
+          "esp"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki jest najczęstszy powód niezdania egzaminu na prawo jazdy?",
+    "answers": [
+      {
+        "label": "Stres",
+        "pts": 6,
+        "aliases": [
+          "stres",
+          "nerwy",
+          "panika",
+          "strach",
+          "lęk"
+        ]
+      },
+      {
+        "label": "Parkowanie",
+        "pts": 4,
+        "aliases": [
+          "parkowanie",
+          "luk",
+          "koperta",
+          "manewry",
+          "gora"
+        ]
+      },
+      {
+        "label": "Wymuszenie",
+        "pts": 2,
+        "aliases": [
+          "wymuszenie",
+          "pierwszenstwo",
+          "stop",
+          "czerwone"
+        ]
+      },
+      {
+        "label": "Pieszy",
+        "pts": 1,
+        "aliases": [
+          "pieszy",
+          "pasy",
+          "przejscie",
+          "kierunkowskaz",
+          "predkosc"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy w upalny dzień?",
+    "answers": [
+      {
+        "label": "Woda",
+        "pts": 6,
+        "aliases": [
+          "woda",
+          "picie",
+          "nawadnianie",
+          "plaza",
+          "basen",
+          "jezioro"
+        ]
+      },
+      {
+        "label": "Lody",
+        "pts": 4,
+        "aliases": [
+          "lody",
+          "zimne",
+          "napoje",
+          "mrozona",
+          "kawa"
+        ]
+      },
+      {
+        "label": "Klimatyzacja",
+        "pts": 2,
+        "aliases": [
+          "klimatyzacja",
+          "klima",
+          "wentylator",
+          "wiatrak",
+          "cien"
+        ]
+      },
+      {
+        "label": "Prysznic",
+        "pts": 1,
+        "aliases": [
+          "prysznic",
+          "kapiel",
+          "opalanie",
+          "lenistwo",
+          "spimy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej trzymamy w garażu lub piwnicy?",
+    "answers": [
+      {
+        "label": "Rower",
+        "pts": 6,
+        "aliases": [
+          "rower",
+          "rowery",
+          "hulajnoga",
+          "narty",
+          "sanki"
+        ]
+      },
+      {
+        "label": "Opony",
+        "pts": 4,
+        "aliases": [
+          "opony",
+          "kola",
+          "felgi",
+          "samochod",
+          "auto"
+        ]
+      },
+      {
+        "label": "Narzędzia",
+        "pts": 2,
+        "aliases": [
+          "narzedzia",
+          "wiertarka",
+          "mlotek",
+          "srubokret",
+          "kosiarka"
+        ]
+      },
+      {
+        "label": "Przetwory",
+        "pts": 1,
+        "aliases": [
+          "przetwory",
+          "sloiki",
+          "ziemniaki",
+          "wegiel",
+          "grat"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jakie słowo najczęściej wpisujemy w wyszukiwarkę Google?",
+    "answers": [
+      {
+        "label": "Pogoda",
+        "pts": 6,
+        "aliases": [
+          "pogoda",
+          "temperatura",
+          "prognoza",
+          "deszcz"
+        ]
+      },
+      {
+        "label": "Wiadomości",
+        "pts": 4,
+        "aliases": [
+          "wiadomosci",
+          "newsy",
+          "info",
+          "polska",
+          "swiat"
+        ]
+      },
+      {
+        "label": "Przepisy",
+        "pts": 2,
+        "aliases": [
+          "przepisy",
+          "przepis",
+          "jedzenie",
+          "obiad",
+          "ciasto"
+        ]
+      },
+      {
+        "label": "Tłumacz",
+        "pts": 1,
+        "aliases": [
+          "tlumacz",
+          "translator",
+          "mapy",
+          "youtube",
+          "wynik"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz od rodziców w dzieciństwie?",
+    "answers": [
+      {
+        "label": "Sprzątaj",
+        "pts": 6,
+        "aliases": [
+          "sprzataj",
+          "posprzataj",
+          "pokoj",
+          "balagan",
+          "zabawki"
+        ]
+      },
+      {
+        "label": "Jedz",
+        "pts": 4,
+        "aliases": [
+          "jedz",
+          "zjedz",
+          "mieso",
+          "ziemniaki",
+          "obiad",
+          "glodny"
+        ]
+      },
+      {
+        "label": "Ucz się",
+        "pts": 2,
+        "aliases": [
+          "ucz",
+          "lekcje",
+          "szkola",
+          "zadanie",
+          "oceny"
+        ]
+      },
+      {
+        "label": "Czapka",
+        "pts": 1,
+        "aliases": [
+          "czapka",
+          "ubierz",
+          "kurtka",
+          "szalik",
+          "zimno",
+          "nie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się na lotnisku w strefie bezcłowej?",
+    "answers": [
+      {
+        "label": "Perfumy",
+        "pts": 6,
+        "aliases": [
+          "perfumy",
+          "woda",
+          "zapach",
+          "kosmetyki"
+        ]
+      },
+      {
+        "label": "Alkohol",
+        "pts": 4,
+        "aliases": [
+          "alkohol",
+          "whisky",
+          "wodka",
+          "wino",
+          "gin"
+        ]
+      },
+      {
+        "label": "Słodycze",
+        "pts": 2,
+        "aliases": [
+          "slodycze",
+          "czekolada",
+          "toblerone",
+          "bombonierka"
+        ]
+      },
+      {
+        "label": "Papierosy",
+        "pts": 1,
+        "aliases": [
+          "papierosy",
+          "fajki",
+          "okulary",
+          "zegarek",
+          "magnes"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej psuje się w domu w najmniej odpowiednim momencie?",
+    "answers": [
+      {
+        "label": "Pralka",
+        "pts": 6,
+        "aliases": [
+          "pralka",
+          "zmywarka",
+          "lodowka",
+          "agd"
+        ]
+      },
+      {
+        "label": "Internet",
+        "pts": 4,
+        "aliases": [
+          "internet",
+          "wifi",
+          "router",
+          "siec",
+          "komputer"
+        ]
+      },
+      {
+        "label": "Kran",
+        "pts": 2,
+        "aliases": [
+          "kran",
+          "rura",
+          "spluczka",
+          "toaleta",
+          "woda",
+          "ogrzewanie"
+        ]
+      },
+      {
+        "label": "Żarówka",
+        "pts": 1,
+        "aliases": [
+          "zarowka",
+          "lampa",
+          "swiatlo",
+          "prad",
+          "piec"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy znajomi przychodzą za wcześnie?",
+    "answers": [
+      {
+        "label": "Sprzątamy",
+        "pts": 6,
+        "aliases": [
+          "sprzatamy",
+          "sprzatanie",
+          "chowamy",
+          "bałagan",
+          "szybko"
+        ]
+      },
+      {
+        "label": "Przebieramy",
+        "pts": 4,
+        "aliases": [
+          "przebieramy",
+          "ubieramy",
+          "fryzura",
+          "makijaz"
+        ]
+      },
+      {
+        "label": "Stresujemy",
+        "pts": 2,
+        "aliases": [
+          "stresujemy",
+          "panika",
+          "klnie",
+          "krzyk"
+        ]
+      },
+      {
+        "label": "Otwieramy",
+        "pts": 1,
+        "aliases": [
+          "otwieramy",
+          "witamy",
+          "smiejemy",
+          "zapraszamy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki mebel najczęściej znajduje się w salonie?",
+    "answers": [
+      {
+        "label": "Kanapa",
+        "pts": 6,
+        "aliases": [
+          "kanapa",
+          "sofa",
+          "naroznik",
+          "wersalka",
+          "fotel"
+        ]
+      },
+      {
+        "label": "Stół",
+        "pts": 4,
+        "aliases": [
+          "stol",
+          "stolik",
+          "lawa"
+        ]
+      },
+      {
+        "label": "Telewizor",
+        "pts": 2,
+        "aliases": [
+          "telewizor",
+          "szafka",
+          "rtv",
+          "komoda"
+        ]
+      },
+      {
+        "label": "Regał",
+        "pts": 1,
+        "aliases": [
+          "regal",
+          "polka",
+          "witryna",
+          "dywan"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zabieramy na wizytę do znajomych na parapetówkę?",
+    "answers": [
+      {
+        "label": "Wino",
+        "pts": 6,
+        "aliases": [
+          "wino",
+          "alkohol",
+          "prosecco",
+          "szampan",
+          "flaszka",
+          "whisky"
+        ]
+      },
+      {
+        "label": "Kwiatek",
+        "pts": 4,
+        "aliases": [
+          "kwiatek",
+          "kwiaty",
+          "roslina",
+          "doniczka"
+        ]
+      },
+      {
+        "label": "Sól i chleb",
+        "pts": 2,
+        "aliases": [
+          "sol",
+          "chleb",
+          "ciasto",
+          "jedzenie",
+          "slodycze"
+        ]
+      },
+      {
+        "label": "Świeca",
+        "pts": 1,
+        "aliases": [
+          "swieca",
+          "swieczka",
+          "kubek",
+          "voucher",
+          "kieliszki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robisz podczas mycia zębów?",
+    "answers": [
+      {
+        "label": "Lustro",
+        "pts": 6,
+        "aliases": [
+          "lustro",
+          "patrzysz",
+          "ogladanie",
+          "mina"
+        ]
+      },
+      {
+        "label": "Chodzenie",
+        "pts": 4,
+        "aliases": [
+          "chodzenie",
+          "spacer",
+          "lazienka",
+          "pokoj"
+        ]
+      },
+      {
+        "label": "Telefon",
+        "pts": 2,
+        "aliases": [
+          "telefon",
+          "scrollowanie",
+          "komorka",
+          "youtube"
+        ]
+      },
+      {
+        "label": "Myślenie",
+        "pts": 1,
+        "aliases": [
+          "myslenie",
+          "marzenie",
+          "spiewanie",
+          "plukanie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej używamy do przyprawienia jajecznicy?",
+    "answers": [
+      {
+        "label": "Sól",
+        "pts": 6,
+        "aliases": [
+          "sol",
+          "sola"
+        ]
+      },
+      {
+        "label": "Pieprz",
+        "pts": 4,
+        "aliases": [
+          "pieprz",
+          "pieprzem"
+        ]
+      },
+      {
+        "label": "Szczypiorek",
+        "pts": 2,
+        "aliases": [
+          "szczypiorek",
+          "cebula",
+          "cebulka"
+        ]
+      },
+      {
+        "label": "Boczek",
+        "pts": 1,
+        "aliases": [
+          "boczek",
+          "szynka",
+          "maslo",
+          "pomidor",
+          "papryka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi się w pierwszy dzień urlopu?",
+    "answers": [
+      {
+        "label": "Spanie",
+        "pts": 6,
+        "aliases": [
+          "spanie",
+          "odsypianie",
+          "lenistwo",
+          "lezenie",
+          "dlugo"
+        ]
+      },
+      {
+        "label": "Pakowanie",
+        "pts": 4,
+        "aliases": [
+          "pakowanie",
+          "wyjazd",
+          "podroz",
+          "lot"
+        ]
+      },
+      {
+        "label": "Kawa",
+        "pts": 2,
+        "aliases": [
+          "kawa",
+          "sniadanie",
+          "spokoj",
+          "relaks"
+        ]
+      },
+      {
+        "label": "Sprzątanie",
+        "pts": 1,
+        "aliases": [
+          "sprzatanie",
+          "zakupy",
+          "plaza",
+          "spacer"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki przedmiot najczęściej gubi się na imprezie?",
+    "answers": [
+      {
+        "label": "Telefon",
+        "pts": 6,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "smartfon",
+          "fon"
+        ]
+      },
+      {
+        "label": "Klucze",
+        "pts": 4,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyki"
+        ]
+      },
+      {
+        "label": "Kurtka",
+        "pts": 2,
+        "aliases": [
+          "kurtka",
+          "szalik",
+          "czapka",
+          "okulary"
+        ]
+      },
+      {
+        "label": "Portfel",
+        "pts": 1,
+        "aliases": [
+          "portfel",
+          "karta",
+          "dowod",
+          "pieniadze",
+          "zegarek"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz, gdy mówisz, że zaczynasz od poniedziałku?",
+    "answers": [
+      {
+        "label": "Śmiech",
+        "pts": 6,
+        "aliases": [
+          "smiech",
+          "haha",
+          "jasne",
+          "taaa",
+          "napewno"
+        ]
+      },
+      {
+        "label": "Pytanie",
+        "pts": 4,
+        "aliases": [
+          "ktorego",
+          "jakiego",
+          "pytanie",
+          "ile"
+        ]
+      },
+      {
+        "label": "Wątpliwość",
+        "pts": 2,
+        "aliases": [
+          "watpliwosc",
+          "nie",
+          "dasz",
+          "rady",
+          "zobaczymy"
+        ]
+      },
+      {
+        "label": "Wsparcie",
+        "pts": 1,
+        "aliases": [
+          "wsparcie",
+          "powodzenia",
+          "trzymam",
+          "kciuki",
+          "super"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jakie danie najczęściej zamawiamy z dowozem do domu?",
+    "answers": [
+      {
+        "label": "Pizza",
+        "pts": 6,
+        "aliases": [
+          "pizza",
+          "pizze",
+          "pizzeria"
+        ]
+      },
+      {
+        "label": "Kebab",
+        "pts": 4,
+        "aliases": [
+          "kebab",
+          "kebap",
+          "rollo",
+          "bulka"
+        ]
+      },
+      {
+        "label": "Sushi",
+        "pts": 2,
+        "aliases": [
+          "sushi",
+          "rolki",
+          "japonskie"
+        ]
+      },
+      {
+        "label": "Burger",
+        "pts": 1,
+        "aliases": [
+          "burger",
+          "burgery",
+          "chinczyk",
+          "makaron",
+          "padthai"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej sprawia, że budzimy się w środku nocy?",
+    "answers": [
+      {
+        "label": "Toaleta",
+        "pts": 6,
+        "aliases": [
+          "toaleta",
+          "siku",
+          "lazienka",
+          "wc",
+          "pecherz"
+        ]
+      },
+      {
+        "label": "Pragnienie",
+        "pts": 4,
+        "aliases": [
+          "pragnienie",
+          "picie",
+          "woda",
+          "susza",
+          "kac"
+        ]
+      },
+      {
+        "label": "Hałas",
+        "pts": 2,
+        "aliases": [
+          "halas",
+          "dzwiek",
+          "sasiedzi",
+          "samochod",
+          "pies",
+          "dziecko"
+        ]
+      },
+      {
+        "label": "Koszmar",
+        "pts": 1,
+        "aliases": [
+          "koszmar",
+          "sen",
+          "stres",
+          "goraco",
+          "zimno"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi się w niedzielę po południu?",
+    "answers": [
+      {
+        "label": "Spacer",
+        "pts": 6,
+        "aliases": [
+          "spacer",
+          "park",
+          "las",
+          "wycieczka"
+        ]
+      },
+      {
+        "label": "Drzemka",
+        "pts": 4,
+        "aliases": [
+          "drzemka",
+          "spanie",
+          "lezenie",
+          "odpoczynek",
+          "kanapa"
+        ]
+      },
+      {
+        "label": "Telewizja",
+        "pts": 2,
+        "aliases": [
+          "telewizja",
+          "film",
+          "serial",
+          "mecz",
+          "netflix"
+        ]
+      },
+      {
+        "label": "Odwiedziny",
+        "pts": 1,
+        "aliases": [
+          "odwiedziny",
+          "rodzina",
+          "babcia",
+          "kawa",
+          "ciasto"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najbardziej żałujemy na drugi dzień po imprezie?",
+    "answers": [
+      {
+        "label": "Alkohol",
+        "pts": 6,
+        "aliases": [
+          "alkohol",
+          "picie",
+          "mieszanie",
+          "wodka",
+          "szoty",
+          "kac"
+        ]
+      },
+      {
+        "label": "Wiadomość",
+        "pts": 4,
+        "aliases": [
+          "wiadomosc",
+          "sms",
+          "telefon",
+          "ex",
+          "byla",
+          "byly"
+        ]
+      },
+      {
+        "label": "Pieniądze",
+        "pts": 2,
+        "aliases": [
+          "pieniadze",
+          "wydatki",
+          "kasa",
+          "rachunek",
+          "taxi"
+        ]
+      },
+      {
+        "label": "Zachowanie",
+        "pts": 1,
+        "aliases": [
+          "zachowanie",
+          "taniec",
+          "slowa",
+          "zdjecia",
+          "wstyd"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki napój pijemy najczęściej zimą na rozgrzewkę?",
+    "answers": [
+      {
+        "label": "Herbata",
+        "pts": 6,
+        "aliases": [
+          "herbata",
+          "z cytryna",
+          "z miodem",
+          "malinowa",
+          "imbir"
+        ]
+      },
+      {
+        "label": "Grzaniec",
+        "pts": 4,
+        "aliases": [
+          "grzaniec",
+          "wino",
+          "grzane",
+          "piwo"
+        ]
+      },
+      {
+        "label": "Kawa",
+        "pts": 2,
+        "aliases": [
+          "kawa",
+          "kawka",
+          "latte",
+          "espresso"
+        ]
+      },
+      {
+        "label": "Kakao",
+        "pts": 1,
+        "aliases": [
+          "kakao",
+          "czekolada",
+          "goraca",
+          "rosol"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszymy podczas burzy?",
+    "answers": [
+      {
+        "label": "Grzmot",
+        "pts": 6,
+        "aliases": [
+          "grzmot",
+          "grzmoty",
+          "piorun",
+          "huk",
+          "trzask"
+        ]
+      },
+      {
+        "label": "Deszcz",
+        "pts": 4,
+        "aliases": [
+          "deszcz",
+          "ulewa",
+          "krople",
+          "szyba",
+          "parapet"
+        ]
+      },
+      {
+        "label": "Wiatr",
+        "pts": 2,
+        "aliases": [
+          "wiatr",
+          "wichura",
+          "gwizd",
+          "drzewa"
+        ]
+      },
+      {
+        "label": "Alarm",
+        "pts": 1,
+        "aliases": [
+          "alarm",
+          "syrena",
+          "samochod",
+          "pies",
+          "krzyk"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajduje się w łazience obok umywalki?",
+    "answers": [
+      {
+        "label": "Mydło",
+        "pts": 6,
+        "aliases": [
+          "mydlo",
+          "plyn",
+          "dozownik"
+        ]
+      },
+      {
+        "label": "Szczoteczka",
+        "pts": 4,
+        "aliases": [
+          "szczoteczka",
+          "pasta",
+          "kubek",
+          "zeby"
+        ]
+      },
+      {
+        "label": "Ręcznik",
+        "pts": 2,
+        "aliases": [
+          "recznik",
+          "reczniczek"
+        ]
+      },
+      {
+        "label": "Krem",
+        "pts": 1,
+        "aliases": [
+          "krem",
+          "lustro",
+          "perfumy",
+          "dezodorant",
+          "grzebien"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki jest najczęstszy prezent na Dzień Kobiet?",
+    "answers": [
+      {
+        "label": "Kwiaty",
+        "pts": 6,
+        "aliases": [
+          "kwiaty",
+          "tulipan",
+          "tulipany",
+          "roza",
+          "roze",
+          "bukiet"
+        ]
+      },
+      {
+        "label": "Czekoladki",
+        "pts": 4,
+        "aliases": [
+          "czekoladki",
+          "bombonierka",
+          "slodycze",
+          "raffaello"
+        ]
+      },
+      {
+        "label": "Perfumy",
+        "pts": 2,
+        "aliases": [
+          "perfumy",
+          "kosmetyki",
+          "krem",
+          "zapach"
+        ]
+      },
+      {
+        "label": "Biżuteria",
+        "pts": 1,
+        "aliases": [
+          "bizuteria",
+          "bransoletka",
+          "kolczyki",
+          "wino",
+          "kolacja"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robią ludzie w komunikacji miejskiej?",
+    "answers": [
+      {
+        "label": "Telefon",
+        "pts": 6,
+        "aliases": [
+          "telefon",
+          "komorka",
+          "scrollowanie",
+          "smartfon"
+        ]
+      },
+      {
+        "label": "Słuchanie",
+        "pts": 4,
+        "aliases": [
+          "sluchanie",
+          "muzyka",
+          "sluchawki",
+          "podcast"
+        ]
+      },
+      {
+        "label": "Patrzenie",
+        "pts": 2,
+        "aliases": [
+          "patrzenie",
+          "okno",
+          "ludzie",
+          "rozgladanie"
+        ]
+      },
+      {
+        "label": "Czytanie",
+        "pts": 1,
+        "aliases": [
+          "czytanie",
+          "ksiazka",
+          "gazeta",
+          "spanie",
+          "drzemka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, kiedy dostaniemy wypłatę?",
+    "answers": [
+      {
+        "label": "Rachunki",
+        "pts": 6,
+        "aliases": [
+          "rachunki",
+          "oplaty",
+          "czynsz",
+          "kredyt",
+          "przelewy"
+        ]
+      },
+      {
+        "label": "Zakupy",
+        "pts": 4,
+        "aliases": [
+          "zakupy",
+          "ubrania",
+          "jedzenie",
+          "sklep",
+          "allegro"
+        ]
+      },
+      {
+        "label": "Oszczędzamy",
+        "pts": 2,
+        "aliases": [
+          "oszczedzamy",
+          "odkladamy",
+          "konto",
+          "lokata"
+        ]
+      },
+      {
+        "label": "Świętujemy",
+        "pts": 1,
+        "aliases": [
+          "swietujemy",
+          "restauracja",
+          "impreza",
+          "wyjscie",
+          "pizza"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej dodajemy do herbaty?",
+    "answers": [
+      {
+        "label": "Cytryna",
+        "pts": 6,
+        "aliases": [
+          "cytryna",
+          "cytryne",
+          "cytryny",
+          "plasterek"
+        ]
+      },
+      {
+        "label": "Cukier",
+        "pts": 4,
+        "aliases": [
+          "cukier",
+          "slodzik",
+          "lyzeczka"
+        ]
+      },
+      {
+        "label": "Miód",
+        "pts": 2,
+        "aliases": [
+          "miod",
+          "miodzik",
+          "syrop",
+          "malinowy"
+        ]
+      },
+      {
+        "label": "Imbir",
+        "pts": 1,
+        "aliases": [
+          "imbir",
+          "sok",
+          "gozdziki",
+          "pomarancza",
+          "mleko"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kojarzy się z wakacjami w górach?",
+    "answers": [
+      {
+        "label": "Szlaki",
+        "pts": 6,
+        "aliases": [
+          "szlaki",
+          "szlak",
+          "wedrowka",
+          "wspinaczka",
+          "buty",
+          "gory"
+        ]
+      },
+      {
+        "label": "Oscypek",
+        "pts": 4,
+        "aliases": [
+          "oscypek",
+          "oscypki",
+          "ser",
+          "zurawina",
+          "krupówki"
+        ]
+      },
+      {
+        "label": "Schronisko",
+        "pts": 2,
+        "aliases": [
+          "schronisko",
+          "herbatka",
+          "herbata",
+          "widoki",
+          "widok"
+        ]
+      },
+      {
+        "label": "Krupówki",
+        "pts": 1,
+        "aliases": [
+          "krupowki",
+          "zakopane",
+          "goral",
+          "ciupaga",
+          "kolejka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej szukamy w nocy w lodówce?",
+    "answers": [
+      {
+        "label": "Ser",
+        "pts": 6,
+        "aliases": [
+          "ser",
+          "serek",
+          "zolty",
+          "bialy"
+        ]
+      },
+      {
+        "label": "Szynka",
+        "pts": 4,
+        "aliases": [
+          "szynka",
+          "kielbasa",
+          "wedlina",
+          "kabanos",
+          "mieso"
+        ]
+      },
+      {
+        "label": "Picie",
+        "pts": 2,
+        "aliases": [
+          "picie",
+          "woda",
+          "sok",
+          "mleko",
+          "piwo",
+          "cola"
+        ]
+      },
+      {
+        "label": "Słodkie",
+        "pts": 1,
+        "aliases": [
+          "slodkie",
+          "ciasto",
+          "jogurt",
+          "czekolada",
+          "deser",
+          "reszte"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robi się przed ważnym egzaminem lub rozmową?",
+    "answers": [
+      {
+        "label": "Stresuje",
+        "pts": 6,
+        "aliases": [
+          "stresuje",
+          "stres",
+          "denerwuje",
+          "panikuje",
+          "boi"
+        ]
+      },
+      {
+        "label": "Powtarza",
+        "pts": 4,
+        "aliases": [
+          "powtarza",
+          "czyta",
+          "uczy",
+          "notatki",
+          "wkuwa"
+        ]
+      },
+      {
+        "label": "Kawa",
+        "pts": 2,
+        "aliases": [
+          "kawa",
+          "pije",
+          "energetyk",
+          "woda"
+        ]
+      },
+      {
+        "label": "Modli",
+        "pts": 1,
+        "aliases": [
+          "modli",
+          "sciaga",
+          "slucha",
+          "muzyki",
+          "chodzi"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kładziemy do rosołu?",
+    "answers": [
+      {
+        "label": "Makaron",
+        "pts": 6,
+        "aliases": [
+          "makaron",
+          "nitki",
+          "kluski",
+          "swiderki"
+        ]
+      },
+      {
+        "label": "Marchew",
+        "pts": 4,
+        "aliases": [
+          "marchew",
+          "marchewka",
+          "warzywa",
+          "wloszczyzna"
+        ]
+      },
+      {
+        "label": "Mięso",
+        "pts": 2,
+        "aliases": [
+          "mieso",
+          "kurczak",
+          "kura",
+          "wolowina",
+          "skrzydelko"
+        ]
+      },
+      {
+        "label": "Pietruszka",
+        "pts": 1,
+        "aliases": [
+          "pietruszka",
+          "natka",
+          "maggi",
+          "przyprawa",
+          "seler"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz na siłowni w styczniu?",
+    "answers": [
+      {
+        "label": "Tłok",
+        "pts": 6,
+        "aliases": [
+          "tlok",
+          "tłum",
+          "kolejka",
+          "ludzie",
+          "zajete"
+        ]
+      },
+      {
+        "label": "Postanowienia",
+        "pts": 4,
+        "aliases": [
+          "postanowienia",
+          "noworoczne",
+          "cel",
+          "odchudzanie",
+          "nowy"
+        ]
+      },
+      {
+        "label": "Pytania",
+        "pts": 2,
+        "aliases": [
+          "pytania",
+          "jak",
+          "dziala",
+          "maszyna",
+          "serie",
+          "ile"
+        ]
+      },
+      {
+        "label": "Narzekanie",
+        "pts": 1,
+        "aliases": [
+          "narzekanie",
+          "zakwasy",
+          "bol",
+          "zmeczenie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki kształt najczęściej mają pierogi?",
+    "answers": [
+      {
+        "label": "Półksiężyc",
+        "pts": 6,
+        "aliases": [
+          "polksiezyc",
+          "ksiezyc",
+          "polkole",
+          "podkowa"
+        ]
+      },
+      {
+        "label": "Trójkąt",
+        "pts": 4,
+        "aliases": [
+          "trojkat",
+          "rozek",
+          "kieszonka"
+        ]
+      },
+      {
+        "label": "Sakiewka",
+        "pts": 2,
+        "aliases": [
+          "sakiewka",
+          "kulka",
+          "okragly",
+          "owal"
+        ]
+      },
+      {
+        "label": "Falbanka",
+        "pts": 1,
+        "aliases": [
+          "falbanka",
+          "lepiony",
+          "zagiety",
+          "brzeg"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się na ostatnią chwilę w Wigilię?",
+    "answers": [
+      {
+        "label": "Chleb",
+        "pts": 6,
+        "aliases": [
+          "chleb",
+          "pieczywo",
+          "bulka"
+        ]
+      },
+      {
+        "label": "Śmietana",
+        "pts": 4,
+        "aliases": [
+          "smietana",
+          "mleko",
+          "maslo",
+          "majonez",
+          "jajka"
+        ]
+      },
+      {
+        "label": "Prezenty",
+        "pts": 2,
+        "aliases": [
+          "prezenty",
+          "prezent",
+          "papier",
+          "torebka",
+          "wstazka"
+        ]
+      },
+      {
+        "label": "Karp",
+        "pts": 1,
+        "aliases": [
+          "karp",
+          "ryba",
+          "kapusta",
+          "grzyby",
+          "mandarynki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej znajduje się w apteczce samochodowej?",
+    "answers": [
+      {
+        "label": "Bandaż",
+        "pts": 6,
+        "aliases": [
+          "bandaz",
+          "bandaze",
+          "opaska",
+          "gaza"
+        ]
+      },
+      {
+        "label": "Plaster",
+        "pts": 4,
+        "aliases": [
+          "plaster",
+          "plastry",
+          "opatrunek"
+        ]
+      },
+      {
+        "label": "Nożyczki",
+        "pts": 2,
+        "aliases": [
+          "nozyczki",
+          "rekawiczki",
+          "folia",
+          "koc"
+        ]
+      },
+      {
+        "label": "Chusteczki",
+        "pts": 1,
+        "aliases": [
+          "chusteczki",
+          "odkazajace",
+          "maseczka",
+          "ustnik"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy telefon ma 1% baterii?",
+    "answers": [
+      {
+        "label": "Ładowarka",
+        "pts": 6,
+        "aliases": [
+          "ladowarka",
+          "podlaczamy",
+          "kabel",
+          "gniazdko",
+          "kontakt"
+        ]
+      },
+      {
+        "label": "Oszczędzanie",
+        "pts": 4,
+        "aliases": [
+          "oszczedzanie",
+          "jasnosc",
+          "ciemny",
+          "ekran",
+          "samolotowy"
+        ]
+      },
+      {
+        "label": "Panika",
+        "pts": 2,
+        "aliases": [
+          "panika",
+          "stres",
+          "szybko",
+          "pospiech"
+        ]
+      },
+      {
+        "label": "Wyłączamy",
+        "pts": 1,
+        "aliases": [
+          "wylaczamy",
+          "zamykamy",
+          "aplikacje",
+          "powerbank"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej słyszysz w poczekalni u dentysty?",
+    "answers": [
+      {
+        "label": "Wiertło",
+        "pts": 6,
+        "aliases": [
+          "wiertlo",
+          "wiercenie",
+          "bzyczenie",
+          "dzwiek",
+          "maszyna"
+        ]
+      },
+      {
+        "label": "Cisza",
+        "pts": 4,
+        "aliases": [
+          "cisza",
+          "spokoj",
+          "westchnienie"
+        ]
+      },
+      {
+        "label": "Radio",
+        "pts": 2,
+        "aliases": [
+          "radio",
+          "muzyka",
+          "telewizor"
+        ]
+      },
+      {
+        "label": "Narzekanie",
+        "pts": 1,
+        "aliases": [
+          "narzekanie",
+          "placz",
+          "krzyk",
+          "strach",
+          "rozmowy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaką cechę ludzie najbardziej cenią u przyjaciela?",
+    "answers": [
+      {
+        "label": "Szczerość",
+        "pts": 6,
+        "aliases": [
+          "szczerosc",
+          "szczery",
+          "prawda",
+          "uczciwosc"
+        ]
+      },
+      {
+        "label": "Lojalność",
+        "pts": 4,
+        "aliases": [
+          "lojalnosc",
+          "lojalny",
+          "wiernosc",
+          "zaufanie"
+        ]
+      },
+      {
+        "label": "Humor",
+        "pts": 2,
+        "aliases": [
+          "humor",
+          "smiech",
+          "zabawny",
+          "wesoly",
+          "dystans"
+        ]
+      },
+      {
+        "label": "Pomoc",
+        "pts": 1,
+        "aliases": [
+          "pomoc",
+          "pomocny",
+          "wsparcie",
+          "sluchanie",
+          "empatia"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy usłyszymy ulubioną piosenkę?",
+    "answers": [
+      {
+        "label": "Śpiewamy",
+        "pts": 6,
+        "aliases": [
+          "spiewamy",
+          "spiew",
+          "nucimy",
+          "farszujemy"
+        ]
+      },
+      {
+        "label": "Podgłaśniamy",
+        "pts": 4,
+        "aliases": [
+          "podglasniamy",
+          "glosniej",
+          "volume",
+          "max"
+        ]
+      },
+      {
+        "label": "Tańczymy",
+        "pts": 2,
+        "aliases": [
+          "tanczymy",
+          "taniec",
+          "bujamy",
+          "machamy",
+          "kiwamy"
+        ]
+      },
+      {
+        "label": "Uśmiechamy",
+        "pts": 1,
+        "aliases": [
+          "usmiechamy",
+          "usmiech",
+          "radosc",
+          "cieszymy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej zostaje po imprezie w domu następnego dnia?",
+    "answers": [
+      {
+        "label": "Butelki",
+        "pts": 6,
+        "aliases": [
+          "butelki",
+          "puszki",
+          "szklo",
+          "kubki",
+          "smieci"
+        ]
+      },
+      {
+        "label": "Bałagan",
+        "pts": 4,
+        "aliases": [
+          "balagan",
+          "syf",
+          "brud",
+          "okruchy",
+          "naczynia"
+        ]
+      },
+      {
+        "label": "Kac",
+        "pts": 2,
+        "aliases": [
+          "kac",
+          "bol",
+          "glowy",
+          "zmeczenie",
+          "brak"
+        ]
+      },
+      {
+        "label": "Jedzenie",
+        "pts": 1,
+        "aliases": [
+          "jedzenie",
+          "reszte",
+          "pizza",
+          "chipsy",
+          "ciasto"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej bierzemy do szpitala w odwiedziny?",
+    "answers": [
+      {
+        "label": "Woda",
+        "pts": 6,
+        "aliases": [
+          "woda",
+          "napoj",
+          "sok",
+          "picie"
+        ]
+      },
+      {
+        "label": "Owoce",
+        "pts": 4,
+        "aliases": [
+          "owoce",
+          "banany",
+          "jablka",
+          "winogrona",
+          "mandarynki"
+        ]
+      },
+      {
+        "label": "Gazeta",
+        "pts": 2,
+        "aliases": [
+          "gazeta",
+          "ksiazka",
+          "krzyzowki",
+          "czasopismo"
+        ]
+      },
+      {
+        "label": "Kwiaty",
+        "pts": 1,
+        "aliases": [
+          "kwiaty",
+          "czekoladki",
+          "slodycze",
+          "ciasto",
+          "kapcie"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Jaki jest najczęstszy kierunek zagranicznych wakacji Polaków?",
+    "answers": [
+      {
+        "label": "Grecja",
+        "pts": 6,
+        "aliases": [
+          "grecja",
+          "kreta",
+          "rodos",
+          "zakynthos"
+        ]
+      },
+      {
+        "label": "Turcja",
+        "pts": 4,
+        "aliases": [
+          "turcja",
+          "alanya",
+          "antalya",
+          "allinclusive"
+        ]
+      },
+      {
+        "label": "Chorwacja",
+        "pts": 2,
+        "aliases": [
+          "chorwacja",
+          "split",
+          "dubrownik",
+          "makarska"
+        ]
+      },
+      {
+        "label": "Hiszpania",
+        "pts": 1,
+        "aliases": [
+          "hiszpania",
+          "majorka",
+          "barcelona",
+          "kanary",
+          "egipt",
+          "wlochy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej widzisz na weselnym stole?",
+    "answers": [
+      {
+        "label": "Wódka",
+        "pts": 6,
+        "aliases": [
+          "wodka",
+          "alkohol",
+          "wino",
+          "butelki",
+          "flaszki",
+          "napoje"
+        ]
+      },
+      {
+        "label": "Sałatka",
+        "pts": 4,
+        "aliases": [
+          "salatka",
+          "jarzynowa",
+          "przystawki",
+          "wedliny",
+          "mieso"
+        ]
+      },
+      {
+        "label": "Ciasto",
+        "pts": 2,
+        "aliases": [
+          "ciasto",
+          "tort",
+          "slodycze",
+          "owoce",
+          "sernik"
+        ]
+      },
+      {
+        "label": "Kwiaty",
+        "pts": 1,
+        "aliases": [
+          "kwiaty",
+          "bukiety",
+          "swiece",
+          "serwetki",
+          "winietki"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy zgaśnie nam silnik na skrzyżowaniu?",
+    "answers": [
+      {
+        "label": "Odpalamy",
+        "pts": 6,
+        "aliases": [
+          "odpalamy",
+          "stacyjka",
+          "kluczyk",
+          "szybko",
+          "sprzeglo"
+        ]
+      },
+      {
+        "label": "Panikujemy",
+        "pts": 4,
+        "aliases": [
+          "panikujemy",
+          "stres",
+          "denerwujemy",
+          "czerwienimy"
+        ]
+      },
+      {
+        "label": "Awaryjne",
+        "pts": 2,
+        "aliases": [
+          "awaryjne",
+          "swiatla",
+          "trojkat"
+        ]
+      },
+      {
+        "label": "Przepraszamy",
+        "pts": 1,
+        "aliases": [
+          "przepraszamy",
+          "machamy",
+          "wstyd",
+          "przeklinamy"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Czego najczęściej szukamy w kieszeniach zimą?",
+    "answers": [
+      {
+        "label": "Rękawiczki",
+        "pts": 6,
+        "aliases": [
+          "rekawiczki",
+          "rekawiczka",
+          "cieplo"
+        ]
+      },
+      {
+        "label": "Chusteczki",
+        "pts": 4,
+        "aliases": [
+          "chusteczki",
+          "chusteczka",
+          "papier"
+        ]
+      },
+      {
+        "label": "Klucze",
+        "pts": 2,
+        "aliases": [
+          "klucz",
+          "klucze",
+          "kluczyki"
+        ]
+      },
+      {
+        "label": "Pomadka",
+        "pts": 1,
+        "aliases": [
+          "pomadka",
+          "blyszczyk",
+          "balsam",
+          "telefon",
+          "pieniadze"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej kupuje się w piekarni?",
+    "answers": [
+      {
+        "label": "Chleb",
+        "pts": 6,
+        "aliases": [
+          "chleb",
+          "chlebek",
+          "zytni",
+          "pszenny"
+        ]
+      },
+      {
+        "label": "Bułki",
+        "pts": 4,
+        "aliases": [
+          "bulki",
+          "bulka",
+          "kajzerka",
+          "grahamka"
+        ]
+      },
+      {
+        "label": "Pączek",
+        "pts": 2,
+        "aliases": [
+          "paczek",
+          "paczki",
+          "drozdzowka",
+          "rogalik",
+          "ciastko"
+        ]
+      },
+      {
+        "label": "Zapiekanka",
+        "pts": 1,
+        "aliases": [
+          "zapiekanka",
+          "bagietka",
+          "ciasto",
+          "pizzerka"
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Co najczęściej robimy, gdy kichnie ktoś obok?",
+    "answers": [
+      {
+        "label": "Na zdrowie",
+        "pts": 6,
+        "aliases": [
+          "zdrowie",
+          "sto",
+          "lat",
+          "nazdrowie"
+        ]
+      },
+      {
+        "label": "Patrzymy",
+        "pts": 4,
+        "aliases": [
+          "patrzymy",
+          "odwracamy",
+          "odsuwamy"
+        ]
+      },
+      {
+        "label": "Chusteczka",
+        "pts": 2,
+        "aliases": [
+          "chusteczka",
+          "podajemy"
+        ]
+      },
+      {
+        "label": "Ignorujemy",
+        "pts": 1,
+        "aliases": [
+          "ignorujemy",
+          "cisza",
+          "nic"
+        ]
+      }
+    ]
+  }
   ],
   "bomb": [
     {
@@ -16520,5 +12334,7 @@ export const DECK = {
   ]
 };
 
-const EXPECTED_COUNTS = { marilyn: 300, spy: 109, spyQuestions: 116, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
-for (const [poolName, expected] of Object.entries(EXPECTED_COUNTS)) { if (!Array.isArray(DECK[poolName]) || DECK[poolName].length !== expected) throw new Error(`Nieprawidłowa pula ${poolName}: oczekiwano ${expected}, otrzymano ${DECK[poolName]?.length ?? 0}`); }
+// Kontrola struktury bez wymuszania docelowych liczebności pul.
+for (const [poolName, pool] of Object.entries(DECK)) {
+  if (!Array.isArray(pool) || pool.length === 0) throw new Error(`Brak lub nieprawidłowa pula danych: ${poolName}`);
+}

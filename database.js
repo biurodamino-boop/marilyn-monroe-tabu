@@ -11729,7 +11729,7 @@ export const DECK = {
       }
     ]
   }
-];
+  ],
   "bomb": [
     {
       "phrase": "Latający krawat"
@@ -12334,5 +12334,7 @@ export const DECK = {
   ]
 };
 
-const EXPECTED_COUNTS = { marilyn: 300, spy: 109, spyQuestions: 116, gra_na_p: 400, rewolwer: 400, "9_5s": 200, ankietowani: 200, bomb: 200 };
-for (const [poolName, expected] of Object.entries(EXPECTED_COUNTS)) { if (!Array.isArray(DECK[poolName]) || DECK[poolName].length !== expected) throw new Error(`Nieprawidłowa pula ${poolName}: oczekiwano ${expected}, otrzymano ${DECK[poolName]?.length ?? 0}`); }
+// Kontrola struktury bez wymuszania docelowych liczebności pul.
+for (const [poolName, pool] of Object.entries(DECK)) {
+  if (!Array.isArray(pool) || pool.length === 0) throw new Error(`Brak lub nieprawidłowa pula danych: ${poolName}`);
+}

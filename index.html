@@ -960,6 +960,47 @@
     .tv-stage-progress span { height:5px; border-radius:8px; flex:1; background:rgba(255,255,255,.13); }
     .tv-stage-progress span.active { background:linear-gradient(90deg,#e51c23,#ffcf4a); box-shadow:0 0 12px rgba(255,179,0,.45); }
 
+
+    /* Nowa, spójna oprawa studia – zachowuje czerwono-złotą identyfikację */
+    body:before, body:after { content:""; position:fixed; z-index:-1; pointer-events:none; border-radius:50%; filter:blur(2px); }
+    body:before { width:42vw;height:42vw;min-width:280px;min-height:280px;left:-18vw;top:8vh;background:radial-gradient(circle,rgba(229,28,35,.12),transparent 68%);animation:ambientDrift 18s ease-in-out infinite alternate; }
+    body:after { width:48vw;height:48vw;min-width:300px;min-height:300px;right:-20vw;bottom:-12vh;background:radial-gradient(circle,rgba(255,179,0,.10),transparent 68%);animation:ambientDrift 22s ease-in-out infinite alternate-reverse; }
+    @keyframes ambientDrift { from{transform:translate3d(0,0,0) scale(.92)} to{transform:translate3d(5vw,3vh,0) scale(1.12)} }
+    .brand-hero .logo-disc { animation:logoArrival 1.5s cubic-bezier(.2,.8,.2,1) both, logoBreath 5s ease-in-out 1.5s infinite; }
+    @keyframes logoArrival { 0%{opacity:0;transform:scale(.82);filter:brightness(.5)} 65%{opacity:1;transform:scale(1.035);filter:brightness(1.45)} 100%{opacity:1;transform:scale(1);filter:brightness(1)} }
+    @keyframes logoBreath { 0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.06),0 18px 42px rgba(0,0,0,.78),0 0 36px rgba(255,179,0,.16)} 50%{box-shadow:0 0 0 2px rgba(255,255,255,.1),0 18px 42px rgba(0,0,0,.78),0 0 54px rgba(255,179,0,.34)} }
+    .tv-banner { position:relative; overflow:hidden; isolation:isolate; }
+    .tv-banner:after { content:"";position:absolute;inset:-100% -30%;z-index:-1;background:linear-gradient(110deg,transparent 42%,rgba(255,255,255,.10) 50%,transparent 58%);transform:translateX(-60%);animation:bannerSweep 8s ease-in-out infinite; }
+    @keyframes bannerSweep { 0%,35%{transform:translateX(-60%)} 75%,100%{transform:translateX(60%)} }
+    .tv-presenter { display:flex;align-items:center;gap:14px;padding:13px 15px;margin:0 0 14px;border:1px solid rgba(255,179,0,.42);border-radius:18px;background:linear-gradient(115deg,rgba(55,20,23,.96),rgba(17,11,13,.96));box-shadow:0 10px 28px rgba(0,0,0,.24); }
+    .tv-presenter-face { flex:0 0 68px;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:39px;background:radial-gradient(circle at 35% 25%,#ffe0b5,#c98248 62%,#542b25);border:3px solid #ffbd35;box-shadow:0 0 20px rgba(255,179,0,.22);animation:presenterIdle 3.2s ease-in-out infinite; }
+    @keyframes presenterIdle { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-4px) rotate(2deg)} }
+    .tv-presenter-copy { min-width:0;flex:1; }
+    .tv-presenter-name { color:#ffd166;font-size:11px;font-weight:950;letter-spacing:.13em;text-transform:uppercase;margin-bottom:4px; }
+    .tv-presenter-line { font-size:clamp(12px,1.8vw,15px);line-height:1.45;font-weight:750;color:#fff9f0; }
+    .tv-human-avatars { display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px; }
+    .tv-human-avatar { display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:rgba(255,255,255,.055);font-size:11px;font-weight:850; }
+    .tv-human-avatar .face { font-size:25px;filter:drop-shadow(0 2px 3px #000); }
+    .tv-human-avatar.is-hot { border-color:#ffbd35;box-shadow:0 0 18px rgba(255,179,0,.24);animation:avatarPop .55s ease; }
+    @keyframes avatarPop { 0%{transform:scale(.92)} 65%{transform:scale(1.08)} 100%{transform:scale(1)} }
+    .tv-score-count { display:inline-block;min-width:28px;text-align:right;font-variant-numeric:tabular-nums;animation:scorePop .42s ease; }
+    @keyframes scorePop { 0%{transform:scale(1);color:#fff} 45%{transform:scale(1.28);color:#fff0a6;text-shadow:0 0 14px #ffb300} 100%{transform:scale(1);color:#ffd166} }
+    .tv-finalist-reveal { border:1px solid rgba(255,190,50,.6);background:radial-gradient(ellipse at 50% 0,rgba(255,179,0,.25),transparent 70%),linear-gradient(140deg,rgba(56,22,18,.98),rgba(12,7,9,.98));padding:20px;border-radius:20px;text-align:center;animation:finalReveal .9s ease both; }
+    @keyframes finalReveal { from{opacity:0;transform:translateY(18px) scale(.97);filter:brightness(.6)} to{opacity:1;transform:none;filter:brightness(1)} }
+    .tv-finalist-pair { display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px 0; }
+    .tv-finalist-card { min-width:145px;padding:15px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,193,7,.35); }
+    .tv-finalist-card .face { display:block;font-size:43px;margin-bottom:5px; }
+    .tv-countdown-overlay { position:fixed;inset:0;z-index:200;background:rgba(8,5,7,.94);display:grid;place-items:center;text-align:center;backdrop-filter:blur(12px); }
+    .tv-countdown-number { font-family:'Anton','Bebas Neue',sans-serif;font-size:min(42vw,220px);line-height:1;color:#ffd166;text-shadow:0 0 35px rgba(255,179,0,.6);animation:countPulse .8s ease-in-out infinite alternate; }
+    @keyframes countPulse { from{transform:scale(.92);opacity:.75} to{transform:scale(1.06);opacity:1} }
+    .game-rules-panel { margin:12px 0 16px;padding:14px;text-align:left;border:1px solid var(--border-strong);border-radius:16px;background:linear-gradient(145deg,rgba(255,179,0,.09),rgba(24,15,18,.9)); }
+    .game-rules-panel h3 { margin:0 0 8px;color:var(--accent-gold);font-size:16px; }
+    .game-rules-panel p { margin:7px 0;color:var(--muted);font-size:12px;line-height:1.55; }
+    .game-rules-panel .rules-step { padding:8px 0;border-top:1px solid var(--border); }
+    .game-rules-panel strong { color:var(--text); }
+    .rules-toggle { margin:0 0 12px; }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+
   </style>
 </head>
 <body data-theme="original">
@@ -1014,6 +1055,17 @@
       { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "4×N tur po 10s • min. 2 odp.", icon: "⏱️", rules: "4×N tur po 10s. Podaj min. 2 poprawne odpowiedzi (1 pkt każda), oznacz +/- i zatwierdź głosowaniem." },
       { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 tury • 6-4-2-1 pkt", icon: "📊", rules: "4 tury przez wszystkie drużyny. Punkty: 6, 4, 2, 1 pkt za trafione odpowiedzi z ankiety." }
     ];
+
+    const GAME_RULES = {
+      marilyn: { intro:"Drużyny na zmianę opisują znaną osobę tak, aby partner odgadł jej imię i nazwisko.", steps:["Podzielcie się na 2–6 drużyn po dwie osoby. W każdej turze jedna osoba podpowiada, a druga zgaduje.","Po rozpoczęciu tury na ekranie pojawia się postać. Podpowiadający opisuje ją własnymi słowami, ale nie może używać trzech zakazanych słów widocznych na ekranie ani części hasła.","Na odgadnięcie kolejnych haseł macie 60 sekund. Po zakończeniu tury role A/B zmieniają się zgodnie z kolejką gry.","Za poprawne odgadnięcie drużyna otrzymuje 2 punkty. Za błąd lub pominięcie traci 1 punkt.","Gra kończy się po wykonaniu wszystkich zaplanowanych tur. Wygrywa drużyna z największą liczbą punktów."], note:"W trybie luźnym bez zegara rozgrywka odbywa się bez odliczania; dostępne są przyciski Zgadł / Nie zgadł." },
+      spy: { intro:"Wszyscy poza szpiegiem znają wspólną lokalizację. Pytaniami próbują rozpoznać, kto nie zna miejsca, a szpieg stara się je odkryć.", steps:["Przygotujcie od 2 do 6 drużyn/par i wybierzcie liczbę szpiegów zgodnie z ustawieniami gry. Każdy gracz po kolei, prywatnie, sprawdza swoją rolę.","Osoby, które nie są szpiegami, zobaczą tę samą lokalizację. Szpieg nie poznaje jej i musi słuchać odpowiedzi pozostałych.","W pierwszej rundzie każdy uczestnik otrzymuje własne pytanie. Odpowiada tak, aby wykazać znajomość miejsca, ale nie zdradzić go wprost.","W drugiej rundzie uczestnicy ponownie odpowiadają na kolejne, indywidualne pytania. Nie podpowiadajcie lokalizacji wprost.","Po rundach drużyny wskazują podejrzanego. Za poprawne wskazanie szpiega przyznawane są punkty zależne od liczby szpiegów (2 lub 4). Szpieg może zdobyć punkty, jeśli odgadnie lokalizację.","Po rozstrzygnięciu rundy ujawnijcie role i podliczcie punkty. Zwycięża drużyna z najwyższym wynikiem."], note:"Pytania są przydzielane indywidualnie – nie wszyscy odpowiadają na to samo pytanie." },
+      gra_na_p: { intro:"Jedna osoba naprowadza partnera na hasło, ale wszystkie użyte słowa podpowiedzi muszą zaczynać się na literę P.", steps:["Podzielcie się na drużyny po dwie osoby. W turze jedna osoba widzi hasło, a druga próbuje je odgadnąć.","Podpowiadający może używać wyłącznie słów rozpoczynających się na literę P. Nie wolno wypowiedzieć hasła ani jego oczywistej odmiany.","Każda tura trwa 60 sekund. Po zakończeniu tury następuje zmiana graczy zgodnie z kolejką.","Za odgadnięte hasło drużyna otrzymuje 2 punkty. Za błąd lub pominięcie odejmowany jest 1 punkt.","Po rozegraniu wszystkich tur podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Hasło nie musi zaczynać się na P – na tę literę muszą zaczynać się słowa podpowiedzi." },
+      rewolwer: { intro:"To pojedynek na skojarzenia. Podpowiedź może składać się tylko z jednego słowa, a partner musi odgadnąć wspólne hasło.", steps:["Każda drużyna składa się z dwóch osób: A i B. Na początku osoby A ze wszystkich drużyn widzą to samo hasło.","Osoba A podaje swojej osobie B dokładnie jedno słowo jako podpowiedź. Nie może dodawać gestów, zdań ani kolejnych słów.","Osoba B próbuje odgadnąć hasło. Po poprawnej odpowiedzi drużyna zdobywa 2 punkty.","Po odgadnięciu role się zmieniają: teraz osoby B podpowiadają, a osoby A zgadują kolejne hasło.","Rozgrywka trwa przez przygotowaną pulę haseł/zmian. Wynik końcowy wyłania drużynę z największą liczbą trafień."], note:"Wszystkie drużyny otrzymują w danej turze to samo hasło. Nie ma limitu czasu na pojedynczą podpowiedź." },
+      "9_5s": { intro:"Uczestnik ma 9,5 sekundy, aby podać co najmniej dwie odpowiedzi pasujące do kategorii lub pytania.", steps:["Drużyny grają kolejno. Prowadzący wskazuje osobę odpowiadającą i uruchamia krótką rundę.","Po wyświetleniu zadania gracz ma 9,5 sekundy na podanie minimum dwóch poprawnych odpowiedzi.","Po zakończeniu czasu odpowiedzi są oceniane. Przy każdej zaznacza się, czy jest poprawna, czy błędna.","Każda zaakceptowana odpowiedź daje 1 punkt. Wynik zatwierdza się zgodnie z głosowaniem/obsługą widoczną na ekranie.","Po czterech turach podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Wymagane są co najmniej dwie odpowiedzi. Samo podanie odpowiedzi nie przyznaje punktu – musi zostać uznana za poprawną." },
+      ankietowani: { intro:"Drużyny próbują przewidzieć najczęściej wskazywane odpowiedzi ankietowanych. Liczy się trafienie w odpowiedź z zestawienia.", steps:["Rozgrywka składa się z czterech tur. W każdej turze drużyny odpowiadają na to samo pytanie ankietowe.","Przed odpowiedzią zapoznajcie się z pytaniem. Ustalcie wspólną odpowiedź drużyny i przekażcie ją prowadzącemu.","Prowadzący sprawdza, czy odpowiedź znajduje się na liście wyników ankiety.","Punktacja zależy od pozycji odpowiedzi w zestawieniu: 6 punktów za pierwszą, 4 za drugą, 2 za trzecią i 1 za czwartą.","Po czterech turach zsumujcie punkty. Wygrywa drużyna z największą liczbą punktów."], note:"Liczą się odpowiedzi z ankiety, a nie tylko odpowiedzi, które wydają się logiczne." }
+    };
+
+    const TEAM_FACES = ["🧑🏻‍🚀","👩🏽‍🎤","🧔🏼‍♂️","👩🏻‍🚒","👨🏾‍🍳","👩🏼‍🔬"];
 
     const TEAM_COLORS = [
       { name: "Drużyna 1", dot: "🟡" },
@@ -1638,13 +1690,23 @@
         });
       });
 
-      document.getElementById("openTvShowBtn").addEventListener("click", () => {
-        playTone(640, 0.1);
-        initTvShow();
-        state.screen = "tv_show";
-        render();
+      document.getElementById("openTvShowBtn").addEventListener("click", async () => {
+        const overlay = document.createElement("div");
+        overlay.className = "tv-countdown-overlay";
+        overlay.innerHTML = `<div><div style="color:#fff;font-weight:900;letter-spacing:.2em;">LOSOWANIE KONKURENCJI</div><div class="tv-countdown-number" id="tvCountdownNumber">3</div><div style="color:#ffd166;font-weight:800;">PRZYGOTUJ SIĘ!</div></div>`;
+        document.body.appendChild(overlay);
+        for (const n of [3,2,1]) { const el=document.getElementById("tvCountdownNumber"); if(el) el.textContent=String(n); playTone(540+n*100,0.12); await new Promise(resolve=>setTimeout(resolve,700)); }
+        playTone(980,0.28); overlay.remove();
+        initTvShow(); setHostComment("Witamy w studiu! Trzy konkurencje, wielkie emocje i tylko jedna drużyna na szczycie!");
+        state.screen = "tv_show"; render();
       });
 
+    }
+
+    function renderRulesHtml(game) {
+      const rule = GAME_RULES[game.id];
+      if (!rule) return "";
+      return `<section class="game-rules-panel"><h3>📖 Jak grać – ${game.name}</h3><p>${rule.intro}</p>${rule.steps.map((step,i)=>`<div class="rules-step"><strong>${i+1}. </strong>${step}</div>`).join("")}<p><strong>Ważne:</strong> ${rule.note}</p></section>`;
     }
 
     function renderGameHub(root) {
@@ -1661,7 +1723,9 @@
             GRA ${game.num} • 2–6 PAR
           </div>
           <h1 style="margin:0 0 8px;font-size:28px;font-weight:900;">${game.icon} ${game.name}</h1>
-          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.5;">${game.rules}</p>
+          <p style="margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.5;">${game.rules}</p>
+          <button class="btn-ghost rules-toggle" id="toggleGameRulesBtn" type="button" aria-expanded="false">📖 Przeczytaj zasady przed grą</button>
+          <div id="gameRulesContent" hidden>${renderRulesHtml(game)}</div>
 
           <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA PAR W ROZGRYWCE:</div>
           <div class="flex-row" style="justify-content:center;">${pairBtns}</div>
@@ -1718,6 +1782,14 @@
           <span>${cloudAvailable ? "Chmura Realtime DB aktywna" : "Tryb lokalny"}</span>
         </div>
       `;
+
+      const rulesToggle = document.getElementById("toggleGameRulesBtn");
+      if (rulesToggle) rulesToggle.addEventListener("click", () => {
+        const panel = document.getElementById("gameRulesContent");
+        panel.hidden = !panel.hidden;
+        rulesToggle.setAttribute("aria-expanded", String(!panel.hidden));
+        rulesToggle.textContent = panel.hidden ? "📖 Przeczytaj zasady przed grą" : "▲ Ukryj zasady";
+      });
 
       document.querySelectorAll("[data-local-player]").forEach((input) => {
         input.addEventListener("input", () => { state.localPlayerNames[input.getAttribute("data-local-player")] = input.value; });
@@ -3033,7 +3105,7 @@
         return `
           <div class="score-item ${idx === activeIdx % lg.teams.length ? "active-team" : ""}">
             <span>${t.dot} ${t.name}</span>
-            <span class="score-pts">${t.score}</span>
+            <span class="score-pts tv-score-count">${t.score}</span>
           </div>
         `;
       }).join("");
@@ -3408,7 +3480,8 @@
         bombSecondsLeft: 180,
         bombRunning: false,
         winnerTeamIdx: null,
-        loserTeamIdx: null
+        loserTeamIdx: null,
+        hostComment: "Witamy w studiu! Trzy konkurencje, wielkie emocje i tylko jedna drużyna na szczycie!"
       };
     }
 
@@ -3467,6 +3540,8 @@
       }
       const freshRound = buildFreshGameStart(selected.id, roster.length);
       s.competitionStatus = "active";
+      setHostComment("Startujemy! Pamiętajcie, że pewność siebie jest ważna. Poprawne odpowiedzi też się przydają!");
+      playTone(520,0.12); setTimeout(()=>playTone(680,0.12),140); setTimeout(()=>playTone(860,0.2),280);
       await patchRoomState(room.code, {
         activeGameId: selected.id,
         phase: "playing",
@@ -3497,6 +3572,8 @@
         return { ...tvTeam, score: (Number(tvTeam.score) || 0) + award };
       });
       s.competitionStatus = "completed";
+      setHostComment(chooseHostLine({...s,competitionStatus:"completed"}));
+      playTone(660,0.12); setTimeout(()=>playTone(880,0.22),150);
       await patchRoomState(room.code, {
         activeGameId: null,
         phase: "tv_break",
@@ -3539,7 +3616,8 @@
           cur.stage = "finished";
           cur.loserTeamIdx = cur.finalistIndices[cur.bombHolderPos];
           cur.winnerTeamIdx = cur.finalistIndices[cur.bombHolderPos === 0 ? 1 : 0];
-          playTone(120, 0.5, "sawtooth");
+          setHostComment(`${cur.teams[cur.winnerTeamIdx].name}, jesteście zwycięzcami Zero Presji Show! Wielkie brawa!`);
+          playTone(120, 0.5, "sawtooth"); setTimeout(()=>playTone(72,0.7,"square"),120);
           if (state.tvRoomRole === "host") persistTvState();
           render();
         }
@@ -3553,6 +3631,24 @@
       renderTvShowBody(root);
     }
 
+    const HOST_LINES = {
+      intro:["Witamy w studiu! Tu presja jest zerowa… przynajmniej w nazwie.","Dobry wieczór, zawodnicy! Pamiętajcie: przegrana to też wynik. Tylko mniej wygodny.","Mikrofony gotowe, emocje rozgrzane. Zobaczymy, kto dziś ma głowę na karku!"],
+      active:["No dobrze, skupienie na twarzach. Albo przynajmniej jego udawanie!","Pamiętajcie: myślenie nie boli. Chociaż po niektórych odpowiedziach mam wątpliwości.","W studiu robi się gorąco. Klimatyzacja nie nadąża za ambicjami!"],
+      completed:["Konkurencja za nami! Niektórzy pokazali klasę, inni… obecność.","Wyniki zapisane. Proszę nie regulować odbiorników, to naprawdę wasz rezultat!","Brawo! A tym, którym nie poszło: spokojnie, mamy jeszcze kolejne okazje."],
+      joker:["Joker na stole! To może być karta, która odmieni losy programu.","Kto nie ryzykuje, ten nie pije szampana. Kto ryzykuje, czasem pije wodę po bombie."],
+      final:["Dwie drużyny, jedna bomba i zero miejsca na pomyłkę. Zaczynamy!","To już finał! Proszę zapiąć pasy, bo emocje zaraz odlecą!"],
+      winner:["Mamy zwycięzców! Wielkie brawa, studio należy dziś do was!","Co za finał! Zwycięzcy mogą świętować, reszta może udawać, że tak miało być."]
+    };
+    function chooseHostLine(s) {
+      let key = s.stage === "finished" ? "winner" : s.stage === "final_bomb" || s.stage === "tiebreaker" ? "final" : s.jokerOfferPending ? "joker" : s.competitionStatus === "completed" ? "completed" : s.competitionStatus === "active" ? "active" : "intro";
+      const list = HOST_LINES[key];
+      return list[Math.floor(Math.random()*list.length)];
+    }
+    function setHostComment(line) {
+      if (!state.tvState) return;
+      state.tvState.hostComment = line;
+    }
+
     function renderTvShowBody(root) {
       if (!root || !state.tvState) return;
       const s = state.tvState;
@@ -3564,7 +3660,7 @@
         const hasJoker = s.jokerArmedTeamIdx === idx && !s.jokerApplied;
         return `
           <div class="score-item ${isHolder ? "active-team" : ""}">
-            <span>${rank===0?"🥇":rank===1?"🥈":rank===2?"🥉":""} ${t.dot} ${t.name} ${isFinalist ? "★" : ""} ${hasJoker ? "🃏" : ""}</span>
+            <span class="tv-rank-line"><span class="tv-human-avatar ${isHolder ? "is-hot" : ""}"><span class="face">${TEAM_FACES[idx % TEAM_FACES.length]}</span>${rank===0?"🥇":rank===1?"🥈":rank===2?"🥉":""} ${t.name} ${isFinalist ? "★" : ""} ${hasJoker ? "🃏" : ""}</span></span>
             <span class="tv-score-controls">
               ${readOnly ? "" : `<button class="btn-xs" data-tv-adjust="${idx}|-2" type="button">-2</button><button class="btn-xs" data-tv-adjust="${idx}|-1" type="button">-1</button>`}
               <span class="score-pts">${t.score}</span>
@@ -3581,17 +3677,15 @@
           <div class="tv-studio">
             <div class="tv-studio-kicker">NA ŻYWO • KONKURENCJA ${s.gameIndex + 1} / 3</div>
             <div class="tv-studio-title">ZERO PRESJI SHOW</div>
-            <div style="font-size:13px;color:#f8e7c2;font-weight:750;">🎙️ Prowadzący: Witamy w kolejnej konkurencji!</div>
-            <div class="tv-avatar-row"><span class="tv-avatar"><b>🎤</b> Prowadzący</span><span class="tv-avatar"><b>🦊</b> Drużyna walczy</span><span class="tv-avatar"><b>🦁</b> Rywale</span><span class="tv-avatar"><b>🐼</b> Czas na punkty</span></div>
+            <div class="tv-human-avatars">${s.teams.map((team,i)=>`<div class="tv-human-avatar"><span class="face">${TEAM_FACES[i % TEAM_FACES.length]}</span>${team.name}</div>`).join("")}</div>
             <div class="tv-stage-progress"><span class="active"></span><span class="${s.gameIndex>=1?"active":""}"></span><span class="${s.gameIndex>=2?"active":""}"></span><span></span></div>
           </div>
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
               KONKURENCJA ${s.gameIndex + 1} Z 3 • ${s.lineup.map((g) => g.name).join(" → ")}
             </div>
-            <div style="margin:6px 0;">${readOnly ? `<button class="btn-xs" data-show-rules="${curGame.id}" type="button">📜 Zasady gry</button>` : renderPoolBadgeHtml(curGame.id, true)}</div>
+            <div style="margin:6px 0;">${readOnly ? "" : renderPoolBadgeHtml(curGame.id, true)}</div>
             <div class="secret-word">${curGame.icon} ${curGame.name}</div>
-            <p style="margin:6px 0 0;font-size:13px;color:var(--muted);">${curGame.rules}</p>
             <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">Wynik tej konkurencji host zapisuje w tabeli programu. Dwie najlepsze drużyny po trzech grach awansują do BOMBY.</p>
           </div>
           ${readOnly ? "" : state.tvRoomRole === "host" ? `<div class="flex-row">
@@ -3630,6 +3724,10 @@
         const f2 = s.teams[s.finalistIndices[1]];
 
         contentHtml = `
+          <div class="tv-finalist-reveal">
+            <div style="font-size:11px;font-weight:950;color:#ffd166;letter-spacing:.16em;text-transform:uppercase;">🏆 WIELKI FINAŁ • DWIE NAJLEPSZE DRUŻYNY</div>
+            <div class="tv-finalist-pair"><div class="tv-finalist-card"><span class="face">${TEAM_FACES[s.finalistIndices[0] % TEAM_FACES.length]}</span><strong>${f1.name}</strong><div>${f1.score} pkt</div></div><div class="tv-finalist-card"><span class="face">${TEAM_FACES[s.finalistIndices[1] % TEAM_FACES.length]}</span><strong>${f2.name}</strong><div>${f2.score} pkt</div></div></div>
+          </div>
           <div class="secret-box" style="text-align:center;">
             <div style="font-size:11px;font-weight:800;color:#f87171;text-transform:uppercase;">
               💣 FINAŁ: BOMBA (${f1.name} vs ${f2.name}) • HASŁA DWUSŁOWNE
@@ -3655,10 +3753,12 @@
         const winner = s.teams[s.winnerTeamIdx ?? 0];
         const loser = s.teams[s.loserTeamIdx ?? 1];
         contentHtml = `
-          <div class="secret-box" style="text-align:center;">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">💥 BOOOM! FINAŁ ZAKOŃCZONY</div>
-            <div class="secret-word">🏆 Wygrywa: ${winner.dot} ${winner.name}</div>
-            <p style="margin:6px 0 0;font-size:13px;color:#f87171;">Bomba wybuchła u drużyny: ${loser.dot} ${loser.name}.</p>
+          <div class="tv-finalist-reveal">
+            <div style="font-size:11px;font-weight:950;color:#ffd166;letter-spacing:.16em;text-transform:uppercase;">💥 WIELKI FINAŁ ZAKOŃCZONY</div>
+            <span style="display:block;font-size:76px;margin:12px 0;animation:finalReveal .8s ease both;">🏆</span>
+            <div class="secret-word">${TEAM_FACES[s.winnerTeamIdx % TEAM_FACES.length]} ${winner.name}</div>
+            <div style="color:#ffd166;font-weight:950;font-size:19px;margin-top:8px;">ZWYCIĘZCY ZERO PRESJI SHOW!</div>
+            <p style="margin:10px 0 0;font-size:13px;color:#f87171;">Bomba wybuchła u drużyny: ${TEAM_FACES[s.loserTeamIdx % TEAM_FACES.length]} ${loser.name}.</p>
           </div>
           ${readOnly ? "" : `<button class="btn-gold" id="tvRestartBtn" type="button">🔄 Nowy Program TV</button>`}
         `;
@@ -3687,7 +3787,8 @@
           ${state.tvRoomRole === "host" ? `<div style="margin-top:8px;font-size:12px;">Uczestnicy: ${(state.tvParticipants || []).map((p) => `${TEAM_COLORS[p.teamIdx]?.dot || "👤"} ${p.name} (${TEAM_COLORS[p.teamIdx]?.name || "Drużyna"})`).join(" • ") || "Jeszcze nikt nie dołączył"}</div>` : `<div style="margin-top:8px;font-size:12px;">Twój udział: ${state.controllerSession?.name || "uczestnik"} • ${TEAM_COLORS[state.controllerSession?.teamIdx]?.name || "Drużyna"}</div>`}
         </div>`;
       root.innerHTML = `
-        <div class="card-panel">
+        <div class="card-panel tv-control-room">
+          <div class="tv-presenter"><div class="tv-presenter-face" aria-hidden="true">🧑🏻‍🎤</div><div class="tv-presenter-copy"><div class="tv-presenter-name">🎙️ Rysiek – prowadzący</div><div class="tv-presenter-line">„${s.hostComment || chooseHostLine(s)}”</div></div></div>
           <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">📺 TRYB PROGRAMU TV • OGÓLNA TABELA PUNKTÓW</div>
           ${roomInfoHtml}
           <div class="scoreboard">${scoresHtml}</div>
@@ -3707,8 +3808,9 @@
           if (!Number.isInteger(idx) || !Number.isFinite(amount) || !s.teams[idx]) return;
           const isJokerTeam = s.jokerArmedTeamIdx === idx && !s.jokerApplied && amount > 0;
           s.teams[idx].score += isJokerTeam ? amount * 2 : amount;
+          setHostComment(amount > 0 ? `${s.teams[idx].name}! Tak się zdobywa punkty! Reszta chyba robi notatki.` : `Oj, ${s.teams[idx].name} traci punkty. Rysiek udaje, że tego nie widział… prawie.`);
           if (isJokerTeam) { s.jokerApplied = true; s.jokerUsed = true; s.jokerArmedTeamIdx = null; }
-          if (amount > 0) playTone(700, 0.08);
+          if (amount > 0) { playTone(700, 0.08); setTimeout(() => playTone(920, 0.09), 90); } else playTone(240,0.12,"sawtooth");
           await persistTvState();
           render();
         });
@@ -3716,6 +3818,8 @@
 
       const acceptJokerBtn = document.getElementById("tvAcceptJokerBtn");
       if (acceptJokerBtn) acceptJokerBtn.addEventListener("click", async () => {
+        setHostComment("Joker przyjęty! O, teraz robi się ciekawie. Jedna konkurencja może wywrócić tabelę do góry nogami!");
+        playTone(880,0.12); setTimeout(()=>playTone(1100,0.16),130);
         s.jokerArmedTeamIdx = s.jokerOfferTeamIdx;
         s.jokerOfferTeamIdx = null;
         s.jokerOfferPending = false;
@@ -3726,6 +3830,7 @@
       });
       const declineJokerBtn = document.getElementById("tvDeclineJokerBtn");
       if (declineJokerBtn) declineJokerBtn.addEventListener("click", async () => {
+        setHostComment("Joker odrzucony. Odważna decyzja! Zobaczymy, czy historia przyzna wam rację.");
         s.jokerOfferTeamIdx = null;
         s.jokerOfferPending = false;
         s.gameIndex = Math.min(2, s.gameIndex + 1);
@@ -3735,6 +3840,8 @@
 
       const launchFinalBomb = (f1Idx, f2Idx) => {
         s.finalistIndices = [f1Idx, f2Idx];
+        setHostComment(`Wielki finał! ${s.teams[f1Idx].name} kontra ${s.teams[f2Idx].name}. Kto zachowa zimną krew?`);
+        playTone(560,0.16); setTimeout(()=>playTone(740,0.16),180); setTimeout(()=>playTone(980,0.3),360);
         s.bombHolderPos = 0;
         s.bombPhraseIdx = 0;
         // Losowy czas między 2:30 (150s) a 3:50 (230s)
@@ -3765,6 +3872,7 @@
             }
             s.jokerArmedTeamIdx = null;
             s.gameIndex += 1;
+            setHostComment(`Przed nami konkurencja numer ${s.gameIndex + 1}! Wyniki są ciasne, a ja nie zamierzam nikomu ułatwiać życia.`);
             s.competitionStatus = "ready";
             await persistTvState();
             render();
@@ -3794,7 +3902,8 @@
         pb.addEventListener("click", async () => {
           s.bombHolderPos = s.bombHolderPos === 0 ? 1 : 0;
           s.bombPhraseIdx += 1;
-          playTone(620, 0.1);
+          setHostComment("Bomba zmienia właściciela! Proszę państwa, nikt nie chce jej zatrzymać!");
+          playTone(620, 0.1); setTimeout(()=>playTone(760,0.1),110);
           await persistTvState();
           render();
         });
@@ -3804,6 +3913,7 @@
       if (sb) {
         sb.addEventListener("click", async () => {
           s.bombPhraseIdx += 1;
+          setHostComment("Nowe hasło! Szybko, zanim bomba przypomni sobie, po co tu przyszła!");
           await persistTvState();
           render();
         });

@@ -1086,6 +1086,11 @@
       lastRysiekGreetingGame: null,
       lastRysiekEventKey: null,
       lastRysiekGameComment: "",
+      lastRysiekAudioFile: "",
+      lastRysiekAudioFolder: "",
+      lastRysiekRankingKey: null,
+      lastRysiekEndingKey: null,
+      lastSpyQuestionSpoken: "",
       localPlayerNames: {},
       mpRoomCode: "",
       mpRoomData: null,
@@ -1580,6 +1585,7 @@
     // --- EKRANY ---
     function render() {
       clearTimer();
+      if (!["mp_controller", "play_local"].includes(state.screen)) stopSpyQuestionSpeech();
       applyTheme();
       updateSoundBtn();
       const root = document.getElementById("appRoot");
@@ -1694,6 +1700,7 @@
         el.addEventListener("click", () => {
           playTone(580, 0.08);
           state.selectedGameId = el.getAttribute("data-open-game");
+          state.lastRysiekGreetingGame = null;
           state.testStatus = "";
           state.screen = "game_hub";
           render();
@@ -1716,6 +1723,8 @@
         for (const n of [3,2,1]) { const el=document.getElementById("tvCountdownNumber"); if(el) el.textContent=String(n); playTone(540+n*100,0.12); await new Promise(resolve=>setTimeout(resolve,700)); }
         playTone(980,0.28); overlay.remove();
         initTvShow(); setHostComment(`Witamy w studiu! Przedstawiam dzisiejsze drużyny: ${state.tvState.teams.map(t => t.name).join(", ")}. Trzy konkurencje, wielkie emocje i tylko jedna ekipa na szczycie!`);
+        state.lastRysiekGreetingGame = "tv";
+        playRysiekAudio("rysiek_start_tv", "powitania");
         state.screen = "tv_show"; render();
       });
 
@@ -1728,6 +1737,7 @@
     }
 
     function renderGameHub(root) {
+      stopSpyQuestionSpeech();
       const game = GAMES.find((g) => g.id === state.selectedGameId) || GAMES[0];
       setTopbar("🏠 Gry", game.name.toUpperCase(), cloudAvailable);
 
@@ -1735,18 +1745,17 @@
         <button class="pill-choice ${state.pairCount === n ? "selected" : ""}" data-pair-count="${n}" type="button">${n} drużyny (${n * 2} os.)</button>
       `).join("");
       const rysiekGameIntro = {
-        marilyn: "Przed nami Marilyn Monroe! Jedna osoba opisuje znaną postać, druga zgaduje. Zakazane słowa? Lepiej ich nie dotykać, bo punkty uciekną szybciej niż uczestnik po wybuchu bomby.",
-        spy: "Czas na Grę w Szpiega! Jedni znają lokalizację, ktoś udaje, że wie, o co chodzi. Słuchajcie uważnie, bo pokerowa twarz nie zawsze oznacza pokerowy mózg.",
-        gra_na_p: "Gramy na P! Podpowiedzi tylko na literę P. Proste? To zaraz się okaże, czy wasz zasób słów nie kończy się na pomidorze i papryce.",
-        rewolwer: "Przed nami Rewolwer! Jedno słowo podpowiedzi, a partner musi trafić w hasło. Bez elaboratów, proszę. To teleturniej, nie obrona doktoratu.",
-        "9_5s": "Dziewięć i pół sekundy! Krótko, szybko i bez długiego zastanawiania. Czyli coś, co niektórym może sprawić zaskakująco dużo trudności.",
-        ankietowani: "Czas sprawdzić, co myślą ankietowani. Nie zawsze wygrywa logika. Czasem wygrywa to, co większość ludzi wpisała po trzech kawach."
+        marilyn: "Przed nami konkurencja Marilyn Monroe!",
+        spy: "Przed nami Gra w Szpiega!",
+        gra_na_p: "Przed nami Gra na P!",
+        rewolwer: "Przed nami Rewolwer!",
+        "9_5s": "Przed nami 9,5 sekundy!",
+        ankietowani: "Przed nami Ankietowani!"
       }[game.id];
-      const teamNamesForRysiek = TEAM_COLORS.slice(0, state.pairCount).map(t => t.name).join(", ");
-      const rysiekGreeting = `Cześć, witam w Zero Presji Show! Przedstawiam drużyny: ${teamNamesForRysiek}. ${rysiekGameIntro} Zasady konkurencji: ${game.rules}`;
+      const rysiekGreetingFile = getRysiekStartFile(game.id);
       if (state.lastRysiekGreetingGame !== game.id) {
         state.lastRysiekGreetingGame = game.id;
-        speakRysiek(rysiekGreeting);
+        playRysiekAudio(rysiekGreetingFile, "powitania");
       }
 
       root.innerHTML = `
@@ -1824,7 +1833,7 @@
       `;
 
       const replayRysiekBtn = document.getElementById("replayRysiekGreetingBtn");
-      if (replayRysiekBtn) replayRysiekBtn.addEventListener("click", () => speakRysiek(rysiekGreeting));
+      if (replayRysiekBtn) replayRysiekBtn.addEventListener("click", () => playRysiekAudio(rysiekGreetingFile, "powitania"));
 
       const rulesToggle = document.getElementById("toggleGameRulesBtn");
       if (rulesToggle) rulesToggle.addEventListener("click", () => {
@@ -2011,7 +2020,7 @@
     function startMpHostTimerLoop() {
       clearTimer();
       const initialRound = state.mpRoomData?.roundData || {};
-      if (initialRound.phase === "running" && Number(initialRound.secondsLeft) > 0 && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (initialRound.phase === "running" && Number(initialRound.secondsLeft) > 0 && activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; }
       state.timerInterval = setInterval(async () => {
         if (state.screen !== "mp_host" || !state.mpRoomData) return;
         const room = state.mpRoomData;
@@ -2019,7 +2028,7 @@
         const gameId = getRoomGameId(room);
         if (!gameId) return;
         const rd = room.roundData || {};
-        if (rd.phase === "running" && Number(rd.secondsLeft) > 0 && "speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (rd.phase === "running" && Number(rd.secondsLeft) > 0 && activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; }
 
         if ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase === "running") {
           const nextSec = Math.max(0, (rd.secondsLeft || 0) - 1);
@@ -2096,7 +2105,7 @@
       const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
       const isLobby = (room.phase || "playing") === "lobby";
       const rd = room.roundData || {};
-      if (!isLobby && !tvMode) maybeSpeakGameComment(`mp:${room.code}`, gameId, rd);
+      if (!isLobby) maybeSpeakGameComment(`mp:${room.code}`, gameId, rd, !tvMode);
 
       const pairsHtml = room.teams.map((t, tIdx) => {
         const nameA = t.players && getPlayerName(t.players.A);
@@ -2313,6 +2322,8 @@
         startGameBtn.addEventListener("click", async () => {
           if (joinedCount < 2) return;
           const freshRound = buildFreshGameStart(gameId, room.pairCount);
+          state.lastRysiekEventKey = null;
+          state.lastRysiekRankingKey = null;
           await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
@@ -2322,6 +2333,8 @@
         forceStartBtn.addEventListener("click", async () => {
           if (joinedCount < 2) return;
           const freshRound = buildFreshGameStart(gameId, room.pairCount);
+          state.lastRysiekEventKey = null;
+          state.lastRysiekRankingKey = null;
           await patchRoomState(room.code, { phase: "playing", round: 1, roundData: freshRound });
         });
       }
@@ -2728,11 +2741,13 @@
       if (!sess || !el) return;
 
       if (!room) {
+        stopSpyQuestionSpeech();
         el.innerHTML = `<div class="card-panel"><p>Łączenie z pokojem #${sess.code}…</p></div>`;
         return;
       }
 
       const gameId = getRoomGameId(room);
+      if (gameId !== "spy") stopSpyQuestionSpeech();
       if (isTvRoom(room) && !gameId) {
         const tvTeams = (room.tvState && room.tvState.teams) || [];
         el.innerHTML = `<div class="card-panel"><div style="font-size:12px;font-weight:900;color:var(--accent-gold);">📺 ZERO PRESJI SHOW • POKÓJ #${room.code}</div><div class="secret-word" style="font-size:22px;">⏳ Oczekiwanie na kolejną konkurencję</div><p style="color:var(--muted);font-size:13px;">Jesteś połączony jako ${sess.name}. Gdy prowadzący uruchomi grę, na tym ekranie pojawi się Twoja rola i zadanie.</p><div class="scoreboard">${tvTeams.slice().sort((a,b)=>(b.score||0)-(a.score||0)).map(t=>`<div class="score-item"><span>${t.dot} ${t.name}</span><strong>${t.score||0} pkt</strong></div>`).join("")}</div></div>`;
@@ -2821,6 +2836,7 @@
         const isSpy = (rd.spySlots || []).includes(mySlotIdx);
         const partner = isSpy ? getSpyPartnerInfo(room, mySlotIdx) : null;
         const myQuestion = rd.questionsBySlot && rd.questionsBySlot[mySlotIdx + ((rd.questionRound || 1) - 1) * room.teams.length * 2];
+        if (rd.phase === "questions" && myQuestion) speakSpyQuestion(myQuestion, `mp:${room.code}:${rd.questionRound}:${mySlotIdx}:${myQuestion}`);
         rolePanelHtml = `
           <div class="secret-box">
             <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ${rd.phase === "reveal" ? "ZAPOZNAJ SIĘ Z ROLĄ" : `RUNDA PYTAŃ ${rd.questionRound || 1}/2`}</div>
@@ -3108,6 +3124,8 @@
     // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
     function initLocalGame(gameId, mode, pairCount, names = state.localPlayerNames) {
       state.lastRysiekEventKey = null;
+      state.lastRysiekRankingKey = null;
+      state.lastSpyQuestionSpoken = "";
       state.lastRysiekGameComment = "";
       state.spyPeekOpen = false;
       const teams = createInitialTeams(pairCount);
@@ -3338,6 +3356,7 @@
         const currentName = getPlayerName(currentTeam.players && currentTeam.players[currentSlot]) || `${currentTeam.name} ${currentSlot}`;
         const isSpy = (rd.spySlots || []).includes(currentIdx);
         const myQuestion = rd.questionsBySlot && rd.questionsBySlot[currentIdx + ((rd.questionRound || 1) - 1) * totalPlayers];
+        if (rd.phase === "questions" && myQuestion) speakSpyQuestion(myQuestion, `local:${lg.round}:${rd.questionRound}:${currentIdx}:${myQuestion}`);
         root.innerHTML = `
           <div class="card-panel">
             <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"><span class="turn-pill">🕵️ GRA W SZPIEGA • ${rd.spySlots.length === 2 ? "2 SZPIEGÓW" : "1 SZPIEG"}</span><span style="font-size:12px;color:var(--muted);">${rd.phase === "reveal" ? "Zapoznanie z rolami" : `Runda pytań ${rd.questionRound}/2`}</span></div>
@@ -3551,6 +3570,7 @@
 
     // --- PROGRAM TV + FINAŁ BOMBA (2:30 - 3:50 losowo, przyspieszający zegar, wybór przy remisie) ---
     function initTvShow() {
+      state.lastRysiekEndingKey = null;
       const shuffled = [...GAMES].sort(() => Math.random() - 0.5).slice(0, 3);
       state.tvState = {
         pairCount: state.pairCount,
@@ -3630,6 +3650,7 @@
         return;
       }
       const freshRound = buildFreshGameStart(selected.id, roster.length);
+      playRysiekAudio(getRysiekStartFile(selected.id), "powitania");
       s.competitionStatus = "active";
       setHostComment("Startujemy! Pamiętajcie, że pewność siebie jest ważna. Poprawne odpowiedzi też się przydają!");
       playTone(520,0.12); setTimeout(()=>playTone(680,0.12),140); setTimeout(()=>playTone(860,0.2),280);
@@ -3651,6 +3672,7 @@
       const s = state.tvState;
       if (!room || !s || state.tvRoomRole !== "host" || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
       const gameScores = room.teams || [];
+      playRysiekPool("ranking", room.activeGameId, 8);
       s.teams = s.teams.map((tvTeam, idx) => {
         const gained = Number(gameScores[idx]?.score || 0);
         let award = gained;
@@ -3738,68 +3760,146 @@
       const list = HOST_LINES[key] || HOST_LINES.intro;
       return list[Math.floor(Math.random()*list.length)];
     }
-    function speakRysiek(line) {
-      if (!line || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") return;
+    // Nagrania Ryśka: ./audio/powitania, ./audio/komentarze,
+    // ./audio/ranking i ./audio/zakonczenie. Pliki MP3 są przygotowywane
+    // lokalnie przez użytkownika; kod nie korzysta z płatnego API głosowego.
+    const RYSIEK_AUDIO_DIR = "./audio/";
+    let activeRysiekAudio = null;
+    const RYSIEK_GAME_SLUGS = {
+      marilyn: "marilyn",
+      spy: "szpieg",
+      gra_na_p: "gra_na_p",
+      rewolwer: "rewolwer",
+      ankietowani: "ankietowani",
+      "9_5s": "95"
+    };
+    function getRysiekStartFile(gameId) {
+      return `rysiek_start_${gameId === "tv" ? "tv" : (RYSIEK_GAME_SLUGS[gameId] || gameId)}`;
+    }
+    function getRysiekAudioUrl(fileName, folder = "") {
+      const cleanName = String(fileName || "").trim().split(/[?#]/)[0];
+      if (!cleanName) return "";
+      const safeFolder = String(folder || "").replace(/[^a-z0-9_-]/gi, "");
+      const withoutExtension = cleanName.replace(/(?:\.mp3)+$/i, "");
+      return `${RYSIEK_AUDIO_DIR}${safeFolder ? `${safeFolder}/` : ""}${withoutExtension}.mp3`;
+    }
+    function playRysiekAudio(fileName, folder = "", fallbackFiles = []) {
       const rd = state.screen === "play_local" ? (state.localGame?.roundData || {}) : state.screen === "mp_host" ? (state.mpRoomData?.roundData || {}) : {};
       const timedRoundRunning = rd.phase === "running" && Number(rd.secondsLeft) > 0;
       const bombIsRunning = Boolean(state.tvState?.bombRunning || state.mpRoomData?.tvState?.bombRunning);
-      if (timedRoundRunning || bombIsRunning) return;
+      if (!state.sound || timedRoundRunning || bombIsRunning) return false;
+      const candidates = [fileName, ...fallbackFiles].filter(Boolean);
+      if (!candidates.length) return false;
+      if (activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; }
+      const tryCandidate = (index) => {
+        if (index >= candidates.length) return;
+        const currentName = candidates[index];
+        const url = getRysiekAudioUrl(currentName, folder);
+        const audio = new Audio(url);
+        let failed = false;
+        const tryNext = () => {
+          if (failed) return;
+          failed = true;
+          tryCandidate(index + 1);
+        };
+        audio.onerror = tryNext;
+        audio.onended = () => { if (activeRysiekAudio === audio) activeRysiekAudio = null; };
+        activeRysiekAudio = audio;
+        audio.play().then(() => {
+          state.lastRysiekAudioFile = currentName;
+          state.lastRysiekAudioFolder = folder;
+        }).catch(tryNext);
+      };
+      tryCandidate(0);
+      return true;
+    }
+    function playRysiekPool(folder, prefix, count) {
+      const names = Array.from({ length: Math.max(1, count) }, (_, i) => {
+        const number = String(i + 1).padStart(2, "0");
+        return folder === "ranking"
+          ? `rysiek_ranking_${prefix}_${number}`
+          : `rysiek_${prefix}_${number}`;
+      });
+      const first = Math.floor(Math.random() * names.length);
+      const shuffled = [...names.slice(first), ...names.slice(0, first)];
+      return playRysiekAudio(shuffled[0], folder, shuffled.slice(1));
+    }
+    function replayLastRysiekAudio(fallbackFolder = "", fallbackFile = "") {
+      const file = state.lastRysiekAudioFile || fallbackFile;
+      const folder = state.lastRysiekAudioFolder || fallbackFolder;
+      if (file) playRysiekAudio(file, folder);
+    }
+    function maybePlayGameRanking(scope, gameId, rd) {
+      if (!rd || rd.phase !== "finished") return;
+      const key = `${scope}:${gameId}:${rd.overallTurnIdx ?? rd.stepIdx ?? rd.solvedCount ?? "end"}`;
+      if (state.lastRysiekRankingKey === key) return;
+      state.lastRysiekRankingKey = key;
+      playRysiekPool("ranking", RYSIEK_GAME_SLUGS[gameId] || gameId, 8);
+    }
+    // Lektor przeglądarki jest zarezerwowany wyłącznie dla indywidualnych
+    // pytań w Grze w Szpiega. Nie odczytuje timerów, numerów rund ani Ryśka.
+    function speakSpyQuestion(question, key) {
+      const text = String(question || "").trim();
+      if (!text || !key || state.lastSpyQuestionSpoken === key) return;
+      if (!state.sound || !("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") return;
+      state.lastSpyQuestionSpoken = key;
       try {
+        if (activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; activeRysiekAudio = null; }
         window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(String(line));
+        const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = "pl-PL";
-        utterance.rate = 0.94;
-        utterance.pitch = 0.88;
-        utterance.volume = 1;
-        const voices = window.speechSynthesis.getVoices();
-        const polishVoice = voices.find(v => /^pl(-|_)/i.test(v.lang || ""));
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        const polishVoice = window.speechSynthesis.getVoices().find(v => /^pl(-|_)/i.test(v.lang || ""));
         if (polishVoice) utterance.voice = polishVoice;
         window.speechSynthesis.speak(utterance);
-      } catch (_) {}
+      } catch (error) {
+        console.warn("Nie udało się odczytać pytania Szpiega:", error);
+      }
+    }
+    function stopSpyQuestionSpeech() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
     }
     function setHostComment(line) {
       if (!state.tvState) return;
       state.tvState.hostComment = line;
-      speakRysiek(line);
     }
 
-    function maybeSpeakGameComment(scope, gameId, rd) {
+    function maybeSpeakGameComment(scope, gameId, rd, allowRanking = true) {
       const phase = rd.phase || "playing";
       const eventKey = [scope, gameId, phase, rd.overallTurnIdx ?? "", rd.questionRound ?? "", rd.solvedCount ?? "", rd.stepIdx ?? "", rd.lastFeedback ?? ""].join("|");
       if (state.lastRysiekEventKey === eventKey) return;
       state.lastRysiekEventKey = eventKey;
       if (phase === "running" && Number(rd.secondsLeft) > 0) {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; activeRysiekAudio = null; }
+        stopSpyQuestionSpeech();
         return;
       }
-      let line = "";
-      if (phase === "voting") {
-        line = "Czas minął! Teraz spokojnie oceńcie odpowiedzi. I proszę bez narad z prawnikiem, to tylko gra.";
-      } else if (phase === "timeup") {
-        line = "Koniec czasu! Mam nadzieję, że odpowiedź była lepsza niż wymówka.";
-      } else if (phase === "summary" || phase === "finished") {
-        line = "Runda zakończona! Sprawdźmy wyniki. Niektórzy mogą być zaskoczeni. Ja niekoniecznie.";
-      } else if (gameId === "spy" && phase === "reveal") {
-        line = "Każdy sprawdza swoją rolę w tajemnicy. Nie patrzymy sąsiadowi przez ramię, detektywi!";
-      } else if (gameId === "spy" && phase === "questions" && Number(rd.questionRound) === 2) {
-        line = "Druga runda pytań! Szpieg może już coś podejrzewać, a reszta niech nie zdradza za dużo.";
-      } else if (gameId === "rewolwer" && Number(rd.solvedCount) > 0) {
-        line = "Hasło odgadnięte! Zmiana ról i jedziemy dalej. Jedno słowo, a tyle emocji.";
-      } else if (gameId === "ankietowani" && rd.lastFeedback) {
-        line = `${rd.lastFeedback} No proszę, ankietowani znowu namieszali.`;
-      } else if (gameId === "spy" && phase === "buzzer") {
-        line = "Pora wskazać podejrzanego. Pamiętajcie: pewność siebie nie jest dowodem.";
+      // Komentarz po rundzie tylko od czasu do czasu, nigdy po każdej zmianie ekranu.
+      const isRoundMoment = ["voting", "timeup", "summary", "buzzer"].includes(phase);
+      if (isRoundMoment && Math.random() < 0.38) {
+        const slug = RYSIEK_GAME_SLUGS[gameId] || gameId;
+        const first = Math.floor(Math.random() * 11) + 1;
+        const names = Array.from({ length: 11 }, (_, i) => `rysiek_komentarz_${slug}_${String(i + 1).padStart(2, "0")}`);
+        const ordered = [...names.slice(first - 1), ...names.slice(0, first - 1)];
+        playRysiekAudio(ordered[0], "komentarze", ordered.slice(1));
       }
-      if (line) {
-        state.lastRysiekGameComment = line;
-        speakRysiek(line);
-      }
+      if (allowRanking) maybePlayGameRanking(scope, gameId, rd);
     }
 
-    function renderTvShowBody(root) {
+        function renderTvShowBody(root) {
       if (!root || !state.tvState) return;
       const s = state.tvState;
       const readOnly = state.tvRoomRole === "participant";
+      if (s.stage === "finished" && !readOnly) {
+        const endingKey = `${s.winnerTeamIdx ?? "x"}:${s.loserTeamIdx ?? "x"}`;
+        if (state.lastRysiekEndingKey !== endingKey) {
+          state.lastRysiekEndingKey = endingKey;
+          playRysiekPool("zakonczenie", "koniec", 3);
+        }
+      }
       const rankedTeams = s.teams.map((t, idx) => ({ t, idx })).sort((a,b) => b.t.score-a.t.score);
       const scoresHtml = rankedTeams.map(({t,idx}, rank) => {
         const isFinalist = s.stage === "final_bomb" && s.finalistIndices.includes(idx);
@@ -3944,7 +4044,7 @@
         </div>
       `;
       const tvRysiekReplayBtn = document.getElementById("tvRysiekReplayBtn");
-      if (tvRysiekReplayBtn) tvRysiekReplayBtn.addEventListener("click", () => speakRysiek(s.hostComment || chooseHostLine(s)));
+      if (tvRysiekReplayBtn) tvRysiekReplayBtn.addEventListener("click", () => replayLastRysiekAudio("powitania", "rysiek_start_tv"));
       const tvCreateBtn = document.getElementById("tvCreateRoomBtn");
       if (tvCreateBtn) tvCreateBtn.addEventListener("click", startTvHostRoom);
       const tvJoinBtn = document.getElementById("tvJoinRoomBtn");
@@ -3998,7 +4098,7 @@
         s.totalBombSeconds = randomSec;
         s.bombSecondsLeft = randomSec;
         s.bombRunning = true;
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (activeRysiekAudio) { activeRysiekAudio.pause(); activeRysiekAudio.currentTime = 0; }
         s.stage = "final_bomb";
         persistTvState();
         render();

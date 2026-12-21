@@ -3672,7 +3672,7 @@
       const s = state.tvState;
       if (!room || !s || state.tvRoomRole !== "host" || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
       const gameScores = room.teams || [];
-      playRysiekPool("ranking", room.activeGameId, 8);
+      playRysiekPool("ranking", "", 8);
       s.teams = s.teams.map((tvTeam, idx) => {
         const gained = Number(gameScores[idx]?.score || 0);
         let award = gained;
@@ -3816,9 +3816,9 @@
     function playRysiekPool(folder, prefix, count) {
       const names = Array.from({ length: Math.max(1, count) }, (_, i) => {
         const number = String(i + 1).padStart(2, "0");
-        return folder === "ranking"
-          ? `rysiek_ranking_${prefix}_${number}`
-          : `rysiek_${prefix}_${number}`;
+        if (folder === "ranking") return `rysiek_ranking_${number}`;
+        if (folder === "komentarze") return `rysiek_komentarz_${number}`;
+        return `rysiek_${prefix}_${number}`;
       });
       const first = Math.floor(Math.random() * names.length);
       const shuffled = [...names.slice(first), ...names.slice(0, first)];
@@ -3834,7 +3834,7 @@
       const key = `${scope}:${gameId}:${rd.overallTurnIdx ?? rd.stepIdx ?? rd.solvedCount ?? "end"}`;
       if (state.lastRysiekRankingKey === key) return;
       state.lastRysiekRankingKey = key;
-      playRysiekPool("ranking", RYSIEK_GAME_SLUGS[gameId] || gameId, 8);
+      playRysiekPool("ranking", "", 8);
     }
     // Lektor przeglądarki jest zarezerwowany wyłącznie dla indywidualnych
     // pytań w Grze w Szpiega. Nie odczytuje timerów, numerów rund ani Ryśka.
@@ -3880,9 +3880,8 @@
       // Komentarz po rundzie tylko od czasu do czasu, nigdy po każdej zmianie ekranu.
       const isRoundMoment = ["voting", "timeup", "summary", "buzzer"].includes(phase);
       if (isRoundMoment && Math.random() < 0.38) {
-        const slug = RYSIEK_GAME_SLUGS[gameId] || gameId;
         const first = Math.floor(Math.random() * 11) + 1;
-        const names = Array.from({ length: 11 }, (_, i) => `rysiek_komentarz_${slug}_${String(i + 1).padStart(2, "0")}`);
+        const names = Array.from({ length: 11 }, (_, i) => `rysiek_komentarz_${String(i + 1).padStart(2, "0")}`);
         const ordered = [...names.slice(first - 1), ...names.slice(0, first - 1)];
         playRysiekAudio(ordered[0], "komentarze", ordered.slice(1));
       }

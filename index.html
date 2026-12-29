@@ -1001,6 +1001,28 @@
     .rules-toggle { margin:0 0 12px; }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
 
+  
+    /* Wspólny, czytelny standard ekranów kontrolera na telefonach – wszystkie gry */
+    .mp-controller { width:100%; max-width:620px; margin:0 auto; padding:0 8px 18px; }
+    .mp-controller .card-panel { padding:clamp(14px,4vw,22px); }
+    .mp-controller .secret-box { padding:clamp(18px,5vw,26px); margin:10px 0; }
+    .mp-controller .secret-word { font-size:clamp(28px,7vw,42px) !important; line-height:1.12; overflow-wrap:anywhere; }
+    .mp-controller .forbidden-list { display:grid; grid-template-columns:1fr; gap:9px; margin-top:14px; }
+    .mp-controller .forbidden-chip { display:flex; align-items:center; justify-content:center; min-height:46px; padding:10px 12px; font-size:clamp(16px,4.2vw,20px); font-weight:900; text-align:center; }
+    .mp-controller .flex-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; }
+    .mp-controller .btn-gold, .mp-controller .btn-green, .mp-controller .btn-red, .mp-controller .btn-ghost {
+      min-height:66px; padding:14px 12px; font-size:clamp(17px,4.6vw,21px); font-weight:950; line-height:1.12; white-space:normal;
+    }
+    .mp-controller .score-pts { min-width:78px; min-height:48px; display:inline-flex; align-items:center; justify-content:center; font-size:22px; }
+    .mp-controller [data-show-rules] { display:none; }
+    .mp-controller .secret-box p { font-size:15px !important; line-height:1.4; }
+    .mp-controller input.input-control { min-height:58px; font-size:18px; }
+    @media (max-width:420px) {
+      .mp-controller { padding-left:5px; padding-right:5px; }
+      .mp-controller .flex-row { grid-template-columns:1fr 1fr; }
+      .mp-controller .btn-gold, .mp-controller .btn-green, .mp-controller .btn-red, .mp-controller .btn-ghost { min-height:70px; }
+    }
+
   </style>
 </head>
 <body data-theme="original">
@@ -1083,6 +1105,7 @@
       selectedGameId: "marilyn",
       localMode: "team", // team | loose
       pairCount: 2,
+      teamNames: TEAM_COLORS.map((team) => team.name),
       lastRysiekGreetingGame: null,
       lastRysiekEventKey: null,
       lastRysiekGameComment: "",
@@ -1162,11 +1185,11 @@
       return String(Math.floor(1000 + Math.random() * 9000));
     }
 
-    function createInitialTeams(count = 2) {
+    function createInitialTeams(count = 2, names = state.teamNames) {
       const clamped = Math.max(2, Math.min(6, Number(count) || 2));
       return Array.from({ length: clamped }, (_, i) => ({
         id: i,
-        name: TEAM_COLORS[i].name,
+        name: String(names?.[i] || TEAM_COLORS[i].name).trim().replace(/\s+/g, " ") || TEAM_COLORS[i].name,
         dot: TEAM_COLORS[i].dot,
         score: 0,
         players: { A: null, B: null }
@@ -1370,6 +1393,7 @@
           proposedDelta: 0,
           proposedLabel: "",
           votes: {},
+          answerReview: [],
           turnPoints: 0
         };
       }
@@ -1798,6 +1822,10 @@
 
           <div style="font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">LICZBA DRUŻYN W ROZGRYWCE:</div>
           <div class="flex-row" style="justify-content:center;">${pairBtns}</div>
+          <div style="margin:14px auto 4px;max-width:760px;text-align:left;">
+            <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px;">NAZWY DRUŻYN • MOŻESZ ZMIENIĆ PRZED STARTEM</div>
+            <div class="host-team-list">${Array.from({length:state.pairCount},(_,i)=>`<div class="host-team-card"><strong>${TEAM_COLORS[i].dot} Drużyna ${i+1}</strong><input class="input-control" data-team-name="${i}" maxlength="24" placeholder="${TEAM_COLORS[i].name}" value="${String(state.teamNames?.[i] || TEAM_COLORS[i].name).replace(/"/g,"&quot;")}" style="width:100%;margin-top:7px;"></div>`).join("")}</div>
+          </div>
           <div style="margin:16px auto 4px;max-width:760px;text-align:left;">
             <div style="font-size:11px;font-weight:900;color:var(--muted);margin-bottom:8px;">IMIONA GRACZY – TRYB JEDNEGO TELEFONU</div>
             <div class="host-team-list">${Array.from({length:state.pairCount},(_,i)=>`<div class="host-team-card"><strong>${TEAM_COLORS[i].dot} ${TEAM_COLORS[i].name}</strong><div class="flex-row"><input class="input-control" data-local-player="${i}_A" placeholder="Imię osoby A" value="${state.localPlayerNames[`${i}_A`] || ""}" style="min-width:0;flex:1;"><input class="input-control" data-local-player="${i}_B" placeholder="Imię osoby B" value="${state.localPlayerNames[`${i}_B`] || ""}" style="min-width:0;flex:1;"></div></div>`).join("")}</div>
@@ -1863,6 +1891,13 @@
         rulesToggle.textContent = panel.hidden ? "📖 Przeczytaj zasady przed grą" : "▲ Ukryj zasady";
       });
 
+      document.querySelectorAll("[data-team-name]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const idx = Number(input.getAttribute("data-team-name"));
+          if (!Number.isInteger(idx) || idx < 0 || idx > 5) return;
+          state.teamNames[idx] = input.value.slice(0, 24);
+        });
+      });
       document.querySelectorAll("[data-local-player]").forEach((input) => {
         input.addEventListener("input", () => { state.localPlayerNames[input.getAttribute("data-local-player")] = input.value; });
       });
@@ -2006,7 +2041,7 @@
         phase: "lobby",
         minPlayersToStart: Math.max(4, (pairCount || 2) * 2),
         pairCount,
-        teams: createInitialTeams(pairCount),
+        teams: createInitialTeams(pairCount, state.teamNames),
         round: 0,
         roundData: buildInitialRoundData(gameId, 0, pairCount),
         createdAt: Date.now()
@@ -2125,6 +2160,7 @@
       const targetPlayers = room.minPlayersToStart || (room.pairCount * 2);
       const isLobby = (room.phase || "playing") === "lobby";
       const rd = room.roundData || {};
+      const pendingAnswerReviewCount = (rd.answerReview || []).filter((entry) => entry.status === "pending").length;
       if (!isLobby) maybeSpeakGameComment(`mp:${room.code}`, gameId, rd, !tvMode);
 
       const pairsHtml = room.teams.map((t, tIdx) => {
@@ -2193,10 +2229,24 @@
             </p>
             ${rd.phase === "voting" ? `
               <div style="margin-top:12px;padding:10px;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid var(--border);">
-                <strong>🗳️ Głosowanie po turze:</strong> Akceptuję: <strong>${agreeCnt}</strong> • Nie zgadzam się: <strong>${disagreeCnt}</strong>
-                <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">Host może skorygować punkty przyciskami przy drużynie i przejść do kolejnej tury.</div>
+                <strong>WERYFIKACJA ODPOWIEDZI</strong>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sprawdź zgłoszone hasła. Punkty zostaną przyznane dopiero po Twojej decyzji.</div>
               </div>
             ` : ""}
+            ${(rd.answerReview || []).length ? `
+              <div style="margin-top:12px;padding:12px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid var(--border);">
+                <strong>HASŁA DO ZATWIERDZENIA (${pendingAnswerReviewCount} oczekujących)</strong>
+                ${(rd.answerReview || []).map((entry) => `
+                  <div class="slot-pill" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                    <div style="flex:1;min-width:160px;">
+                      <strong>${entry.word}</strong>
+                      <div style="font-size:11px;color:var(--muted);">${entry.teamName} • ${entry.byName} • ${entry.action === "hit" ? "zgłoszono trafienie" : "PASS"}</div>
+                    </div>
+                    ${entry.status === "pending" ? `<button class="btn-green" data-review-answer="${entry.id}" data-review-action="accept" type="button">ZATWIERDŹ ${entry.delta > 0 ? "+2" : "-1"}</button><button class="btn-ghost" data-review-answer="${entry.id}" data-review-action="reject" type="button">ODRZUĆ</button>` : `<span class="ok-msg">${entry.status === "accepted" ? "ZATWIERDZONE" : "ODRZUCONE"}</span>`}
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<div class="ok-msg" style="margin-top:10px;">Nie zgłoszono jeszcze haseł do zatwierdzenia.</div>`}
           </div>
         `;
       } else if (gameId === "spy") {
@@ -2313,8 +2363,8 @@
         </div>
         <section class="host-team-list">${teamCards}</section>
         <div class="host-controls">
-          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Postęp: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} trafień. Kolejka zmienia się automatycznie po każdym trafieniu.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "claim_vote" || rd.phase === "finished") ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Następny gracz / etap" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
-          <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button">🏁 ZAKOŃCZ KONKURENCJĘ<br><small>Zapisz wynik w Programie TV</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Postęp: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} trafień. Kolejka zmienia się automatycznie po każdym trafieniu.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "questions" || rd.phase === "claim_vote" || rd.phase === "finished") || ((gameId === "marilyn" || gameId === "gra_na_p") && (rd.phase !== "voting" || pendingAnswerReviewCount > 0)) ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Gracze przechodzą dalej sami" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button" ${pendingAnswerReviewCount > 0 || ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "disabled" : ""}>🏁 ZAKOŃCZ KONKURENCJĘ<br><small>${pendingAnswerReviewCount > 0 ? "Najpierw zatwierdź hasła" : ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "Poczekaj na koniec czasu" : "Zapisz wynik w Programie TV"}</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
         </div>
         <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(gameId,true)}</div>
         </div>`;
@@ -2339,6 +2389,23 @@
           const idx = Number(btn.getAttribute("data-host-pts-plus2"));
           const teams = room.teams.map((t, i) => i === idx ? { ...t, score: (t.score || 0) + 2 } : t);
           await patchRoomState(room.code, { teams });
+        });
+      });
+
+      document.querySelectorAll("[data-review-answer]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const entryId = btn.getAttribute("data-review-answer");
+          const action = btn.getAttribute("data-review-action");
+          const answerReview = (rd.answerReview || []).map((entry) => {
+            if (String(entry.id) !== String(entryId) || entry.status !== "pending") return entry;
+            return { ...entry, status: action === "accept" ? "accepted" : "rejected" };
+          });
+          const target = (rd.answerReview || []).find((entry) => String(entry.id) === String(entryId));
+          const teams = room.teams.map((team, idx) => idx === Number(target?.teamIdx) && action === "accept"
+            ? { ...team, score: (team.score || 0) + Number(target?.delta || 0) }
+            : team);
+          playTone(action === "accept" ? 820 : 280, 0.1, action === "accept" ? "triangle" : "sawtooth");
+          await patchRoomState(room.code, { teams, roundData: { ...rd, answerReview } });
         });
       });
 
@@ -2374,6 +2441,7 @@
       const nextTurnBtn = document.getElementById("hostNextTurnBtn");
       if (nextTurnBtn) {
         nextTurnBtn.addEventListener("click", async () => {
+          if ((gameId === "marilyn" || gameId === "gra_na_p") && pendingAnswerReviewCount > 0) return;
           if (gameId === "rewolwer") return;
           if (gameId === "spy" && rd.phase === "claim_vote") { alert("Poczekaj na zakończenie głosowania."); return; }
           if (gameId === "9_5s" && rd.phase !== "resolved") {
@@ -2399,7 +2467,8 @@
                 totalTurns: info.totalTurns,
                 secondsLeft: 60,
                 phase: info.isFinished ? "finished" : "running",
-                votes: {}
+                votes: {},
+                answerReview: []
               }
             });
           } else if (gameId === "9_5s") {
@@ -2490,12 +2559,11 @@
     function renderMpJoin(root) {
       setTopbar("🏠 Start", "DOŁĄCZ TELEFONEM", cloudAvailable);
 
-      const teamButtons = TEAM_COLORS.slice(0, 6).map((tc, idx) => `
-        <button type="button" class="pill-choice ${idx === 0 ? "selected" : ""}" data-join-team="${idx}">${tc.dot} ${tc.name}</button>
-      `).join("");
-
       const previewRoom = state.mpRoomCode ? (readLocalRoom(state.mpRoomCode) || state.mpRoomData) : null;
       const previewTeams = previewRoom && Array.isArray(previewRoom.teams) ? previewRoom.teams : [];
+      const teamButtons = (previewTeams.length ? previewTeams : createInitialTeams(6, state.teamNames)).slice(0, 6).map((tc, idx) => `
+        <button type="button" class="pill-choice ${idx === 0 ? "selected" : ""}" data-join-team="${idx}">${tc.dot} ${tc.name}</button>
+      `).join("");
 
       const occupiedSummaryHtml = previewTeams.length ? `
         <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:11.5px;">
@@ -2554,6 +2622,12 @@
         const candidate = joinCodeInput.value.trim();
         if (!/^\d{4}$/.test(candidate)) return;
         const found = await fetchRoomOnce(candidate);
+        if (found && Array.isArray(found.teams)) {
+          document.querySelectorAll("[data-join-team]").forEach((button, idx) => {
+            const team = found.teams[idx];
+            if (team) button.textContent = `${team.dot || TEAM_COLORS[idx]?.dot || "👥"} ${team.name || `Drużyna ${idx + 1}`}`;
+          });
+        }
         const isTvRoom = found && (found.mode === "tv_show" || found.gameId === "tv_show");
         const slotWrap = document.getElementById("joinSlotWrap");
         if (slotWrap) slotWrap.style.display = isTvRoom ? "none" : "block";
@@ -2770,7 +2844,7 @@
         return;
       }
       setTopbar("🏠 Wyjdź", `KONTROLER #${sess.code}`, true);
-      root.innerHTML = `<div id="mpControllerDynamic"></div>`;
+      root.innerHTML = `<div id="mpControllerDynamic" class="mp-controller"></div>`;
       renderMpControllerBody();
     }
 
@@ -2855,20 +2929,12 @@
               <div class="secret-word">${rd.word}</div>
               ${forbiddenHtml}
             </div>
-            ${isClueGiver ? `
+            ${isClueGiver && rd.phase === "running" ? `
               <div class="flex-row">
-                <button class="btn-gold" id="ctrlCorrectBtn" type="button">✓ Zgadł (+2 pkt)</button>
-                <button class="btn-ghost" id="ctrlFailBtn" type="button">✕ Błąd / Pas (-1 pkt)</button>
+                <button class="btn-green" id="ctrlCorrectBtn" type="button">ZGADŁ</button>
+                <button class="btn-red" id="ctrlFailBtn" type="button">PASS</button>
               </div>
-            ` : `
-              <div style="margin-top:8px;">
-                <div style="font-size:12px;font-weight:800;margin-bottom:6px;">🗳️ Głosowanie po turze (czy zgadzasz się z wynikiem?):</div>
-                <div class="flex-row">
-                  <button class="btn-gold" id="ctrlVoteAgreeBtn" type="button">👍 Zgadzam się</button>
-                  <button class="btn-ghost" id="ctrlVoteDisagreeBtn" type="button">👎 Nie zgadzam się</button>
-                </div>
-              </div>
-            `}
+            ` : rd.phase === "voting" ? `<div class="ok-msg">Odpowiedzi czekają na zatwierdzenie przez prowadzącego.</div>` : isClueGiver ? `<div class="ok-msg">Oczekiwanie na kolejną turę.</div>` : `<div class="ok-msg">Obserwujesz hasło. Prowadzący zatwierdzi odpowiedzi po zakończeniu tury.</div>`}
           `;
         }
       } else if (gameId === "spy") {
@@ -2883,17 +2949,17 @@
         const claimOwner = rd.firstClicker && rd.firstClicker.name === sess.name && rd.firstClicker.teamIdx === sess.teamIdx && rd.firstClicker.slot === sess.slot;
         rolePanelHtml = `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🕵️ GRA W SZPIEGA • ${rd.phase === "reveal" ? "ZAPOZNAJ SIĘ Z ROLĄ" : `LOKALIZACJA ${rd.locationRound || 1}/${rd.totalLocationRounds || totalPlayers} • RUNDA PYTAŃ ${rd.questionRound || 1}/2`}</div>
-            ${rd.phase === "reveal" ? `<div class="secret-word" style="font-size:20px;">Najpierw sprawdź swoją rolę</div><p style="font-size:12px;color:var(--muted);">Zapamiętaj lokalizację albo to, że jesteś szpiegiem. Pytania rozpoczną się po decyzji hosta.</p>` : rd.phase === "questions" ? (isMyQuestionTurn ? `<div style="font-size:18px;font-weight:850;margin:8px 0;">Twoje pytanie: „${myQuestion || "—"}”</div><p style="font-size:12px;color:var(--muted);">Odpowiedz teraz. Następna osoba dostanie pytanie po przejściu kolejki.</p>` : `<div class="secret-word" style="font-size:21px;">⏳ Czekaj na swoją kolej</div><p style="font-size:12px;color:var(--muted);">Pytanie otrzymuje teraz inny uczestnik.</p>`) : `<div style="font-size:16px;font-weight:850;margin:8px 0;">${rd.phase === "claim_vote" ? `Wskazanie: ${rd.claimText || "—"}` : rd.phase === "resolved" ? (rd.resultSummary || "Głosowanie zakończone") : rd.phase === "finished" ? "🏁 Wszystkie lokalizacje rozegrane" : "Można wskazać szpiega lub lokalizację"}</div>`}
-            <div style="margin:12px 0;">
-              <button class="btn-ghost" id="ctrlToggleSpyPeekBtn" type="button" style="width:100%;">${state.spyPeekOpen ? "🙈 Ukryj moją rolę / lokalizację" : "👁️ Podejrzyj tylko gdy nikt nie patrzy"}</button>
-              ${state.spyPeekOpen ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);"><div style="font-size:11px;font-weight:800;color:${isSpy ? "#f87171" : "#4ade80"};">${isSpy ? "🕵️ JESTEŚ SZPIEGIEM!" : "📍 TWOJA LOKALIZACJA:"}</div><div class="secret-word" style="font-size:24px;">${isSpy ? "SZPIEG" : rd.location}</div>${isSpy && partner ? `<div style="font-size:12px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong> (${partner.teamName})</div>` : ""}</div>` : ""}
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);text-transform:uppercase;">🕵️ SZPIEG • ${rd.phase === "reveal" ? "SPRAWDŹ SWOJĄ ROLĘ" : `LOKALIZACJA ${rd.locationRound || 1}/${rd.totalLocationRounds || totalPlayers} • PYTANIA ${rd.questionRound || 1}/2`}</div>
+            ${rd.phase === "reveal" ? `<div class="secret-word" style="font-size:22px;">SPRAWDŹ SWOJĄ ROLĘ</div>` : rd.phase === "questions" ? (isMyQuestionTurn ? `<div class="secret-word" style="font-size:25px;">${myQuestion || "—"}</div><button class="btn-green" id="ctrlSpyAnsweredBtn" type="button" style="width:100%;margin-top:12px;">ODPOWIEDZIAŁEM</button>` : `<div class="secret-word" style="font-size:22px;">⏳ CZEKAJ NA SWOJĄ KOLEJ</div>`) : `<div class="secret-word" style="font-size:20px;">${rd.phase === "claim_vote" ? `WSKAZANIE: ${rd.claimText || "—"}` : rd.phase === "resolved" ? (rd.resultSummary || "GŁOSOWANIE ZAKOŃCZONE") : rd.phase === "finished" ? "🏁 KONIEC GRY" : "MOŻNA WSKAZYWAĆ"}</div>`}
+            <div style="margin-top:12px;">
+              <button class="btn-ghost" id="ctrlToggleSpyPeekBtn" type="button" style="width:100%;">${state.spyPeekOpen ? "UKRYJ ROLĘ" : "POKAŻ MOJĄ ROLĘ"}</button>
+              ${state.spyPeekOpen ? `<div style="margin-top:10px;padding:12px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--border-strong);"><div style="font-size:12px;font-weight:900;color:${isSpy ? "#f87171" : "#4ade80"};">${isSpy ? "🕵️ JESTEŚ SZPIEGIEM" : "📍 TWOJA LOKALIZACJA"}</div><div class="secret-word" style="font-size:26px;">${isSpy ? "SZPIEG" : rd.location}</div>${isSpy && partner ? `<div style="font-size:13px;color:var(--accent-gold);">Drugi szpieg: <strong>${partner.name}</strong></div>` : ""}</div>` : ""}
             </div>
           </div>
-          ${!rd.firstClicker && !["reveal","finished"].includes(rd.phase) ? `<div class="flex-row"><button class="btn-gold" id="ctrlSpyFirstClickBtn" type="button" style="width:100%;">🚨 Wskaż szpiega / lokalizację</button></div>` : ""}
-          ${rd.firstClicker ? `<div class="ok-msg">Pierwsze wskazanie: <strong>${rd.firstClicker.name}</strong> — ${rd.claimText || ""}</div>` : ""}
-          ${rd.phase === "claim_vote" && !claimOwner ? `<div style="font-size:12px;font-weight:800;margin:8px 0 6px;">🗳️ Czy uznajesz to wskazanie?</div><div class="flex-row"><button class="btn-gold" id="ctrlSpyVoteYesBtn" type="button">👍 Zaliczyć</button><button class="btn-ghost" id="ctrlSpyVoteNoBtn" type="button">👎 Odrzucić</button></div>` : ""}
-          ${rd.phase === "claim_vote" && claimOwner ? `<p style="font-size:12px;color:var(--muted);">Czekaj na głosy pozostałych uczestników.</p>` : ""}
+          ${!rd.firstClicker && !["reveal","finished"].includes(rd.phase) ? `<div class="flex-row"><button class="btn-gold" id="${isSpy ? "ctrlSpyGuessLocationBtn" : "ctrlSpyPointSpyBtn"}" type="button" style="width:100%;">${isSpy ? "ZGADNIJ LOKALIZACJĘ" : "WSKAŻ SZPIEGA"}</button></div>` : ""}
+          ${rd.firstClicker ? `<div class="ok-msg">Wskazanie: <strong>${rd.firstClicker.name}</strong> — ${rd.claimText || ""}</div>` : ""}
+          ${rd.phase === "claim_vote" && !claimOwner ? `<div style="font-size:13px;font-weight:900;margin:10px 0 7px;">CZY WSKAZANIE JEST PRAWIDŁOWE?</div><div class="flex-row"><button class="btn-gold" id="ctrlSpyVoteYesBtn" type="button">TAK</button><button class="btn-ghost" id="ctrlSpyVoteNoBtn" type="button">NIE</button></div>` : ""}
+          ${rd.phase === "claim_vote" && claimOwner ? `<p style="font-size:13px;color:var(--muted);">Czekaj na głosy pozostałych graczy.</p>` : ""}
         `;
       } else if (gameId === "rewolwer") {
         const isClueGiver = rd.clueSlot === sess.slot;
@@ -2992,19 +3058,29 @@
       const cBtn = document.getElementById("ctrlCorrectBtn");
       if (cBtn) {
         cBtn.addEventListener("click", async () => {
+          if (rd.phase !== "running") return;
           playTone(740, 0.12);
           const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-          const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) + 2 } : t);
+          const answerReview = [...(rd.answerReview || []), {
+            id: `${Date.now()}_${sess.teamIdx}_${sess.slot}`,
+            teamIdx: info.teamIdx,
+            teamName: room.teams[info.teamIdx]?.name || "Drużyna",
+            word: rd.word,
+            byName: sess.name,
+            action: "hit",
+            delta: 2,
+            status: "pending"
+          }];
           const nextItem = pickItemForRound(gameId, (rd.cardSeed || 0) + 1);
           await patchRoomState(room.code, {
-            teams,
             roundData: {
               ...rd,
+              answerReview,
               word: nextItem.word,
               forbidden: nextItem.forbidden || [],
               cardSeed: (rd.cardSeed || 0) + 1,
-              proposedDelta: 2,
-              proposedLabel: "Zgadł (+2 pkt)"
+              proposedDelta: 0,
+              proposedLabel: "Odpowiedź oczekuje na zatwierdzenie"
             }
           });
         });
@@ -3013,19 +3089,29 @@
       const fBtn = document.getElementById("ctrlFailBtn");
       if (fBtn) {
         fBtn.addEventListener("click", async () => {
+          if (rd.phase !== "running") return;
           playTone(260, 0.16, "sawtooth");
           const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
-          const teams = room.teams.map((t, i) => i === info.teamIdx ? { ...t, score: (t.score || 0) - 1 } : t);
+          const answerReview = [...(rd.answerReview || []), {
+            id: `${Date.now()}_${sess.teamIdx}_${sess.slot}`,
+            teamIdx: info.teamIdx,
+            teamName: room.teams[info.teamIdx]?.name || "Drużyna",
+            word: rd.word,
+            byName: sess.name,
+            action: "pass",
+            delta: -1,
+            status: "pending"
+          }];
           const nextItem = pickItemForRound(gameId, (rd.cardSeed || 0) + 1);
           await patchRoomState(room.code, {
-            teams,
             roundData: {
               ...rd,
+              answerReview,
               word: nextItem.word,
               forbidden: nextItem.forbidden || [],
               cardSeed: (rd.cardSeed || 0) + 1,
-              proposedDelta: -1,
-              proposedLabel: "Błąd / Pas (-1 pkt)"
+              proposedDelta: 0,
+              proposedLabel: "Pass oczekuje na zatwierdzenie"
             }
           });
         });
@@ -3047,6 +3133,23 @@
         });
       }
 
+      const spyAnsweredBtn = document.getElementById("ctrlSpyAnsweredBtn");
+      if (spyAnsweredBtn) {
+        spyAnsweredBtn.addEventListener("click", async () => {
+          const totalPlayers = room.teams.length * 2;
+          const currentIdx = Number(rd.questionTurnIdx || 0);
+          const ownSlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
+          if (rd.phase !== "questions" || ownSlotIdx !== currentIdx) return;
+          if (currentIdx + 1 < totalPlayers) {
+            await patchRoomState(room.code, { roundData: { ...rd, questionTurnIdx: currentIdx + 1 } });
+          } else if ((rd.questionRound || 1) === 1) {
+            await patchRoomState(room.code, { roundData: { ...rd, questionRound: 2, questionTurnIdx: 0 } });
+          } else {
+            await patchRoomState(room.code, { roundData: { ...rd, phase: "buzzer" } });
+          }
+        });
+      }
+
       const peekBtn = document.getElementById("ctrlToggleSpyPeekBtn");
       if (peekBtn) {
         peekBtn.addEventListener("click", () => {
@@ -3055,18 +3158,30 @@
         });
       }
 
-      const spyFirstBtn = document.getElementById("ctrlSpyFirstClickBtn");
-      if (spyFirstBtn) {
-        spyFirstBtn.addEventListener("click", async () => {
-          if (rd.firstClicker || rd.phase === "finished") return;
-          const claimText = (window.prompt("Wpisz imię i nazwisko osoby, którą wskazujesz jako szpiega, albo nazwę lokalizacji:") || "").trim();
-          if (!claimText) return;
-          playTone(880, 0.14);
-          await patchRoomState(room.code, {
-            roundData: { ...rd, firstClicker: { name: sess.name, teamIdx: sess.teamIdx, slot: sess.slot }, claimText, phase: "claim_vote", votes: {} }
-          });
+      const submitSpyClaim = async (claimKind) => {
+        if (rd.firstClicker || ["reveal","finished","claim_vote","resolved"].includes(rd.phase)) return;
+        const ownSlotIdx = sess.teamIdx * 2 + (sess.slot === "B" ? 1 : 0);
+        const playerIsSpy = (rd.spySlots || []).includes(ownSlotIdx);
+        if ((claimKind === "location" && !playerIsSpy) || (claimKind === "spy" && playerIsSpy)) return;
+        const promptText = claimKind === "location" ? "Wpisz nazwę lokalizacji:" : "Wpisz imię osoby, którą wskazujesz jako szpiega:";
+        const claimText = (window.prompt(promptText) || "").trim().replace(/\s+/g, " ");
+        if (!claimText) return;
+        playTone(880, 0.14);
+        await patchRoomState(room.code, {
+          roundData: {
+            ...rd,
+            firstClicker: { name: sess.name, teamIdx: sess.teamIdx, slot: sess.slot },
+            claimKind,
+            claimText,
+            phase: "claim_vote",
+            votes: {}
+          }
         });
-      }
+      };
+      const spyGuessLocationBtn = document.getElementById("ctrlSpyGuessLocationBtn");
+      if (spyGuessLocationBtn) spyGuessLocationBtn.addEventListener("click", () => submitSpyClaim("location"));
+      const spyPointSpyBtn = document.getElementById("ctrlSpyPointSpyBtn");
+      if (spyPointSpyBtn) spyPointSpyBtn.addEventListener("click", () => submitSpyClaim("spy"));
       const spyVoteYes = document.getElementById("ctrlSpyVoteYesBtn");
       const spyVoteNo = document.getElementById("ctrlSpyVoteNoBtn");
       const castSpyVote = async (vote) => {
@@ -3075,12 +3190,33 @@
         const votes = { ...(rd.votes || {}), [key]: vote };
         const eligible = Math.max(0, countJoinedPlayers(room.teams) - 1);
         const voteValues = Object.values(votes);
-        if (eligible > 0 && voteValues.length >= eligible) {
-          const yes = voteValues.filter(v => v === "yes").length;
-          const accepted = yes / eligible > 0.5;
-          const teams = room.teams.map((t, i) => i === Number(rd.firstClicker.teamIdx) && accepted ? { ...t, score: (t.score || 0) + 2 } : t);
+        const yes = voteValues.filter(v => v === "yes").length;
+        const no = voteValues.filter(v => v === "no").length;
+        const accepted = eligible > 0 && yes / eligible > 0.5;
+        const rejectedByMajority = eligible > 0 && no / eligible > 0.5;
+        const votingFinished = eligible > 0 && (accepted || rejectedByMajority || voteValues.length >= eligible);
+        if (votingFinished) {
+          let isCorrect = false;
+          if (rd.claimKind === "location") {
+            isCorrect = normalizeAnswerText(rd.claimText) === normalizeAnswerText(rd.location);
+          } else if (rd.claimKind === "spy") {
+            const spyNames = (rd.spySlots || []).map((slotIdx) => {
+              const team = room.teams[Math.floor(slotIdx / 2)];
+              const slot = slotIdx % 2 === 0 ? "A" : "B";
+              return getPlayerName(team?.players?.[slot]);
+            }).filter(Boolean);
+            isCorrect = spyNames.some((name) => normalizeAnswerText(name) === normalizeAnswerText(rd.claimText));
+          }
+          const award = accepted && isCorrect;
+          const winnerTeamIdx = Number(rd.firstClicker.teamIdx);
+          const teams = room.teams.map((t, i) => i === winnerTeamIdx && award ? { ...t, score: (t.score || 0) + 2 } : t);
           const nextPhase = (rd.locationRound || 1) >= (rd.totalLocationRounds || room.teams.length * 2) ? "finished" : "resolved";
-          await patchRoomState(room.code, { teams, roundData: { ...rd, votes, phase: nextPhase, resultSummary: accepted ? `Większość zaakceptowała wskazanie. +2 pkt dla ${room.teams[rd.firstClicker.teamIdx]?.name || "drużyny"}.` : "Większość odrzuciła wskazanie. Bez punktów." } });
+          const resultSummary = award
+            ? `Prawidłowe wskazanie! +2 pkt dla ${room.teams[winnerTeamIdx]?.name || "drużyny"}.`
+            : accepted
+              ? "Głosowanie zaakceptowało odpowiedź, ale wskazanie było nieprawidłowe. Bez punktów."
+              : "Większość odrzuciła wskazanie. Bez punktów.";
+          await patchRoomState(room.code, { teams, roundData: { ...rd, votes, phase: nextPhase, resultSummary } });
         } else {
           await patchRoomState(room.code, { roundData: { ...rd, votes } });
         }
@@ -3187,6 +3323,18 @@
         });
       }
       bindPoolResetButtons();
+      document.querySelectorAll(".mp-controller button:not([data-double-lock])").forEach((button) => {
+        button.setAttribute("data-double-lock", "1");
+        button.addEventListener("click", () => {
+          if (button.dataset.tapLocked === "1") return;
+          button.dataset.tapLocked = "1";
+          button.disabled = true;
+          setTimeout(() => {
+            button.dataset.tapLocked = "0";
+            button.disabled = false;
+          }, 1200);
+        });
+      });
     }
 
     // --- TRYB NA 1 TELEFONIE (LOKALNY) ---
@@ -3196,7 +3344,7 @@
       state.lastSpyQuestionSpoken = "";
       state.lastRysiekGameComment = "";
       state.spyPeekOpen = false;
-      const teams = createInitialTeams(pairCount);
+      const teams = createInitialTeams(pairCount, state.teamNames);
       teams.forEach((team, idx) => { team.players = { A: { name: String(names?.[`${idx}_A`] || `Gracz ${idx + 1}A`), ready: true }, B: { name: String(names?.[`${idx}_B`] || `Gracz ${idx + 1}B`), ready: true } }; });
       state.localGame = { gameId, mode, pairCount, round: 0, teams, roundData: buildInitialRoundData(gameId, 0, pairCount) };
     }
@@ -3656,7 +3804,7 @@
       const shuffled = [...GAMES].sort(() => Math.random() - 0.5).slice(0, 3);
       state.tvState = {
         pairCount: state.pairCount,
-        teams: createInitialTeams(state.pairCount),
+        teams: createInitialTeams(state.pairCount, state.teamNames),
         lineup: shuffled,
         stage: "game", // game | tiebreaker | final_bomb | finished
         gameIndex: 0,
@@ -3689,7 +3837,7 @@
         activeGameId: null,
         phase: "tv_break",
         pairCount: state.tvState.pairCount,
-        teams: createInitialTeams(state.tvState.pairCount),
+        teams: createInitialTeams(state.tvState.pairCount, state.teamNames),
         tvState: state.tvState,
         tvParticipants: [],
         createdAt: Date.now(),
@@ -4132,7 +4280,12 @@
         jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot} ${jt.name} – punkty z tej konkurencji będą podwojone przy ręcznym rozliczeniu przez hosta.</div></div>`;
       }
 
+      const tvTeamNameSetup = state.tvRoomRole === "local" && s.competitionStatus === "ready" && s.gameIndex === 0 ? `
+        <div class="host-team-list" style="margin:0 0 12px;">
+          ${s.teams.map((team, idx) => `<div class="host-team-card"><strong>${team.dot} DRUŻYNA ${idx + 1}</strong><input class="input-control" data-tv-team-name="${idx}" maxlength="24" value="${String(team.name || "").replace(/"/g,"&quot;")}" style="width:100%;margin-top:7px;"></div>`).join("")}
+        </div>` : "";
       const roomInfoHtml = state.tvRoomRole === "local" ? `
+        ${tvTeamNameSetup}
         <div class="flex-row" style="justify-content:center;margin:0 0 14px;">
           <button class="btn-gold" id="tvCreateRoomBtn" type="button">💻 Uruchom multiplayer (Host)</button>
           <button class="btn-ghost" id="tvJoinRoomBtn" type="button">📱 Dołącz telefonem</button>
@@ -4141,7 +4294,7 @@
           <div style="font-size:11px;font-weight:900;color:var(--accent-gold);">${state.tvRoomRole === "host" ? "HOST • KOD DOŁĄCZANIA" : "POŁĄCZONO Z PROGRAMEM TV"}</div>
           <div class="secret-word" style="font-size:30px;letter-spacing:5px;">${state.mpRoomCode}</div>
           <div style="font-size:12px;color:var(--muted);">Host na komputerze • uczestnicy oglądają aktualny przebieg na telefonach</div>
-          ${state.tvRoomRole === "host" ? `<div style="margin-top:8px;font-size:12px;">Uczestnicy: ${(state.tvParticipants || []).map((p) => `${TEAM_COLORS[p.teamIdx]?.dot || "👤"} ${p.name} (${TEAM_COLORS[p.teamIdx]?.name || "Drużyna"})`).join(" • ") || "Jeszcze nikt nie dołączył"}</div>` : `<div style="margin-top:8px;font-size:12px;">Twój udział: ${state.controllerSession?.name || "uczestnik"} • ${TEAM_COLORS[state.controllerSession?.teamIdx]?.name || "Drużyna"}</div>`}
+          ${state.tvRoomRole === "host" ? `<div style="margin-top:8px;font-size:12px;">Uczestnicy: ${(state.tvParticipants || []).map((p) => `${TEAM_COLORS[p.teamIdx]?.dot || "👤"} ${p.name} (${s.teams[p.teamIdx]?.name || "Drużyna"})`).join(" • ") || "Jeszcze nikt nie dołączył"}</div>` : `<div style="margin-top:8px;font-size:12px;">Twój udział: ${state.controllerSession?.name || "uczestnik"} • ${s.teams[state.controllerSession?.teamIdx]?.name || "Drużyna"}</div>`}
         </div>`;
       root.innerHTML = `
         <div class="card-panel tv-control-room">
@@ -4153,6 +4306,16 @@
           ${contentHtml}
         </div>
       `;
+      document.querySelectorAll("[data-tv-team-name]").forEach((input) => {
+        input.addEventListener("change", () => {
+          const idx = Number(input.getAttribute("data-tv-team-name"));
+          if (!Number.isInteger(idx) || !s.teams[idx]) return;
+          const clean = input.value.trim().replace(/\s+/g, " ").slice(0, 24) || `Drużyna ${idx + 1}`;
+          s.teams[idx].name = clean;
+          state.teamNames[idx] = clean;
+          if (state.mpRoomData?.teams?.[idx]) state.mpRoomData.teams[idx].name = clean;
+        });
+      });
       const tvRysiekReplayBtn = document.getElementById("tvRysiekReplayBtn");
       if (tvRysiekReplayBtn) tvRysiekReplayBtn.addEventListener("click", () => replayLastRysiekAudio("powitania", "rysiek_start_tv"));
       const tvCreateBtn = document.getElementById("tvCreateRoomBtn");

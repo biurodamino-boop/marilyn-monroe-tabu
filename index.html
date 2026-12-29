@@ -1493,13 +1493,18 @@
       const clean = String(code).trim();
       const current = state.mpRoomData || readLocalRoom(clean) || {};
       const next = { ...current, ...patchObj, code: clean, updatedAt: Date.now() };
+      state.lastRoomSyncError = null;
       writeLocalRoom(clean, next);
       state.mpRoomData = next;
 
+      // Lokalny Program TV korzysta z tego samego silnika gier, ale bez Firebase.
+      if (current.localOnly) return next;
       if (cloudAvailable && rtdb) {
         try {
           await update(ref(rtdb, `rooms/${clean}`), { ...patchObj, updatedAt: Date.now() });
-        } catch (_) {}
+        } catch (err) {
+          state.lastRoomSyncError = err?.message || "Nieznany błąd zapisu Firebase";
+        }
       }
       return next;
     }
@@ -3712,9 +3717,27 @@
     }
 
     async function startTvCompetition() {
-      const room = state.mpRoomData;
       const s = state.tvState;
-      if (!room || !s || state.tvRoomRole !== "host" || s.stage !== "game" || s.competitionStatus === "active") return;
+      if (!s || !["host", "local"].includes(state.tvRoomRole) || s.stage !== "game" || s.competitionStatus === "active") return;
+      // W trybie lokalnym tworzymy wirtualny pokój. Dzięki temu konkurencje
+      // przechodzą przez ten sam ekran i mechanikę co multiplayer, bez telefonu/Firebase.
+      if (state.tvRoomRole === "local" && !state.mpRoomData?.localOnly) {
+        const localTeams = createInitialTeams(s.pairCount).map((team, idx) => ({
+          ...team,
+          players: {
+            A: { name: `D${idx + 1} Osoba A`, ready: true },
+            B: { name: `D${idx + 1} Osoba B`, ready: true }
+          }
+        }));
+        state.mpRoomCode = "LOCALTV";
+        state.mpRoomData = {
+          code: "LOCALTV", gameId: "tv_show", mode: "tv_show", localOnly: true,
+          activeGameId: null, phase: "tv_break", pairCount: s.pairCount,
+          teams: localTeams, tvState: s, tvParticipants: [], createdAt: Date.now()
+        };
+      }
+      const room = state.mpRoomData;
+      if (!room || (!room.localOnly && state.tvRoomRole !== "host")) return;
       const selected = s.lineup[s.gameIndex];
       if (!selected) { alert("Nie znaleziono kolejnej konkurencji w Programie TV."); return; }
       const selectedPool = Array.isArray(DECK[selected.id]) ? DECK[selected.id] : [];
@@ -3725,7 +3748,7 @@
         players: { ...(t.players || {}) }
       }));
       const joined = countJoinedPlayers(roster);
-      if (joined < 2) {
+      if (!room.localOnly && joined < 2) {
         alert("Do gry potrzebne są co najmniej 2 osoby. Uczestnicy muszą dołączyć do pokoju z telefonów.");
         return;
       }
@@ -3742,6 +3765,14 @@
         teams: roster,
         tvState: s
       });
+      if (!room.localOnly && state.lastRoomSyncError) {
+        state.tvState.competitionStatus = "ready";
+        state.mpRoomData = room;
+        writeLocalRoom(room.code, room);
+        alert(`Nie udało się uruchomić konkurencji na telefonach. Firebase: ${state.lastRoomSyncError}`);
+        render();
+        return;
+      }
       state.mpRoomData = { ...state.mpRoomData, activeGameId: selected.id, phase: "playing", round: 1, roundData: freshRound, teams: roster, tvState: s };
       state.screen = "mp_host";
       render();
@@ -3750,7 +3781,7 @@
     async function finishTvCompetition() {
       const room = state.mpRoomData;
       const s = state.tvState;
-      if (!room || !s || state.tvRoomRole !== "host" || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
+      if (!room || !s || !["host", "local"].includes(state.tvRoomRole) || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
       const gameScores = room.teams || [];
       playRysiekPool("ranking", "", 8);
       s.teams = s.teams.map((tvTeam, idx) => {
@@ -3778,7 +3809,7 @@
     }
 
     async function persistTvState() {
-      if (state.tvRoomRole !== "host" || !state.mpRoomCode || !state.tvState) return;
+      if (!["host", "local"].includes(state.tvRoomRole) || !state.mpRoomCode || !state.tvState) return;
       await patchRoomState(state.mpRoomCode, { tvState: state.tvState });
     }
 
@@ -3819,7 +3850,7 @@
 
     function renderTvShow(root) {
       if (!state.tvState) initTvShow();
-      const label = state.tvRoomRole === "host" ? `PROGRAM TV • HOST #${state.mpRoomCode}` : state.tvRoomRole === "participant" ? `PROGRAM TV • POKÓJ #${state.mpRoomCode}` : "PROGRAM TV • 3 GRY + BOMBA";
+      const label = state.tvRoomRole === "host" ? `PROGRAM TV • HOST #${state.mpRoomCode}` : state.tvRoomRole === "participant" ? `PROGRAM TV • POKÓJ #${state.mpRoomCode}` : "PROGRAM TV • TRYB LOKALNY";
       setTopbar("🏠 Start", label, state.tvRoomRole !== "local");
       renderTvShowBody(root);
     }
@@ -4014,7 +4045,7 @@
             <div class="secret-word">${curGame.icon} ${curGame.name}</div>
             <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">Wynik tej konkurencji host zapisuje w tabeli programu. Dwie najlepsze drużyny po trzech grach awansują do BOMBY.</p>
           </div>
-          ${readOnly ? "" : state.tvRoomRole === "host" ? `<div class="flex-row">
+          ${readOnly ? "" : ["host", "local"].includes(state.tvRoomRole) ? `<div class="flex-row">
             ${s.competitionStatus === "completed" ? `<button class="btn-red" id="tvNextStageBtn" type="button">${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}</button>` : `<button class="btn-gold" id="tvStartCompetitionBtn" type="button">▶ ROZPOCZNIJ KONKURENCJĘ</button>`}
           </div>` : `<p style="font-size:12px;color:var(--muted);">Aby uruchomić prawdziwą konkurencję z telefonami uczestników, utwórz pokój multiplayer przyciskiem powyżej.</p>`}
         `;

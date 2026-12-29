@@ -1444,7 +1444,7 @@
 
       if (gameId === "rewolwer") {
         // Koniec po dwóch trafieniach na drużynę: 2 drużyny = 4, 3 = 6 itd.
-        return { word: item.word, cardSeed: roundIdx, solvedCount: 0, targetSolved: 2 * n, phase: "playing", roundSolved: false, clueSlot: "A", guessSlot: "B", lastWinnerIdx: null };
+        return { word: item.word, cardSeed: roundIdx, attemptCount: 0, maxAttempts: 4 * n, solvedCount: 0, targetSolved: 2 * n, phase: "playing", roundSolved: false, clueSlot: "A", guessSlot: "B", lastWinnerIdx: null };
       }
 
       if (gameId === "9_5s") {
@@ -2443,7 +2443,7 @@
         </div>
         <section class="host-team-list">${teamCards}</section>
         <div class="host-controls">
-          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Postęp: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} trafień. Kolejka zmienia się automatycznie po każdym trafieniu.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "questions" || rd.phase === "claim_vote" || rd.phase === "finished") || ((gameId === "marilyn" || gameId === "gra_na_p") && (rd.phase !== "voting" || pendingAnswerReviewCount > 0)) ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Gracze przechodzą dalej sami" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Trafienia: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} • Próby: ${rd.attemptCount || 0}/${rd.maxAttempts || room.teams.length * 4}. Po każdej próbie zmieniają się role.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "questions" || rd.phase === "claim_vote" || rd.phase === "finished") || ((gameId === "marilyn" || gameId === "gra_na_p") && (rd.phase !== "voting" || pendingAnswerReviewCount > 0)) ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Gracze przechodzą dalej sami" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
           <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button" ${pendingAnswerReviewCount > 0 || ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "disabled" : ""}>🏁 ZAKOŃCZ KONKURENCJĘ<br><small>${pendingAnswerReviewCount > 0 ? "Najpierw zatwierdź hasła" : ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "Poczekaj na koniec czasu" : "Zapisz wynik w Programie TV"}</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
         </div>
         <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(gameId,true)}</div>
@@ -3058,8 +3058,8 @@
           <div class="secret-box" style="text-align:center;">
             <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA KOLEJ – ZGADUJESZ</div>
             <div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div>
-            <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi osoby A ze swojej drużyny.</p>
-            ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<button class="btn-green" id="ctrlRevHitBtn" type="button" style="width:100%;font-size:18px;">✓ ZGADŁ +2 PKT</button>`}
+            <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi swojego partnera z drużyny. Osoba podpowiadająca widzi hasło, Ty go nie widzisz.</p>
+            ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<div class="flex-row" style="gap:8px;"><button class="btn-green" id="ctrlRevHitBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">✓ ZGADŁ +2 PKT</button><button class="btn-red" id="ctrlRevMissBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">NIE ZGADŁ</button></div>`}
           </div>`;
       } else if (gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
@@ -3310,22 +3310,38 @@
       if (spyVoteYes) spyVoteYes.addEventListener("click", () => castSpyVote("yes"));
       if (spyVoteNo) spyVoteNo.addEventListener("click", () => castSpyVote("no"));
 
-      const rhBtn = document.getElementById("ctrlRevHitBtn");
-      if (rhBtn) {
-        rhBtn.addEventListener("click", async () => {
-          if (rd.roundSolved) return;
-          playTone(760, 0.12);
-          const winIdx = sess.teamIdx;
-          const teams = room.teams.map((t, i) => i === winIdx ? { ...t, score: (t.score || 0) + 2 } : t);
-          const nextSolved = (rd.solvedCount || 0) + 1;
-          const targetSolved = Number(rd.targetSolved || (room.teams.length * 2));
-          const isFinished = nextSolved >= targetSolved;
-          const clueSlot = rd.clueSlot === "A" ? "B" : "A";
-          const nextSeed = (rd.cardSeed || 0) + 1;
-          const nextItem = isFinished ? null : pickItemForRound("rewolwer", nextSeed);
-          await patchRoomState(room.code, { teams, roundData: { ...rd, ...(nextItem ? { word: nextItem.word, cardSeed: nextSeed } : {}), solvedCount: nextSolved, targetSolved, phase: isFinished ? "finished" : "playing", roundSolved: isFinished, clueSlot, guessSlot: clueSlot === "A" ? "B" : "A", lastWinnerIdx: winIdx } });
+      const advanceRevolverAttempt = async (wasHit) => {
+        if (rd.phase === "finished" || rd.roundSolved) return;
+        const attemptCount = Number(rd.attemptCount || 0) + 1;
+        const solvedCount = Number(rd.solvedCount || 0) + (wasHit ? 1 : 0);
+        const targetSolved = Number(rd.targetSolved || (room.teams.length * 2));
+        const maxAttempts = Number(rd.maxAttempts || (room.teams.length * 4));
+        const isFinished = solvedCount >= targetSolved || attemptCount >= maxAttempts;
+        const clueSlot = rd.clueSlot === "A" ? "B" : "A";
+        const nextSeed = (rd.cardSeed || 0) + 1;
+        const nextItem = isFinished ? null : pickItemForRound("rewolwer", nextSeed);
+        const teams = wasHit
+          ? room.teams.map((t, i) => i === sess.teamIdx ? { ...t, score: (t.score || 0) + 2 } : t)
+          : room.teams;
+        if (wasHit) playTone(760, 0.12);
+        await patchRoomState(room.code, {
+          teams,
+          roundData: {
+            ...rd,
+            ...(nextItem ? { word: nextItem.word, cardSeed: nextSeed } : {}),
+            attemptCount, maxAttempts, solvedCount, targetSolved,
+            phase: isFinished ? "finished" : "playing",
+            roundSolved: false,
+            clueSlot, guessSlot: clueSlot === "A" ? "B" : "A",
+            lastWinnerIdx: wasHit ? sess.teamIdx : (rd.lastWinnerIdx ?? null),
+            lastAttemptResult: wasHit ? `${sess.name} odgadł hasło (+2 pkt).` : `${sess.name} nie odgadł.`
+          }
         });
-      }
+      };
+      const rhBtn = document.getElementById("ctrlRevHitBtn");
+      if (rhBtn) rhBtn.addEventListener("click", () => advanceRevolverAttempt(true));
+      const rmBtn = document.getElementById("ctrlRevMissBtn");
+      if (rmBtn) rmBtn.addEventListener("click", () => advanceRevolverAttempt(false));
 
 
       const pBtn = document.getElementById("ctrlPlusAnsBtn");
@@ -4270,14 +4286,18 @@
       }
 
       let jokerHtml = "";
-      if (!readOnly && s.stage === "game" && s.jokerOfferPending && s.jokerOfferTeamIdx !== null) {
-        const jt = s.teams[s.jokerOfferTeamIdx];
-        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER – PROPOZYCJA DLA OSTATNIEJ DRUŻYNY</div><p style="margin:7px 0;color:var(--text);font-size:13px;">${jt.dot} <strong>${jt.name}</strong> może podwoić punkty zdobyte w następnej konkurencji. Joker jest dobrowolny i dostępny tylko raz w całym programie.</p><div class="flex-row"><button class="btn-gold" id="tvAcceptJokerBtn" type="button">🃏 Przyznaj Jokera</button><button class="btn-ghost" id="tvDeclineJokerBtn" type="button">Nie bierze – zachowaj Jokera</button></div></div>`;
+      if (!readOnly && s.stage === "game" && s.jokerOfferPending && Number.isInteger(s.jokerOfferTeamIdx) && s.jokerOfferTeamIdx >= 0) {
+        const jt = s.teams?.[s.jokerOfferTeamIdx];
+        jokerHtml = jt
+          ? `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER – PROPOZYCJA DLA OSTATNIEJ DRUŻYNY</div><p style="margin:7px 0;color:var(--text);font-size:13px;">${jt.dot || "👥"} <strong>${jt.name || `Drużyna ${s.jokerOfferTeamIdx + 1}`}</strong> może podwoić punkty zdobyte w następnej konkurencji. Joker jest dobrowolny i dostępny tylko raz w całym programie.</p><div class="flex-row"><button class="btn-gold" id="tvAcceptJokerBtn" type="button">🃏 Przyznaj Jokera</button><button class="btn-ghost" id="tvDeclineJokerBtn" type="button">Nie bierze – zachowaj Jokera</button></div></div>`
+          : `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER</div><p>Nie można wskazać drużyny do Jokera — dane rankingu zostały odświeżone. Wybierz drużynę ponownie po aktualizacji rankingu.</p></div>`;
       } else if (s.jokerUsed) {
         jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER WYKORZYSTANY</div><div style="font-size:12px;color:var(--muted);">W tym programie nie można już przyznać kolejnego Jokera.</div></div>`;
-      } else if (s.jokerArmedTeamIdx !== null) {
-        const jt = s.teams[s.jokerArmedTeamIdx];
-        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot} ${jt.name} – punkty zdobyte w tej konkurencji zostaną automatycznie podwojone.</div></div>`;
+      } else if (Number.isInteger(s.jokerArmedTeamIdx) && s.jokerArmedTeamIdx >= 0) {
+        const jt = s.teams?.[s.jokerArmedTeamIdx];
+        jokerHtml = jt
+          ? `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot || "👥"} ${jt.name || `Drużyna ${s.jokerArmedTeamIdx + 1}`} – punkty zdobyte w tej konkurencji zostaną automatycznie podwojone.</div></div>`
+          : `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER</div><div style="font-size:12px;color:var(--muted);">Wskazana drużyna nie istnieje w aktualnym rankingu. Joker zostanie wyłączony.</div></div>`;
       }
 
       const tvTeamNameSetup = state.tvRoomRole === "local" && s.competitionStatus === "ready" && s.gameIndex === 0 ? `

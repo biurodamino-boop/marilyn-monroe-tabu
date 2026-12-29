@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./program-tv/tv-style.css">
   <style>
     :root {
       --bg-main: #0c0709;
@@ -1042,8 +1043,10 @@
 
   <script type="module">
     import { DECK } from "./database.js";
+    import { createTvEngine } from "./program-tv/tv-engine.js";
+    import { renderTvHostCompetition, renderTvPlayer, bindTvHostActions } from "./program-tv/tv-controller.js";
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getDatabase, ref, set, get, onValue, update, remove } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+    import { getDatabase, ref, set, get, onValue, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCmdlt-z4yNRPzY0RH2fYSM0mqOXnyVopY",
@@ -1129,6 +1132,22 @@
       timerInterval: null,
       spyPeekOpen: false
     };
+
+    const tvEngine = createTvEngine({
+      getState: () => state,
+      getRoom: () => state.mpRoomData,
+      getDeck: () => DECK,
+      patchRoomState,
+      commitTvState,
+      playTone,
+      playGameIntro: (gameId) => playRysiekAudio(getRysiekStartFile(gameId), "powitania"),
+      playRanking: () => playRysiekPool("ranking", "", 8),
+      playComment: () => playRysiekPool("komentarze", "", 11),
+      refresh: () => {
+        if (state.screen === "tv_show") renderTvShowBody(document.getElementById("appRoot"));
+        else if (state.screen === "mp_controller") renderMpControllerBody();
+      }
+    });
 
     let audioCtx = null;
     const activeToneNodes = new Set();
@@ -1521,7 +1540,7 @@
       writeLocalRoom(clean, next);
       state.mpRoomData = next;
 
-      // Lokalny Program TV korzysta z tego samego silnika gier, ale bez Firebase.
+      // Lokalny Program TV używa własnego silnika konkurencji, bez Firebase.
       if (current.localOnly) return next;
       if (cloudAvailable && rtdb) {
         try {
@@ -1531,6 +1550,66 @@
         }
       }
       return next;
+    }
+
+    async function commitTvState(code, proposedTvState) {
+      const clean = String(code).trim();
+      if (!cloudAvailable || !rtdb) {
+        await patchRoomState(clean, { tvState: proposedTvState });
+        return state.mpRoomData;
+      }
+      state.lastRoomSyncError = null;
+      try {
+        const result = await runTransaction(ref(rtdb, `rooms/${clean}`), (current) => {
+          if (!current) return current;
+          const oldTv = current.tvState || {};
+          const incoming = proposedTvState || {};
+          const oldComp = oldTv.competition || {};
+          const nextComp = incoming.competition || {};
+          const mergedComp = { ...oldComp, ...nextComp };
+          // Zachowaj równoległe głosy, ujawnienia ról i zgłoszenia odpowiedzi.
+          if (oldComp.votes || nextComp.votes) mergedComp.votes = { ...(oldComp.votes || {}), ...(nextComp.votes || {}) };
+          if (oldComp.revealed || nextComp.revealed) mergedComp.revealed = { ...(oldComp.revealed || {}), ...(nextComp.revealed || {}) };
+          if (oldComp.pending || nextComp.pending) {
+            const byId = new Map();
+            [...(oldComp.pending || []), ...(nextComp.pending || [])].forEach((item) => {
+              const previous = byId.get(item.id);
+              byId.set(item.id, previous && previous.status !== "pending" && item.status === "pending" ? previous : item);
+            });
+            mergedComp.pending = [...byId.values()];
+          }
+          // Pierwsze zgłoszenie szpiega wygrywa; kolejne telefony nie nadpisują claim.
+          if (oldComp.claim && oldComp.phase === "claim_vote") {
+            mergedComp.claim = oldComp.claim;
+            mergedComp.phase = oldComp.phase;
+          }
+          // Spóźniony zapis głosu nie może cofnąć już rozstrzygniętej rundy.
+          const sameStep = oldComp.gameId === nextComp.gameId && Number(oldComp.turnIdx || 0) === Number(nextComp.turnIdx || 0) && Number(oldComp.locationRound || 0) === Number(nextComp.locationRound || 0);
+          const phaseOrder = oldComp.gameId === "spy" ? { reveal: 0, questions: 1, claim: 2, claim_vote: 3, resolved: 4, completed: 5 } :
+            ["marilyn", "gra_na_p"].includes(oldComp.gameId) ? { running: 0, review: 1, completed: 2 } :
+            oldComp.gameId === "9_5s" ? { running: 0, voting: 1, resolved: 2, completed: 3 } :
+            oldComp.gameId === "rewolwer" ? { playing: 0, finished: 1, completed: 2 } :
+            oldComp.gameId === "ankietowani" ? { playing: 0, resolved: 1, completed: 2 } : {};
+          if (sameStep && Number(phaseOrder[oldComp.phase] ?? -1) > Number(phaseOrder[nextComp.phase] ?? -1)) {
+            mergedComp.phase = oldComp.phase;
+            ["result", "scores", "secondsLeft", "claimedCount", "claim", "location", "card"].forEach((key) => {
+              if (oldComp[key] !== undefined) mergedComp[key] = oldComp[key];
+            });
+          }
+          const mergedTv = { ...oldTv, ...incoming, competition: mergedComp };
+          return { ...current, tvState: mergedTv, updatedAt: Date.now() };
+        }, { applyLocally: false });
+        const latest = result.snapshot?.val?.();
+        if (latest) {
+          state.mpRoomData = latest;
+          state.tvState = latest.tvState || proposedTvState;
+          return latest;
+        }
+        return state.mpRoomData;
+      } catch (err) {
+        state.lastRoomSyncError = err?.message || "Nie udało się zsynchronizować Programu TV.";
+        throw err;
+      }
     }
 
     async function fetchRoomOnce(code) {
@@ -1703,7 +1782,7 @@
 
         <div class="tv-banner" id="openTvShowBtn">
           <div>
-            <div class="tv-kicker">📺 TRYB PROGRAMU TV</div>
+            <div class="tv-kicker">📺 TRYB PROGRAMU TV 2.0</div>
             <h2 class="tv-title">3 Losowe Gry + Finał: BOMBA 💣</h2>
             <p class="tv-sub">Rozegraj 3 konkurencje z ogólną tabelą punktów, a 2 najlepsze drużyny walczą w finale Bomba (2:30–3:50)!</p>
           </div>
@@ -2150,6 +2229,7 @@
       const room = state.mpRoomData;
       const hostEl = document.getElementById("mpHostDynamic");
       if (!room || !hostEl) return;
+      if (isTvRoom(room)) { state.screen = "tv_show"; render(); return; }
       const gameId = getRoomGameId(room);
       const game = GAMES.find((g) => g.id === gameId) || GAMES[0];
       const tvMode = isTvRoom(room);
@@ -2679,7 +2759,7 @@
         }
 
         if (room.mode === "tv_show" || room.gameId === "tv_show") {
-          if (room.activeGameId && room.phase === "playing") {
+          if ((room.activeGameId && room.phase === "playing") || room.tvState?.competitionStatus === "active") {
             state.joinError = "Konkurencja już trwa. Dołączanie będzie możliwe przed następną grą.";
             state.mpRoomCode = codeRaw;
             state.mpRoomData = room;
@@ -2860,6 +2940,12 @@
         return;
       }
 
+      if (isTvRoom(room)) {
+        stopSpyQuestionSpeech();
+        tvEngine.syncTimerFromState();
+        renderTvPlayer(el, tvEngine, room, sess, (session, action, payload) => tvEngine.playerAction(session, action, payload));
+        return;
+      }
       const gameId = getRoomGameId(room);
       if (gameId !== "spy") stopSpyQuestionSpeech();
       if (isTvRoom(room) && !gameId) {
@@ -3858,102 +3944,23 @@
         state.mpRoomData = latest;
         if (latest && latest.tvState) state.tvState = latest.tvState;
         state.tvParticipants = Array.isArray(latest.tvParticipants) ? latest.tvParticipants : [];
-        if (state.screen === "tv_show" && state.tvRoomRole === "host") renderTvShowBody(document.getElementById("appRoot"));
+        if (state.screen === "tv_show" && state.tvRoomRole === "host") { tvEngine.syncTimerFromState(); renderTvShowBody(document.getElementById("appRoot")); }
         if (state.screen === "mp_host" && state.tvRoomRole === "host") renderMpHostBody();
       });
       render();
     }
 
     async function startTvCompetition() {
-      const s = state.tvState;
-      if (!s || !["host", "local"].includes(state.tvRoomRole) || s.stage !== "game" || s.competitionStatus === "active") return;
-      // W trybie lokalnym tworzymy wirtualny pokój. Dzięki temu konkurencje
-      // przechodzą przez ten sam ekran i mechanikę co multiplayer, bez telefonu/Firebase.
-      if (state.tvRoomRole === "local" && !state.mpRoomData?.localOnly) {
-        const localTeams = createInitialTeams(s.pairCount).map((team, idx) => ({
-          ...team,
-          players: {
-            A: { name: `D${idx + 1} Osoba A`, ready: true },
-            B: { name: `D${idx + 1} Osoba B`, ready: true }
-          }
-        }));
-        state.mpRoomCode = "LOCALTV";
-        state.mpRoomData = {
-          code: "LOCALTV", gameId: "tv_show", mode: "tv_show", localOnly: true,
-          activeGameId: null, phase: "tv_break", pairCount: s.pairCount,
-          teams: localTeams, tvState: s, tvParticipants: [], createdAt: Date.now()
-        };
+      try {
+        await tvEngine.startCompetition();
+      } catch (error) {
+        console.error("Program TV 2.0 start:", error);
+        alert(error?.message || "Nie udało się uruchomić konkurencji Programu TV.");
       }
-      const room = state.mpRoomData;
-      if (!room || (!room.localOnly && state.tvRoomRole !== "host")) return;
-      const selected = s.lineup[s.gameIndex];
-      if (!selected) { alert("Nie znaleziono kolejnej konkurencji w Programie TV."); return; }
-      const selectedPool = Array.isArray(DECK[selected.id]) ? DECK[selected.id] : [];
-      if (!selectedPool.length) { alert(`Baza gry „${selected.name}” jest pusta lub nie została poprawnie wczytana. Sprawdź plik database.js.`); return; }
-      const roster = (room.teams || []).map((t, i) => ({
-        ...t,
-        score: 0,
-        players: { ...(t.players || {}) }
-      }));
-      const joined = countJoinedPlayers(roster);
-      if (!room.localOnly && joined < 2) {
-        alert("Do gry potrzebne są co najmniej 2 osoby. Uczestnicy muszą dołączyć do pokoju z telefonów.");
-        return;
-      }
-      const freshRound = buildFreshGameStart(selected.id, roster.length);
-      playRysiekAudio(getRysiekStartFile(selected.id), "powitania");
-      s.competitionStatus = "active";
-      setHostComment("Startujemy! Pamiętajcie, że pewność siebie jest ważna. Poprawne odpowiedzi też się przydają!");
-      playTone(520,0.12); setTimeout(()=>playTone(680,0.12),140); setTimeout(()=>playTone(860,0.2),280);
-      await patchRoomState(room.code, {
-        activeGameId: selected.id,
-        phase: "playing",
-        round: 1,
-        roundData: freshRound,
-        teams: roster,
-        tvState: s
-      });
-      if (!room.localOnly && state.lastRoomSyncError) {
-        state.tvState.competitionStatus = "ready";
-        state.mpRoomData = room;
-        writeLocalRoom(room.code, room);
-        alert(`Nie udało się uruchomić konkurencji na telefonach. Firebase: ${state.lastRoomSyncError}`);
-        render();
-        return;
-      }
-      state.mpRoomData = { ...state.mpRoomData, activeGameId: selected.id, phase: "playing", round: 1, roundData: freshRound, teams: roster, tvState: s };
-      state.screen = "mp_host";
-      render();
     }
 
     async function finishTvCompetition() {
-      const room = state.mpRoomData;
-      const s = state.tvState;
-      if (!room || !s || !["host", "local"].includes(state.tvRoomRole) || !isTvRoom(room) || !room.activeGameId || s.competitionStatus !== "active") return;
-      const gameScores = room.teams || [];
-      playRysiekPool("ranking", "", 8);
-      s.teams = s.teams.map((tvTeam, idx) => {
-        const gained = Number(gameScores[idx]?.score || 0);
-        let award = gained;
-        if (s.jokerArmedTeamIdx === idx && !s.jokerApplied && gained > 0) {
-          award = gained * 2;
-          s.jokerApplied = true;
-          s.jokerUsed = true;
-          s.jokerArmedTeamIdx = null;
-        }
-        return { ...tvTeam, score: (Number(tvTeam.score) || 0) + award };
-      });
-      s.competitionStatus = "completed";
-      setHostComment(chooseHostLine({...s,competitionStatus:"completed"}));
-      playTone(660,0.12); setTimeout(()=>playTone(880,0.22),150);
-      await patchRoomState(room.code, {
-        activeGameId: null,
-        phase: "tv_break",
-        tvState: s
-      });
-      state.mpRoomData = { ...state.mpRoomData, activeGameId: null, phase: "tv_break", tvState: s };
-      state.screen = "tv_show";
-      render();
+      await tvEngine.completeCompetition();
     }
 
     async function persistTvState() {
@@ -4149,6 +4156,7 @@
 
         function renderTvShowBody(root) {
       if (!root || !state.tvState) return;
+      tvEngine.syncTimerFromState();
       const s = state.tvState;
       const readOnly = state.tvRoomRole === "participant";
       if (s.stage === "finished" && !readOnly) {
@@ -4181,21 +4189,13 @@
         contentHtml = `
           <div class="tv-studio">
             <div class="tv-studio-kicker">NA ŻYWO • KONKURENCJA ${s.gameIndex + 1} / 3</div>
-            <div class="tv-studio-title">ZERO PRESJI SHOW</div>
+            <div class="tv-studio-title">ZERO PRESJI SHOW 2.0</div>
             <div class="tv-human-avatars">${s.teams.map((team,i)=>`<div class="tv-human-avatar"><span class="face">${TEAM_FACES[i % TEAM_FACES.length]}</span>${team.name}</div>`).join("")}</div>
             <div class="tv-stage-progress"><span class="active"></span><span class="${s.gameIndex>=1?"active":""}"></span><span class="${s.gameIndex>=2?"active":""}"></span><span></span></div>
           </div>
-          <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">
-              KONKURENCJA ${s.gameIndex + 1} Z 3 • ${s.lineup.map((g) => g.name).join(" → ")}
-            </div>
-            <div style="margin:6px 0;">${readOnly ? "" : renderPoolBadgeHtml(curGame.id, true)}</div>
-            <div class="secret-word">${curGame.icon} ${curGame.name}</div>
-            <p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">Wynik tej konkurencji host zapisuje w tabeli programu. Dwie najlepsze drużyny po trzech grach awansują do BOMBY.</p>
-          </div>
-          ${readOnly ? "" : ["host", "local"].includes(state.tvRoomRole) ? `<div class="flex-row">
-            ${s.competitionStatus === "completed" ? `<button class="btn-red" id="tvNextStageBtn" type="button">${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}</button>` : `<button class="btn-gold" id="tvStartCompetitionBtn" type="button">▶ ROZPOCZNIJ KONKURENCJĘ</button>`}
-          </div>` : `<p style="font-size:12px;color:var(--muted);">Aby uruchomić prawdziwą konkurencję z telefonami uczestników, utwórz pokój multiplayer przyciskiem powyżej.</p>`}
+          <div class="secret-box"><div class="secret-word">${curGame.icon} ${curGame.name}</div><p style="margin:8px 0 0;font-size:12px;color:var(--accent-gold-bright);">Niezależny silnik Programu TV 2.0 • własny przebieg, punktacja i ekrany uczestników.</p></div>
+          ${renderTvHostCompetition(tvEngine, state)}
+          ${s.competitionStatus === "completed" ? `<div class="flex-row"><button class="btn-red" id="tvNextStageBtn" type="button">${s.gameIndex < 2 ? "Następna konkurencja →" : "Wyłoń finalistów: BOMBA 💣"}</button></div>` : ""}
         `;
       } else if (s.stage === "tiebreaker") {
         const ranked = s.teams.map((t, idx) => ({ t, idx })).sort((a, b) => b.t.score - a.t.score);
@@ -4277,7 +4277,7 @@
         jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER WYKORZYSTANY</div><div style="font-size:12px;color:var(--muted);">W tym programie nie można już przyznać kolejnego Jokera.</div></div>`;
       } else if (s.jokerArmedTeamIdx !== null) {
         const jt = s.teams[s.jokerArmedTeamIdx];
-        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot} ${jt.name} – punkty z tej konkurencji będą podwojone przy ręcznym rozliczeniu przez hosta.</div></div>`;
+        jokerHtml = `<div class="tv-joker-panel"><div class="tv-joker-title">🃏 JOKER AKTYWNY</div><div style="font-size:12px;color:var(--muted);">${jt.dot} ${jt.name} – punkty zdobyte w tej konkurencji zostaną automatycznie podwojone.</div></div>`;
       }
 
       const tvTeamNameSetup = state.tvRoomRole === "local" && s.competitionStatus === "ready" && s.gameIndex === 0 ? `
@@ -4316,6 +4316,7 @@
           if (state.mpRoomData?.teams?.[idx]) state.mpRoomData.teams[idx].name = clean;
         });
       });
+      bindTvHostActions(root, tvEngine, { refresh: () => renderTvShowBody(root) });
       const tvRysiekReplayBtn = document.getElementById("tvRysiekReplayBtn");
       if (tvRysiekReplayBtn) tvRysiekReplayBtn.addEventListener("click", () => replayLastRysiekAudio("powitania", "rysiek_start_tv"));
       const tvCreateBtn = document.getElementById("tvCreateRoomBtn");

@@ -1076,7 +1076,7 @@
       { id: "marilyn", num: "#1", name: "Marilyn Monroe", desc: "Tabu postaci • 4×N tur po 60s", icon: "💋", rules: "4×N tur po 60s (każda osoba 2× podpowiada i 2× zgaduje). +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
       { id: "spy", num: "#2", name: "Gra w Szpiega", desc: "Lokalizacje i pytania • 2–6 par", icon: "🕵️", rules: "1 lub 2 szpiegów. Podejrzyj rolę w tajemnicy, odpowiedz na 2 pytania, wskaż szpiega (2/4 pkt) lub zgadnij lokalizację." },
       { id: "gra_na_p", num: "#3", name: "Gra na P", desc: "Podpowiadaj tylko na P • 4×N tur po 60s", icon: "🅿️", rules: "4×N tur po 60s. Podpowiadaj wyłącznie słowami na literę P. +2 pkt za zgadnięcie, -1 pkt za błąd/pas." },
-      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "1 słowo podpowiedzi • 2–6 par", icon: "🔫", rules: "Wspólne hasło dla wszystkich drużyn. Podpowiedź = 1 słowo bez limitu czasu. Zamiana A↔B po zgadnięciu. +2 pkt za trafienie." },
+      { id: "rewolwer", num: "#4", name: "Rewolwer", desc: "Wspólne hasło • podpowiedzi po kolei", icon: "🔫", rules: "Wszyscy aktualni podpowiadający widzą to samo hasło. Drużyny kolejno dodają po jednym słowie; po pudle to samo hasło przechodzi do następnej drużyny. Trafienie = +2 pkt, nowe hasło i zamiana ról we wszystkich drużynach." },
       { id: "9_5s", num: "#5", name: "9,5 sekundy", desc: "4×N tur po 10s • min. 2 odp.", icon: "⏱️", rules: "4×N tur po 10s. Podaj min. 2 poprawne odpowiedzi (1 pkt każda), oznacz +/- i zatwierdź głosowaniem." },
       { id: "ankietowani", num: "#6", name: "Ankietowani", desc: "4 tury • 6-4-2-1 pkt", icon: "📊", rules: "4 tury przez wszystkie drużyny. Punkty: 6, 4, 2, 1 pkt za trafione odpowiedzi z ankiety." }
     ];
@@ -1085,7 +1085,7 @@
       marilyn: { intro:"Drużyny na zmianę opisują znaną osobę tak, aby partner odgadł jej imię i nazwisko.", steps:["Podzielcie się na 2–6 drużyn po dwie osoby. W każdej turze jedna osoba podpowiada, a druga zgaduje.","Po rozpoczęciu tury na ekranie pojawia się postać. Podpowiadający opisuje ją własnymi słowami, ale nie może używać trzech zakazanych słów widocznych na ekranie ani części hasła.","Na odgadnięcie kolejnych haseł macie 60 sekund. Po zakończeniu tury role A/B zmieniają się zgodnie z kolejką gry.","Za poprawne odgadnięcie drużyna otrzymuje 2 punkty. Za błąd lub pominięcie traci 1 punkt.","Gra kończy się po wykonaniu wszystkich zaplanowanych tur. Wygrywa drużyna z największą liczbą punktów."], note:"W trybie luźnym bez zegara rozgrywka odbywa się bez odliczania; dostępne są przyciski Zgadł / Nie zgadł." },
       spy: { intro:"Wszyscy poza szpiegiem znają wspólną lokalizację. Pytaniami próbują rozpoznać, kto nie zna miejsca, a szpieg stara się je odkryć.", steps:["Przygotujcie od 2 do 6 drużyn/par i wybierzcie liczbę szpiegów zgodnie z ustawieniami gry. Każdy gracz po kolei, prywatnie, sprawdza swoją rolę.","Osoby, które nie są szpiegami, zobaczą tę samą lokalizację. Szpieg nie poznaje jej i musi słuchać odpowiedzi pozostałych.","W pierwszej rundzie każdy uczestnik otrzymuje własne pytanie. Odpowiada tak, aby wykazać znajomość miejsca, ale nie zdradzić go wprost.","W drugiej rundzie uczestnicy ponownie odpowiadają na kolejne, indywidualne pytania. Nie podpowiadajcie lokalizacji wprost.","Po rundach drużyny wskazują podejrzanego. Za poprawne wskazanie szpiega przyznawane są punkty zależne od liczby szpiegów (2 lub 4). Szpieg może zdobyć punkty, jeśli odgadnie lokalizację.","Po rozstrzygnięciu rundy ujawnijcie role i podliczcie punkty. Zwycięża drużyna z najwyższym wynikiem."], note:"Pytania są przydzielane indywidualnie – nie wszyscy odpowiadają na to samo pytanie." },
       gra_na_p: { intro:"Jedna osoba naprowadza partnera na hasło, ale wszystkie użyte słowa podpowiedzi muszą zaczynać się na literę P.", steps:["Podzielcie się na drużyny po dwie osoby. W turze jedna osoba widzi hasło, a druga próbuje je odgadnąć.","Podpowiadający może używać wyłącznie słów rozpoczynających się na literę P. Nie wolno wypowiedzieć hasła ani jego oczywistej odmiany.","Każda tura trwa 60 sekund. Po zakończeniu tury następuje zmiana graczy zgodnie z kolejką.","Za odgadnięte hasło drużyna otrzymuje 2 punkty. Za błąd lub pominięcie odejmowany jest 1 punkt.","Po rozegraniu wszystkich tur podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Hasło nie musi zaczynać się na P – na tę literę muszą zaczynać się słowa podpowiedzi." },
-      rewolwer: { intro:"To pojedynek na skojarzenia. Podpowiedź może składać się tylko z jednego słowa, a partner musi odgadnąć wspólne hasło.", steps:["Każda drużyna składa się z dwóch osób: A i B. Na początku osoby A ze wszystkich drużyn widzą to samo hasło.","Osoba A podaje swojej osobie B dokładnie jedno słowo jako podpowiedź. Nie może dodawać gestów, zdań ani kolejnych słów.","Osoba B próbuje odgadnąć hasło. Po poprawnej odpowiedzi drużyna zdobywa 2 punkty.","Po odgadnięciu role się zmieniają: teraz osoby B podpowiadają, a osoby A zgadują kolejne hasło.","Rozgrywka trwa przez przygotowaną pulę haseł/zmian. Wynik końcowy wyłania drużynę z największą liczbą trafień."], note:"Wszystkie drużyny otrzymują w danej turze to samo hasło. Nie ma limitu czasu na pojedynczą podpowiedź." },
+      rewolwer: { intro:"To wspólna zagadka dla wszystkich drużyn. Podpowiedzi dokładacie po kolei, a każde kolejne słowo zostaje z poprzednimi.", steps:["Każda drużyna ma dwóch graczy: A i B. Na początku wszyscy gracze A jednocześnie otrzymują na telefony to samo hasło; gracze B go nie widzą.","Zaczyna pierwsza drużyna. Jej osoba A podaje dokładnie jedno słowo, a osoba B próbuje odgadnąć hasło.","Jeśli nie zgadnie, kolejna drużyna dodaje własne jedno słowo do tego samego hasła, a jej osoba B próbuje zgadnąć. Tak przechodzą kolejno wszystkie drużyny; po ostatniej kolej wraca do pierwszej.","Drużyna, której osoba B odgadnie hasło, zdobywa 2 punkty. Losuje się nowe hasło.","Po trafieniu wszyscy gracze w każdej drużynie zamieniają się rolami A↔B. Nowe hasło rozpoczyna drużyna, która poprzednie odgadła; dalej kolej przechodzi do następnych drużyn."], note:"Każda podpowiedź to dokładnie jedno słowo. Nie ma limitu czasu ani dodatkowych etapów do przeklikiwania." },
       "9_5s": { intro:"Uczestnik ma 9,5 sekundy, aby podać co najmniej dwie odpowiedzi pasujące do kategorii lub pytania.", steps:["Drużyny grają kolejno. Prowadzący wskazuje osobę odpowiadającą i uruchamia krótką rundę.","Po wyświetleniu zadania gracz ma 9,5 sekundy na podanie minimum dwóch poprawnych odpowiedzi.","Po zakończeniu czasu odpowiedzi są oceniane. Przy każdej zaznacza się, czy jest poprawna, czy błędna.","Każda zaakceptowana odpowiedź daje 1 punkt. Wynik zatwierdza się zgodnie z głosowaniem/obsługą widoczną na ekranie.","Po czterech turach podliczcie punkty. Wygrywa drużyna z najwyższym wynikiem."], note:"Wymagane są co najmniej dwie odpowiedzi. Samo podanie odpowiedzi nie przyznaje punktu – musi zostać uznana za poprawną." },
       ankietowani: { intro:"Drużyny próbują przewidzieć najczęściej wskazywane odpowiedzi ankietowanych. Liczy się trafienie w odpowiedź z zestawienia.", steps:["Rozgrywka składa się z czterech tur. W każdej turze drużyny odpowiadają na to samo pytanie ankietowe.","Przed odpowiedzią zapoznajcie się z pytaniem. Ustalcie wspólną odpowiedź drużyny i przekażcie ją prowadzącemu.","Prowadzący sprawdza, czy odpowiedź znajduje się na liście wyników ankiety.","Punktacja zależy od pozycji odpowiedzi w zestawieniu: 6 punktów za pierwszą, 4 za drugą, 2 za trzecią i 1 za czwartą.","Po czterech turach zsumujcie punkty. Wygrywa drużyna z największą liczbą punktów."], note:"Liczą się odpowiedzi z ankiety, a nie tylko odpowiedzi, które wydają się logiczne." }
     };
@@ -1444,7 +1444,7 @@
 
       if (gameId === "rewolwer") {
         // Koniec po dwóch trafieniach na drużynę: 2 drużyny = 4, 3 = 6 itd.
-        return { word: item.word, cardSeed: roundIdx, attemptCount: 0, maxAttempts: 4 * n, solvedCount: 0, targetSolved: 2 * n, phase: "playing", roundSolved: false, clueSlot: "A", guessSlot: "B", lastWinnerIdx: null };
+        return { word: item.word, cardSeed: roundIdx, attemptCount: 0, solvedCount: 0, targetSolved: 2 * n, phase: "playing", clueSlot: "A", guessSlot: "B", activeTeamIdx: 0, lastWinnerIdx: null, lastAttemptResult: "" };
       }
 
       if (gameId === "9_5s") {
@@ -2349,13 +2349,16 @@
           </div>
         `;
       } else if (gameId === "rewolwer") {
+        const activeRevolverTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
         stageHtml = rd.phase === "finished" ? `
           <div class="secret-box"><div class="secret-word">🏁 KONIEC REWOLWERA</div><p>Rozegrano ${rd.solvedCount || 0} z ${rd.targetSolved || room.teams.length * 2} wymaganych trafień.</p></div>
         ` : `
           <div class="secret-box">
-            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • WSZYSTKIE DRUŻYNY RÓWNOLEGLE</div>
-            <div class="secret-word">Osoba ${rd.clueSlot || "A"} podpowiada • Osoba ${rd.guessSlot || "B"} zgaduje</div>
-            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Każdy podpowiadający A widzi wspólne hasło. Zgadujący B widzą przycisk „Zgadł +2 pkt”. Po pierwszym trafieniu role zmieniają się we wszystkich drużynach.</p>${rd.lastWinnerIdx !== null && rd.lastWinnerIdx !== undefined ? `<div class="ok-msg">Ostatnio trafiła: ${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} (+2 pkt)</div>` : ""}
+            <div style="font-size:11px;font-weight:800;color:var(--accent-gold);text-transform:uppercase;">🔫 REWOLWER • JEDNO WSPÓLNE HASŁO</div>
+            <div class="secret-word">Teraz podpowiada ${activeRevolverTeam?.name || "kolejna drużyna"} • Osoba ${rd.clueSlot || "A"}</div>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">Wszyscy podpowiadający (${rd.clueSlot || "A"}) widzą hasło od początku. Po nieudanej próbie kolejna drużyna dodaje własną jednowyrazową podpowiedź do tego samego hasła. Po trafieniu role zamieniają się we wszystkich drużynach, a zaczyna drużyna, która zgadła.</p>
+            ${rd.lastAttemptResult ? `<div class="ok-msg">${rd.lastAttemptResult}</div>` : ""}
+            <div style="margin-top:8px;font-weight:800;">Trafienia: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2}</div>
           </div>
         `;
       } else if (gameId === "9_5s") {
@@ -2418,8 +2421,9 @@
         const nextT = room.teams[nextIdx.teamIdx];
         nextPlayerLabel = `${nextT.name} • ${getPlayerName(nextT.players && nextT.players[nextIdx.clueSlot]) || `Osoba ${nextIdx.clueSlot}`}`;
       } else if (!isLobby && gameId === "rewolwer") {
-        currentPlayerLabel = `Wszyscy gracze ${rd.clueSlot || "A"} podpowiadają`;
-        nextPlayerLabel = `Wszyscy gracze ${rd.guessSlot || "B"} zgadują`;
+        const activeRevTeam = room.teams[(rd.activeTeamIdx || 0) % room.teams.length];
+        currentPlayerLabel = `${activeRevTeam?.name || "Drużyna"} • Osoba ${rd.clueSlot || "A"} podpowiada`;
+        nextPlayerLabel = `Osoba ${rd.guessSlot || "B"} tej drużyny zgaduje`;
       } else if (!isLobby && gameId === "spy") {
         currentPlayerLabel = rd.phase === "reveal" ? "Zapoznanie z rolami" : `Indywidualne pytania • runda ${rd.questionRound || 1}`;
         nextPlayerLabel = rd.phase === "reveal" ? "Rozpocznij pytania" : "Kolejny etap";
@@ -2443,7 +2447,7 @@
         </div>
         <section class="host-team-list">${teamCards}</section>
         <div class="host-controls">
-          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Trafienia: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} • Próby: ${rd.attemptCount || 0}/${rd.maxAttempts || room.teams.length * 4}. Po każdej próbie zmieniają się role.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "questions" || rd.phase === "claim_vote" || rd.phase === "finished") || ((gameId === "marilyn" || gameId === "gra_na_p") && (rd.phase !== "voting" || pendingAnswerReviewCount > 0)) ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Gracze przechodzą dalej sami" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
+          ${isLobby ? `<button class="btn-gold" id="hostStartGameBtn" type="button">▶ START GRY<br><small>Rozpocznij rozgrywkę</small></button><button class="btn-ghost" id="hostForceStartBtn" type="button">⚡ START TERAZ<br><small>Minimum 2 graczy</small></button>` : `${gameId === "rewolwer" ? `<div class="ok-msg">${rd.phase === "finished" ? "🏁 Rewolwer zakończony — wszystkie trafienia zdobyte." : `Trafienia: ${rd.solvedCount || 0}/${rd.targetSolved || room.teams.length * 2} • Nieudana próba przekazuje kolej następnej drużynie; role zmieniają się dopiero po trafieniu.`}</div>` : `<button class="btn-gold" id="hostNextTurnBtn" type="button" ${gameId === "9_5s" && rd.phase !== "resolved" || gameId === "spy" && (rd.phase === "questions" || rd.phase === "claim_vote" || rd.phase === "finished") || ((gameId === "marilyn" || gameId === "gra_na_p") && (rd.phase !== "voting" || pendingAnswerReviewCount > 0)) ? "disabled" : ""}>⏭ NASTĘPNY ETAP<br><small>${gameId === "spy" ? (rd.phase === "reveal" ? "Rozpocznij pytania" : (rd.phase === "questions" ? "Gracze przechodzą dalej sami" : (rd.phase === "claim_vote" ? "Trwa głosowanie" : (rd.phase === "finished" ? "Gra zakończona" : "Następna lokalizacja")))) : (gameId === "9_5s" && rd.phase === "voting" ? "Oczekiwanie na głosy" : "Przejdź dalej")}</small></button>`}<button class="btn-ghost" id="hostBackToLobbyBtn" type="button">⏳ POCZEKALNIA<br><small>Wróć do ustawień pokoju</small></button>`}
           <button class="btn-ghost" id="hostOpenPhoneJoinBtn" type="button">📲 DOŁĄCZANIE<br><small>Pokaż ekran kodu</small></button>${tvMode ? `<button class="btn-red" id="hostTvFinishBtn" type="button" ${pendingAnswerReviewCount > 0 || ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "disabled" : ""}>🏁 ZAKOŃCZ KONKURENCJĘ<br><small>${pendingAnswerReviewCount > 0 ? "Najpierw zatwierdź hasła" : ((gameId === "marilyn" || gameId === "gra_na_p") && rd.phase !== "voting") ? "Poczekaj na koniec czasu" : "Zapisz wynik w Programie TV"}</small></button>` : `<button class="btn-ghost" id="hostBackHubBtn" type="button">⌂ MENU GIER<br><small>Zmień grę / tryb</small></button>`}
         </div>
         <div style="margin-top:12px;text-align:right;">${renderPoolBadgeHtml(gameId,true)}</div>
@@ -3049,18 +3053,21 @@
         `;
       } else if (gameId === "rewolwer") {
         const isClueGiver = rd.clueSlot === sess.slot;
+        const activeRevTeamIdx = Number(rd.activeTeamIdx || 0);
+        const isActiveGuesser = sess.teamIdx === activeRevTeamIdx && rd.guessSlot === sess.slot;
         rolePanelHtml = rd.phase === "finished" ? `<div class="secret-box"><div class="secret-word">🏁 KONIEC REWOLWERA</div><p>Wszystkie wymagane trafienia zostały zdobyte.</p></div>` : isClueGiver ? `
           <div class="secret-box" style="text-align:center;">
-            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 PODPOWIADASZ SWOJEMU PARTNEROWI</div>
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 WSZYSCY GRACZE ${rd.clueSlot || "A"} PODPOWIADAJĄ</div>
             <div class="secret-word">${rd.word}</div>
-            <p style="font-size:13px;color:var(--muted);">Podaj tylko jedno słowo. Wszyscy podpowiadający z drużyn A/B/C widzą to samo hasło.</p>
-          </div>` : `
+            <p style="font-size:13px;color:var(--muted);">To samo hasło widzą na telefonach wszyscy podpowiadający. Każda drużyna po kolei dodaje jedno słowo.</p>
+            ${rd.lastAttemptResult ? `<div class="ok-msg">${rd.lastAttemptResult}</div>` : ""}
+          </div>` : isActiveGuesser ? `
           <div class="secret-box" style="text-align:center;">
-            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA KOLEJ – ZGADUJESZ</div>
+            <div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 TWOJA DRUŻYNA – TERAZ ZGADUJE</div>
             <div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div>
-            <p style="font-size:13px;color:var(--muted);">Słuchaj podpowiedzi swojego partnera z drużyny. Osoba podpowiadająca widzi hasło, Ty go nie widzisz.</p>
-            ${rd.roundSolved ? `<div class="ok-msg">${room.teams[rd.lastWinnerIdx]?.name || "Drużyna"} zdobywa 2 punkty! Zmiana ról.</div>` : `<div class="flex-row" style="gap:8px;"><button class="btn-green" id="ctrlRevHitBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">✓ ZGADŁ +2 PKT</button><button class="btn-red" id="ctrlRevMissBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">NIE ZGADŁ</button></div>`}
-          </div>`;
+            <p style="font-size:13px;color:var(--muted);">Słuchaj kolejnej podpowiedzi. Jeśli nie zgadniesz, następna drużyna doda swoje słowo do tego samego hasła.</p>
+            <div class="flex-row" style="gap:8px;"><button class="btn-green" id="ctrlRevHitBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">✓ ZGADŁ +2 PKT</button><button class="btn-red" id="ctrlRevMissBtn" type="button" style="flex:1;min-height:62px;font-size:17px;">NIE ZGADŁ</button></div>
+          </div>` : `<div class="secret-box" style="text-align:center;"><div style="font-size:12px;font-weight:900;color:var(--accent-gold);">🔫 OCZEKIWANIE NA SWOJĄ KOLEJ</div><div class="secret-word" style="font-size:24px;">HASŁO UKRYTE</div><p>Teraz próbuje odgadnąć ${room.teams[activeRevTeamIdx]?.name || "aktywna drużyna"}. Podpowiedzi kolejnych drużyn się kumulują.</p></div>`;
       } else if (gameId === "9_5s") {
         const info = getCycleTurnInfo(rd.overallTurnIdx || 0, room.teams.length);
         const isSpeaker = info.teamIdx === sess.teamIdx && info.clueSlot === sess.slot;
@@ -3311,30 +3318,35 @@
       if (spyVoteNo) spyVoteNo.addEventListener("click", () => castSpyVote("no"));
 
       const advanceRevolverAttempt = async (wasHit) => {
-        if (rd.phase === "finished" || rd.roundSolved) return;
+        const activeTeamIdx = Number(rd.activeTeamIdx || 0);
+        const guessSlot = rd.guessSlot || (rd.clueSlot === "A" ? "B" : "A");
+        if (rd.phase === "finished" || sess.teamIdx !== activeTeamIdx || sess.slot !== guessSlot) return;
         const attemptCount = Number(rd.attemptCount || 0) + 1;
         const solvedCount = Number(rd.solvedCount || 0) + (wasHit ? 1 : 0);
         const targetSolved = Number(rd.targetSolved || (room.teams.length * 2));
-        const maxAttempts = Number(rd.maxAttempts || (room.teams.length * 4));
-        const isFinished = solvedCount >= targetSolved || attemptCount >= maxAttempts;
-        const clueSlot = rd.clueSlot === "A" ? "B" : "A";
-        const nextSeed = (rd.cardSeed || 0) + 1;
-        const nextItem = isFinished ? null : pickItemForRound("rewolwer", nextSeed);
+        const isFinished = wasHit && solvedCount >= targetSolved;
+        const nextClueSlot = wasHit ? guessSlot : (rd.clueSlot || "A");
+        const nextGuessSlot = nextClueSlot === "A" ? "B" : "A";
+        const nextSeed = (rd.cardSeed || 0) + (wasHit ? 1 : 0);
+        const nextItem = wasHit && !isFinished ? pickItemForRound("rewolwer", nextSeed) : null;
         const teams = wasHit
           ? room.teams.map((t, i) => i === sess.teamIdx ? { ...t, score: (t.score || 0) + 2 } : t)
           : room.teams;
         if (wasHit) playTone(760, 0.12);
+        const nextActiveTeamIdx = wasHit ? sess.teamIdx : (activeTeamIdx + 1) % room.teams.length;
         await patchRoomState(room.code, {
           teams,
           roundData: {
             ...rd,
             ...(nextItem ? { word: nextItem.word, cardSeed: nextSeed } : {}),
-            attemptCount, maxAttempts, solvedCount, targetSolved,
+            attemptCount, solvedCount, targetSolved,
             phase: isFinished ? "finished" : "playing",
-            roundSolved: false,
-            clueSlot, guessSlot: clueSlot === "A" ? "B" : "A",
+            activeTeamIdx: nextActiveTeamIdx,
+            clueSlot: nextClueSlot, guessSlot: nextGuessSlot,
             lastWinnerIdx: wasHit ? sess.teamIdx : (rd.lastWinnerIdx ?? null),
-            lastAttemptResult: wasHit ? `${sess.name} odgadł hasło (+2 pkt).` : `${sess.name} nie odgadł.`
+            lastAttemptResult: wasHit
+              ? `${room.teams[sess.teamIdx]?.name || "Drużyna"} odgadła hasło! +2 pkt. Nowe hasło, zamiana ról; zaczyna ta drużyna.`
+              : `${room.teams[sess.teamIdx]?.name || "Drużyna"} nie odgadła. Teraz podpowiada ${room.teams[nextActiveTeamIdx]?.name || "kolejna drużyna"} — to samo hasło.`
           }
         });
       };
@@ -3716,21 +3728,27 @@
           document.getElementById("localRestartRevolverBtn").addEventListener("click",()=>{initLocalGame("rewolwer",lg.mode,lg.pairCount);render();});
           return;
         }
-        const roleText = rd.clueSlot === "A" ? "Osoby A podpowiadają • Osoby B zgadują" : "Osoby B podpowiadają • Osoby A zgadują";
+        const activeRevIdx = Number(rd.activeTeamIdx || 0);
+        const activeRevTeam = lg.teams[activeRevIdx];
+        const roleText = `Osoba ${rd.clueSlot || "A"} podpowiada • Osoba ${rd.guessSlot || "B"} zgaduje`;
         root.innerHTML = `
           <div class="card-panel" style="text-align:center;">
-            <span class="turn-pill">🔫 REWOLWER • WSPÓLNE HASŁO DLA WSZYSTKICH DRUŻYN</span>
+            <span class="turn-pill">🔫 REWOLWER • JEDNO WSPÓLNE HASŁO</span>
             <div class="scoreboard">${scoreHtml}</div>${poolBarHtml}
-            <div class="secret-box"><div style="font-size:15px;font-weight:900;color:var(--accent-gold);">${roleText}</div><div class="secret-word" style="font-size:32px;">${rd.word}</div><p style="font-size:12px;color:var(--muted);">Każda drużyna gra równolegle. Po trafieniu którejkolwiek drużyny role A/B zmieniają się wszystkim.</p></div>
-            <div style="font-weight:900;margin:12px 0 8px;">Która drużyna odgadła hasło?</div>
-            <div class="host-team-list">${lg.teams.map((t,i)=>`<button class="btn-green" data-local-rev-hit="${i}" type="button">✓ ${t.name} ZGADŁA +2 PKT</button>`).join("")}</div>
+            <div class="secret-box"><div style="font-size:15px;font-weight:900;color:var(--accent-gold);">${roleText}</div><div class="secret-word" style="font-size:32px;">${rd.word}</div><p style="font-size:12px;color:var(--muted);">Teraz podpowiada ${activeRevTeam?.name || "kolejna drużyna"}. Jeśli jej osoba zgadująca nie trafi, następna drużyna dodaje jedno słowo do tego samego hasła. Po trafieniu wszyscy zamieniają się rolami.</p></div>
+            <div style="font-weight:900;margin:12px 0 8px;">${activeRevTeam?.name || "Aktywna drużyna"} – czy hasło zostało odgadnięte?</div>
+            <div class="host-team-list"><button class="btn-green" id="localRevHitBtn" type="button">✓ ZGADŁA +2 PKT</button><button class="btn-red" id="localRevMissBtn" type="button">NIE ZGADŁA – NASTĘPNA DRUŻYNA</button></div>
           </div>`;
-        document.querySelectorAll("[data-local-rev-hit]").forEach(btn=>btn.addEventListener("click",()=>{
-          const idx=Number(btn.getAttribute("data-local-rev-hit")); lg.teams[idx].score+=2; playTone(760,.12);
-          const nextSolved=(rd.solvedCount||0)+1; const targetSolved=Number(rd.targetSolved||lg.teams.length*2); const isFinished=nextSolved>=targetSolved;
-          const nextSeed=(rd.cardSeed||0)+1; const nextItem=isFinished?null:pickItemForRound("rewolwer",nextSeed); const clueSlot=rd.clueSlot==="A"?"B":"A";
-          lg.roundData={...rd,...(nextItem?{word:nextItem.word,cardSeed:nextSeed}:{}),solvedCount:nextSolved,targetSolved,phase:isFinished?"finished":"playing",clueSlot,guessSlot:clueSlot==="A"?"B":"A",lastWinnerIdx:idx,roundSolved:isFinished}; render();
-        }));
+        const advanceLocalRevolver = (wasHit) => {
+          const nextSolved=(rd.solvedCount||0)+(wasHit?1:0); const targetSolved=Number(rd.targetSolved||lg.teams.length*2); const isFinished=wasHit && nextSolved>=targetSolved;
+          const nextSeed=(rd.cardSeed||0)+(wasHit?1:0); const nextItem=wasHit&&!isFinished?pickItemForRound("rewolwer",nextSeed):null;
+          if(wasHit){lg.teams[activeRevIdx].score+=2;playTone(760,.12);}
+          const nextClueSlot=wasHit?(rd.guessSlot||"B"):(rd.clueSlot||"A");
+          const nextGuessSlot=nextClueSlot==="A"?"B":"A";
+          lg.roundData={...rd,...(nextItem?{word:nextItem.word,cardSeed:nextSeed}:{}),solvedCount:nextSolved,targetSolved,phase:isFinished?"finished":"playing",activeTeamIdx:wasHit?activeRevIdx:(activeRevIdx+1)%lg.teams.length,clueSlot:nextClueSlot,guessSlot:nextGuessSlot,lastWinnerIdx:wasHit?activeRevIdx:(rd.lastWinnerIdx??null),lastAttemptResult:wasHit?`${activeRevTeam?.name||"Drużyna"} odgadła! +2 pkt. Nowe hasło, zamiana ról.`:`${activeRevTeam?.name||"Drużyna"} nie odgadła. To samo hasło – kolejna drużyna dodaje podpowiedź.`};render();
+        };
+        document.getElementById("localRevHitBtn").addEventListener("click",()=>advanceLocalRevolver(true));
+        document.getElementById("localRevMissBtn").addEventListener("click",()=>advanceLocalRevolver(false));
         return;
       }
 

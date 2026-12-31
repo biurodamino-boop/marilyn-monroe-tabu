@@ -1,0 +1,23 @@
+/* Niezależny wygląd ekranów Programu TV 2.0 */
+.tv-engine-panel{margin:14px 0;padding:clamp(14px,2.4vw,24px);border:1px solid var(--border-strong);border-radius:20px;background:linear-gradient(145deg,rgba(18,23,34,.98),rgba(8,11,18,.98));box-shadow:0 16px 42px rgba(0,0,0,.24)}
+.tv-engine-panel h2{margin:5px 0 12px;font-size:clamp(20px,3vw,30px);font-weight:1000}
+.tv-engine-kicker{font-size:11px;font-weight:950;letter-spacing:.13em;color:var(--accent-gold);text-transform:uppercase}
+.tv-engine-status{display:inline-flex;margin:0 0 12px;padding:5px 10px;border-radius:999px;background:rgba(255,179,0,.12);color:var(--accent-gold);font-size:11px;font-weight:900}
+.tv-engine-word{margin:12px 0;padding:18px 12px;border-radius:16px;background:rgba(0,0,0,.32);border:1px solid var(--border);font-size:clamp(24px,4vw,38px);font-weight:1000;text-align:center;overflow-wrap:anywhere}
+.tv-engine-forbidden{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}.tv-engine-forbidden span{padding:9px 13px;border-radius:12px;background:rgba(239,68,68,.13);border:1px solid rgba(239,68,68,.35);font-weight:900}
+.tv-engine-meta,.tv-engine-result{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);font-weight:750}
+.tv-engine-timer{text-align:center;font-size:clamp(34px,6vw,54px);font-weight:1000;color:var(--accent-gold)}
+.tv-engine-question{padding:16px;border-radius:14px;background:rgba(255,255,255,.05);font-size:20px;font-weight:900}.tv-engine-question small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.tv-engine-review{display:grid;gap:8px;margin:12px 0}.tv-engine-review-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px;border:1px solid var(--border);border-radius:12px}.tv-engine-review-row small{display:block;color:var(--muted);margin-top:4px}
+.tv-engine-scoreboard{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;margin-top:14px}.tv-engine-score{display:flex;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:rgba(255,255,255,.055);font-size:12px}
+.tv-engine-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}.tv-engine-answers div{padding:10px;border-radius:10px;background:rgba(255,255,255,.055);font-weight:800}
+.tv-engine-main{width:100%;min-height:60px;margin-top:14px;font-size:17px!important;font-weight:1000!important}
+.tv-player-card{padding:16px}.tv-player-heading{font-size:19px;font-weight:1000;margin:8px 0 14px}.tv-player-heading small{display:block;margin-top:4px;color:var(--muted);font-size:12px}.tv-player-state{text-align:center;color:var(--accent-gold);font-size:12px;font-weight:1000;letter-spacing:.06em;margin:8px 0}.tv-player-word{margin:12px 0;padding:20px 12px;border-radius:16px;background:rgba(0,0,0,.3);border:1px solid var(--border);font-size:clamp(25px,7vw,39px);line-height:1.12;text-align:center;font-weight:1000;overflow-wrap:anywhere}.tv-player-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tv-player-big{min-height:68px!important;font-size:17px!important;font-weight:1000!important}.tv-player-input{width:100%;min-height:56px!important;font-size:18px!important;margin:10px 0}
+@media(max-width:600px){.tv-engine-panel{padding:13px}.tv-engine-review-row{align-items:stretch}.tv-engine-review-row button{flex:1}.tv-player-actions{grid-template-columns:1fr 1fr}.tv-engine-answers{grid-template-columns:1fr 1fr}}
+
+/* Program TV host panel follows the same information hierarchy as the standard multiplayer host. */
+.tv-host-secret{margin:14px 0!important;padding:18px!important}
+.tv-host-turnline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tv-host-team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tv-host-team-grid .pair-card{min-width:0}
+@media(max-width:680px){.tv-host-team-grid{grid-template-columns:1fr}}
